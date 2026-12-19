@@ -1,0 +1,6 @@
+# The previous static site stays in SSS-Website/ for rollback.
+# Only the verified bilingual build is served.
+[build]
+  base = "."
+  command = "python3 build_site.py"
+  publish = "ss-public"
