@@ -15,6 +15,7 @@ The optional checks require lxml, Playwright with installed Chromium, WebKit and
 ```sh
 python3 check_site.py ss-public --out /tmp/ss-check --widths 320 390 1280 --axe /path/to/axe.min.js
 python3 check_journeys.py ss-public
+python3 check_studio.py ss-public
 python3 -m http.server 8080 --bind 127.0.0.1 --directory ss-public
 ```
 
@@ -39,3 +40,12 @@ Run three cold Lighthouse mobile tests per homepage in alternating language orde
 Verify keyboard focus, zoom, reduced motion, contrast over imagery and a screen reader on a real device. Check that switching languages keeps the decision intact and only synthetic public examples appear in navigation. Preview an inquiry without sending it. Confirm delivery separately with authorization. Review Lighthouse lab results in both languages and distinguish them from 75th-percentile field measurements. Have new users try the comparison, templates and advisory inquiry unaided.
 
 After deployment check both homepages, the finder at `/hub/#guide`, the comparison at `/decision/` and their Arabic equivalents. Verify the live page assets match the build. If rollback is needed, revert the release commit through GitHub and rebuild. Keep the older single-page directory and original archives unchanged.
+
+
+## Bilingual procurement tools
+
+The six modules under `features/` are content and behavior for the prompt builder, application practice, audit, development plans, charts and reference desk. `studio_site.py` adds the bilingual routes, search records, saved entries, canonical URLs and sitemap. `frontdoor.py` links them to the homepage, lifecycle and resource pages. No AI or third-party API runs on these pages. Product guides use synthetic records. Check vendor instructions and licensing again before distributing new tutorials.
+
+Use `check_studio.py` to exercise complete visitor paths. It checks task selection, saving and language changes, prompt export, negotiation branches, KPI calculations, evidence handling, CSV escaping, local register restoration, career paths, the roadmap, chart tables, printable downloads and unexpected requests. The standard build has no source PDFs from the private review. Confirm bylines, rights, linked resources and any required distribution terms separately before adding original publications.
+
+For release review, keep automated test results separate from a real phone test, assistive technology, independent first-time users and live provider checks. Exercise a real chart download, the Arabic prompt task picker, the audit register restore, navigation at text zoom, and tap targets in Safari. Verify how localized examples look in actual approved ChatGPT and Microsoft accounts with fictional inputs only.

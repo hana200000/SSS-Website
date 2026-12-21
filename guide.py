@@ -3,15 +3,49 @@ from html import escape
 
 # A role selects a short list of common tasks. A question can find any task.
 ROLES = (
-    ("buyer", "Buyer", "المشتري", "compare score life scope renew negotiate local"),
-    ("leader", "Executive", "المسؤول التنفيذي", "return renew risk terms life local"),
-    ("supplier", "Supplier", "المورّد", "qualify negotiate terms scope"),
-    ("team", "Team lead", "قائد الفريق", "staff improve risk score"),
-    ("learner", "Learner", "المتعلّم", "begin negotiate compare scope"),
+    ("buyer", "Buyer", "المشتري", "compare score life scope renew negotiate local prompt trace charts"),
+    ("leader", "Executive", "المسؤول التنفيذي", "return renew risk terms life local charts prompt"),
+    ("supplier", "Supplier", "المورّد", "qualify negotiate terms scope prompt skills"),
+    ("team", "Team lead", "قائد الفريق", "staff improve risk score skills trace charts prompt"),
+    ("learner", "Learner", "المتعلّم", "begin negotiate compare scope skills prompt charts trace"),
+    ("audit", "Auditor", "المدقّق", "trace risk improve charts prompt"),
 )
 # Each entry includes a task, matching examples in both languages, a concise answer
 # and a sequence of three source links. Keep the first step directly actionable.
 TOPICS = {
+    "prompt": (
+        "Use AI on a procurement task", "استخدام الذكاء الاصطناعي في المشتريات",
+        "chatgpt copilot ai prompt prompts gpt microsoft artificial intelligence ذكاء اصطناعي اوامر برومبت كوبايلوت شات جي بي تي",
+        "Try a fictional case first. Ask for the source of each claim, check the numbers and decide what still needs a human review.",
+        "ابدأ بحالة افتراضية، واطلب مصدر كل معلومة. راجع الحسابات وحدّد ما يحتاج إلى مراجعة المختص.",
+        ("ai/", "Build a prompt", "صمّم أمرًا"),
+        ("practice/#guides", "Try the same case in different apps", "طبّق المثال في عدة تطبيقات"),
+        ("practice/#clauses", "Check an Arabic and English clause", "راجع بندًا بالعربية والإنجليزية")),
+    "trace": (
+        "Investigate a duplicate payment", "التحقق من تكرار السداد",
+        "duplicate paid twice payment invoice paid audit evidence assurance findings controls register checks تدقيق تكرار سداد فاتورة مكررة دفع دفعة مدفوعة دفعتين مرتين ادلة اثبات سجل ضوابط ملاحظات تحقق",
+        "Two instructions may lead to just one settlement. Trace each bank entry and verify any refund separately before reporting a balance.",
+        "قد ينتهي أمرا دفع بتسوية واحدة. طابق كل حركة بنكية وتحقّق من مبالغ الاسترداد قبل الإبلاغ عن الرصيد.",
+        ("audit/#payment","Investigate the example","افحص المثال"),
+        ("audit/#register","Open the evidence register","افتح سجل الأدلة"),
+        ("audit/#cases","Practice on five more cases","تدرّب على خمس حالات أخرى")),
+    "charts": (
+        "Explain a performance indicator", "شرح مؤشر أداء",
+        "dashboard kpi metrics charts graph infographic visualization report indicator excel power bi رسم بيانات انفوجرافيك مؤشرات اداء مخطط لوحة تقارير بيانية مؤشر",
+        "Check which records belong in the calculation. Choose a chart for the decision and show the exact numbers with it.",
+        "تحقّق من السجلات الداخلة في الحساب، ثم اختر الرسم المناسب للقرار وأظهر معه الأرقام الدقيقة.",
+        ("desk/#kpi","Check the KPI formula","راجع معادلة المؤشر"),
+        ("insights/#charts","Choose a chart","اختر رسمًا"),
+        ("insights/#posters","Download a visual guide","حمّل دليلًا مرئيًا")),
+    "skills": (
+        "Build professional skills", "تطوير المهارات المهنية",
+        "cips competency skills career professional growth promotion مسار كفاءة تدريب مهارات مسارات تطوير مهني قدرات ترقية شهادة",
+        "Pick a target role. Practice one responsibility using sample data and ask a colleague to check the work against the evidence.",
+        "حدّد الدور المستهدف. تدرّب على إحدى مسؤولياته ببيانات افتراضية واطلب من زميل مطابقة النتيجة بالأدلة.",
+        ("roadmap/#careers","Choose a role","اختر دورًا"),
+        ("academy/","Practice a decision","تدرّب على اتخاذ قرار"),
+        ("learn/#career","Create a work sample","أنشئ نموذجًا من عملك")),
+
     "compare": (
         "Compare offers", "مقارنة العروض",
         "compare offers suppliers quotes bids prices cheaper delivery freight unit quantity equal price cost memo recommendation award word compare two bids مقارنه قارن مقارنة اقارن اختلاف عرض عروض موردين اسعار ارخص تكلفة توصيل شحن كمية مذكرة توصية ترسية عرضين",
@@ -67,7 +101,7 @@ TOPICS = {
         "ميّز بين إجمالي الفاتورة والمبلغ الذي تؤيده المستندات. استخدم الحاسبة للتوضيح وراجع القواعد المعتمدة لمنافستك.",
         ("calculators/#local-content", "Explore the illustrative calculation", "جرّب الحساب التوضيحي"),
         ("value/#local", "Examine local impact", "راجع الأثر المحلي"),
-        ("library/", "Find related reading", "تصفّح المراجع ذات الصلة")),
+        ("desk/#saudi", "Check official Saudi sources", "راجع المصادر السعودية الرسمية")),
     "return": (
         "Explain savings and return", "شرح الوفورات والعائد",
         "return roi investment savings baseline reduction profit benefits business case justify impact عائد استثمار مبررات وفورات توفير ارباح ربح فائدة اساسي",
@@ -114,7 +148,7 @@ TOPICS = {
         "Pick a recurring problem and gather evidence of where it happens. Assign one improvement and decide how to measure it.",
         "حدّد مشكلة متكررة واجمع أدلة توضّح موضعها. كلّف شخصًا بإجراء تحسين واحد واتفق على طريقة قياسه.",
         ("assessment/", "Assess procurement maturity", "قيّم نضج المشتريات"),
-        ("playbooks/#play-procedure", "Review the procedure", "راجع الإجراء"),
+        ("roadmap/#assessment", "Build a 90-day plan", "أعدّ خطة لتسعين يومًا"),
         ("playbooks/#play-dashboard", "Track progress", "تابع التقدم")),
     "begin": (
         "Learn the basics", "تعلّم الأساسيات",

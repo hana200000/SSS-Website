@@ -5,6 +5,27 @@ html body #harbor .titles9 :is(.launch13,.v3-by) a{
 }
 html body #harbor .titles9 p.v3-deck{max-width:47ch;color:#092744}
 html body #harbor .titles9 p.v3-deck:lang(ar){max-width:33ch}
+/* Size the cover mark in normal flow so its scroll animation still measures
+   the actual SVG. Leave space for both action buttons on shorter laptops. */
+@media screen and (min-width:60em){
+  html body #harbor #hero-title{
+    width:min(42vw,40rem,clamp(17rem,125svh - 27.5rem,64svh));
+  }
+  html body #harbor h1.v3-question{max-width:100%}
+}
+@media screen and (min-width:60em) and (max-height:49em){
+  html body #harbor.pavilion9{padding-block:6.75rem max(7rem,16svh)}
+}
+@media screen and (min-width:60em) and (max-height:40em){
+  html body #harbor .launch13{margin-top:.75rem}
+  html body #harbor h1.v3-question{margin-block:.75rem .25rem}
+  html body #harbor .titles9 p.v3-deck{font-size:1rem}
+}
+@media screen and (min-width:60em) and (min-aspect-ratio:2/1) and (min-height:40.01em) and (max-height:49em){
+  html body #harbor h1.v3-question{font-size:8.5svh}
+  html body #harbor h1.v3-question:lang(ar){font-size:6.75svh}
+  html body #harbor .titles9 p.v3-deck{font-size:1rem}
+}
 body #nav .drop6>div{min-width:min(18rem,86vw)}
 body #nav .drop6 a{white-space:normal;min-height:2.9rem;line-height:1.5}
 body #nav .drop6 a .ic{flex:none}
@@ -79,4 +100,99 @@ body .bookcase10 .stand7 .spine7:not([data-layer]){
   width:30%;
   min-width:0;
   flex:1 1 0;
+}
+/* New destinations fit the current header. Keep the logo's docking zone free. */
+body .navrow .sp-entry{display:none}
+@media(max-width:66em){
+ html.nav-ready body[data-page=""]:not(.scrolled6) .navrow:not(:has(.show)) .sp-entry:has(+.brand[style*="hidden"]){
+  position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;color:#00665a;padding-inline:6px;font-size:.985rem;font-weight:700;z-index:2
+ }
+}
+@media(max-width:374px){
+ body .navrow .sp-entry svg{display:none}
+ html.nav-ready body[data-page=""]:not(.scrolled6) .navrow:not(:has(.show)) .sp-entry:has(+.brand[style*="hidden"]){font-size:.855rem;padding-inline:0}
+}
+body #nav:not(.show) .drop6>div{max-height:calc(100svh - 9rem);overflow:auto}
+@media(min-width:66.01em) and (max-width:79em){
+ body .navrow #nav:not(.show){gap:clamp(.55rem,1vw,1rem)}
+ body .navrow #nav:not(.show) .drop6 summary{font-size:.93rem;padding-inline:2px}
+ body .navrow .brand{max-width:11rem}
+}
+body #quick-start,body #explore{scroll-margin-top:6rem}
+body #quick-start{background:#fff;border-bottom:1px solid #d3e3e6;padding-block:18px}
+body #quick-start .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+body #quick-start a{display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.02rem;color:#092957;min-height:58px;font-weight:700;line-height:1.45;text-wrap:balance;padding-inline:12px}
+body #quick-start a+a{border-inline-start:1px solid #cadddf}
+body #quick-start svg,body .sp-cross svg{flex:none;color:#006863}
+body :is(#quick-start,.sp-cross) a:hover{color:#006863;text-decoration:underline;text-underline-offset:.25rem}
+body .sp-invite{color:white;background:#062849 radial-gradient(ellipse at 80% 10%,#104f63,transparent 57%);padding-block:clamp(3.5rem,7vw,6.4rem)}
+body .sp-invite>.wrap{display:grid;align-items:center;gap:clamp(42px,7vw,110px);grid-template-columns:1.05fr 1fr}
+body .sp-invite h2,body .sp-index h2{font:400 clamp(2.1rem,3.7vw,3.35rem)/1.12 Fraunces,Georgia,serif;letter-spacing:-.028em;margin:0 0 1.1rem;color:inherit;text-wrap:balance}
+body :is(.sp-invite,.sp-index) h2:lang(ar){font:700 clamp(2rem,3.5vw,3rem)/1.5 NN,"Noto Sans Arabic",sans-serif;letter-spacing:0}
+body .sp-invite p{font-size:1.1rem;color:#e0f5f7;line-height:1.68;max-width:46ch;margin-block:0}
+body .sp-invite p:lang(ar){line-height:1.95}
+body .sp-invite p.sp-kicker{display:flex;align-items:center;gap:12px;color:#a5f4d9;font-size:1rem;font-weight:700;margin-bottom:1.3rem}
+body .sp-ways{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;margin-top:1.75rem}
+body .sp-ways a{font-weight:700;color:white;line-height:1.55;display:inline-flex;align-items:center;min-height:46px;text-decoration:underline;text-underline-offset:.3em}
+body .sp-ways a:first-child{color:#062849;background:#aef0d7;text-decoration:none;padding:12px 21px;border-radius:40px}
+body .sp-ways a:hover{color:#9af2d7}
+body .sp-ways a:first-child:hover{color:#062849;background:#fff}
+body .sp-ways a:focus-visible{outline:3px solid white}
+body .sp-sheet{position:relative;padding:clamp(20px,3vw,40px);background:white;border-radius:6px;box-shadow:7px 7px 0 #badcd8,14px 14px 0 #72b7b3,15px 21px 34px #0313264d}
+body .sp-sheet>div{display:flex;justify-content:space-between;color:#006863;font-size:.94rem;gap:10px;flex-wrap:wrap;border-bottom:1px solid #cddfe1;padding-bottom:1rem}
+body .sp-sheet p{font:400 clamp(1.28rem,2.1vw,1.84rem)/1.6 Fraunces,Georgia,serif;color:#092957;margin-top:1rem}
+body .sp-sheet p:lang(ar){font:700 clamp(1.24rem,2vw,1.66rem)/1.9 NN,"Noto Sans Arabic",sans-serif}
+body .sp-sheet p+p{padding-top:1rem;border-top:1px dashed #b4c6cf}
+body .sp-sheet mark{background:linear-gradient(transparent 60%,#a9efd8 60%);color:inherit}
+body .sp-sheet p:lang(ar) mark{background:linear-gradient(transparent 60%,#f9dfa2 60%)}
+body .sp-index{background:#eef6f6;color:#092957;padding-block:clamp(2.8rem,6vw,5.75rem)}
+body .sp-index .wrap>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:1rem 2rem;flex-wrap:wrap}
+body .sp-index .wrap>div:first-child a{font-weight:700;color:#006863;text-decoration:underline;text-underline-offset:.32em}
+body .sp-index .sp-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.4rem;margin-top:1.8rem}
+body .sp-directory a{padding:1.8rem .5rem 1.8rem 0;border-top:1px solid #afcace;display:block}
+body .sp-directory a:hover h3{text-decoration:underline;text-underline-offset:.24em}
+body .sp-directory h3{font:700 1.22rem/1.4 DM,"DM Sans",sans-serif;color:#092957;margin:.6rem 0}
+body .sp-directory h3:lang(ar){font:700 1.17rem/1.75 NA,"Noto Sans Arabic",sans-serif;letter-spacing:0}
+body .sp-directory p{color:#355364;line-height:1.68;font-weight:400;font-size:1rem;margin:0}
+body .sp-directory p:lang(ar){line-height:1.95}
+body .sp-directory svg{color:#006863;width:2rem;height:2rem}
+body .sp-cross{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 28px;max-width:1130px;padding:14px 18px;margin:14px auto 24px}
+body .sp-cross a{display:inline-flex;align-items:center;gap:9px;font-size:1rem;min-height:46px;line-height:1.62;color:#005e55;font-weight:700}
+body .sp-cross a svg{height:21px;width:21px}
+body #learning13 .lgoto.sp-learning{margin-inline-start:1rem}
+@media(max-width:60em){
+ body #quick-start a{flex-direction:column;text-align:center;gap:6px}
+ body .sp-index .sp-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:48em){
+ body .sp-invite>.wrap{grid-template-columns:1fr;gap:32px}
+ body .sp-sheet{margin-inline:2px 12px}
+ body .sp-sheet:lang(ar){margin-inline:12px 2px}
+ body .sp-ways{gap:10px 18px}
+ body #quick-start .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+ body #quick-start a:nth-child(odd){border-inline-start:0}
+ body #quick-start a{font-size:.96rem;min-height:76px}
+ body .sp-cross{justify-content:flex-start;gap:4px 18px}
+}
+@media(max-width:36em){
+ body .sp-index .sp-directory{grid-template-columns:1fr}
+ body .sp-directory a{padding-block:1.3rem;padding-inline-start:44px;position:relative}
+ body .sp-directory a svg{position:absolute;inset-inline-start:0;top:1.3rem}
+ body .sp-directory h3{margin-top:0}
+}
+
+#saved-panel a.sv-academy{display:flex;align-items:center;min-height:48px;width:100%;padding:10px 12px;margin-top:1.2rem;border-radius:10px;color:#06584e;background:#e8f6f4;font-weight:700;line-height:1.55;font-size:1rem}
+#saved-panel a.sv-academy:hover{text-decoration:underline}
+@media (max-width:52em){
+ body[data-page=""] #academy .wrap>figure{content-visibility:auto;contain-intrinsic-size:auto 46vw}
+}
+/* Limit initial phone layout to visible content. Leave the opening calculator, its
+   anchors and in-flow text alone. The browser remembers the measured size on return. */
+@media screen and (max-width:52em){
+ body[data-page=""] main>:is(.sp-invite,.sp-index,.profile8,.shelf8,.dispatch,.close9){
+  content-visibility:auto;contain-intrinsic-block-size:auto 680px
+ }
+ body[data-page=""] main>.sp-index{contain-intrinsic-block-size:auto 1120px}
+ body[data-page=""] main>.dispatch{contain-intrinsic-block-size:auto 315px}
 }
