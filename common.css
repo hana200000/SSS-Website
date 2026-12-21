@@ -1,0 +1,51 @@
+/* Direct, legible choices in both writing directions. */
+html body #harbor .titles9 :is(.v3-question,.v3-deck,.launch13,.v3-by),
+html body #harbor .titles9 :is(.launch13,.v3-by) a{
+  opacity:1!important;animation:none!important;visibility:visible;
+}
+html body #harbor .titles9 p.v3-deck{max-width:47ch;color:#092744}
+html body #harbor .titles9 p.v3-deck:lang(ar){max-width:33ch}
+body #nav .drop6>div{min-width:min(18rem,86vw)}
+body #nav .drop6 a{white-space:normal;min-height:2.9rem;line-height:1.5}
+body #nav .drop6 a .ic{flex:none}
+body .navrow #nav.show .drop6>div{min-width:0}
+body .navrow #nav.show{overscroll-behavior:contain}
+body .navrow #nav.show summary, body .navrow #nav.show>a{min-height:44px}
+body .navrow #nav .drop6 [aria-current=page]{background:#e7f4ef;color:#004f43;font-weight:700}
+body .navrow #nav summary:focus-visible{outline:3px solid #145999;outline-offset:1px}
+body .toolnav .wrap{flex-wrap:wrap}
+body #compare .next-example{margin:1rem auto .4rem;display:flex;width:fit-content;min-height:48px;white-space:normal;line-height:1.45;text-align:center}
+body #compare .next-example+.link8{display:inline-flex;align-items:center;min-height:44px;margin-top:0}
+body #compare .instrument{padding-bottom:1rem}
+body .profile8 .review-proof{margin-block:1.7rem 1.3rem;max-width:37rem}
+body .profile8 .memo-proof{padding:1.3rem 1.45rem;background:#eef6f4;border-inline-start:3px solid #00715e;text-align:start}
+body .profile8 .memo-proof>span{display:block;font-size:.875rem;font-weight:700;color:#00594b}
+body .profile8 .review-proof h3{font:400 clamp(1.3rem,2vw,1.65rem)/1.27 Fraunces,Georgia,serif;color:#092744;margin:.38rem 0}
+body .profile8 .review-proof h3:lang(ar){font:700 1.5rem/1.6 "Noto Sans Arabic",sans-serif}
+body .profile8 .review-proof p{color:#17374a;font-size:1rem;line-height:1.62;margin:.6rem 0}
+body .profile8 .review-proof a{color:#005e50;font-weight:700;text-underline-offset:.2em;text-decoration:underline;line-height:1.7}
+body .profile8 .review-proof .award-proof{margin:1.2rem 0 .5rem;font-size:.96rem}
+body .profile8 .review-proof p:lang(ar){line-height:1.95}
+body #guide,body #compare,body .profile8{scroll-margin-top:6.5rem}
+@media(max-width:47.99em){
+ body .profile8 .memo-proof{padding-inline:1rem}
+ body #compare .next-example{max-width:100%}
+ html body .v3-ribbon {gap:.15rem .95rem}
+}
+@media(prefers-reduced-motion:reduce){
+ html:focus-within,html body :where(*){scroll-behavior:auto!important}
+}
+/* Reserve mobile navigation and comparison space while deferred scripts start.
+   Browsers with JavaScript disabled retain the inline navigation and template link. */
+@media screen and (scripting:enabled) {
+  #decision:empty{min-block-size:100vh;min-block-size:100svh}
+}
+@media screen and (scripting:enabled) and (max-width:66em) {
+  html:not(.nav-ready) body[data-page=""]>header{position:fixed;inset:0 0 auto;background:#f6fafb;color:#092744}
+  html:not(.nav-ready) body>header #nav{display:none}
+  html:not(.nav-ready) body .navrow .actions #find-open{display:inline-flex!important;visibility:hidden}
+}
+@media screen and (max-width:52em){
+  html body #harbor #hero-title img:not([style]){animation:none}
+  html body[data-page=""] .navrow .actions .menu{margin-inline-end:0}
+}

@@ -2,14 +2,15 @@
 
 The pages archive holds HTML, CSS, JS, search indexes and host configuration.
 The media and publications archives supply the associated public files.
-Edit files in a clean extracted copy and replace the corresponding archive
-with its original relative paths. Run python3 build_site.py to verify locally.
+The bilingual navigation and tools are applied by experience.py after unpacking.
+Run python3 build_site.py to verify locally. See TESTING.md for release checks.
 The previous single-page site remains untouched in SSS-Website/.
 """
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 from tempfile import TemporaryDirectory
 import shutil
+from experience import apply
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'ss-public'
@@ -44,14 +45,16 @@ def assemble(folder):
         page = (folder / rel).read_text(encoding='utf-8')
         if 'name="robots" content="noindex' in page or '/review/' in page or '/assets/matched/' in page:
             raise ValueError('Preview materials cannot be published')
-    print(f'Prepared {len(files)} public files for ss-sphere.com')
+
 
 if __name__ == '__main__':
     with TemporaryDirectory(dir=ROOT) as temp:
         stage = Path(temp) / 'site'
         assemble(stage)
+        apply(stage)
         if OUTPUT.exists():
             if OUTPUT.is_symlink() or not (OUTPUT / 'assets' / 'pavilion.css').exists():
                 raise ValueError('Unexpected build output folder')
             shutil.rmtree(OUTPUT)
         stage.rename(OUTPUT)
+        print('Prepared', sum(f.is_file() for f in OUTPUT.rglob('*')), 'public files for ss-sphere.com')
