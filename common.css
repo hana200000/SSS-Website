@@ -60,3 +60,23 @@ body .sphere9 :is(img,canvas).glass10{overflow:clip}
   body[data-page=""] .close9{background-image:linear-gradient(180deg,#04193199,#031b3a91 55%,#081e40bd),var(--view13)}
  }
 }
+/* Keep the three-pixel focus indicator inside the gap between controls. */
+#compare #quantity:focus-visible { outline-offset: 0; }
+#compare .presets button:focus-visible,
+#decision .ss-tools .ss-action:focus-visible {
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px white;
+}
+/* Keep all book links independently usable until the carousel is ready, or without JS. */
+body .bookcase10 .stand7:not(:has([data-layer])){
+  display:flex;
+  align-items:center;
+  gap:4%;
+}
+body .bookcase10 .stand7 .spine7:not([data-layer]){
+  position:static;
+  transform:none;
+  width:30%;
+  min-width:0;
+  flex:1 1 0;
+}
