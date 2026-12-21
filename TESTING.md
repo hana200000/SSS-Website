@@ -4,7 +4,7 @@ Run `python3 build_site.py` from this directory with Python 3.10 or later. The b
 
 - `experience.py` updates shared navigation, page copy, search and the homepage example. It generates fingerprinted CSS for the home and comparison pages, and one deferred script for the comparison.
 - `delivery.py` prepares local media, filters page styles and bundles the homepage scripts. `after-fold.js` starts the ship, globe and bookshelf features as they approach the viewport. Homepages embed their CSS with exact content hashes in the generated security policy. Publish the HTML and headers together and verify the styles load with no policy errors. When adding a dynamic CSS class, retain its full name in the source or add its prefix to the keep list in `page_rules`.
-- `arabic-faces.css` pairs three versioned Arabic font subsets with the original faces for remaining characters. Keep the original licenses and font files in the site. Use new versioned filenames if replacing a subset and check joining, punctuation, diacritics and mixed Arabic and English text against the originals.
+- `arabic-faces.css` and `latin-faces.css` pair five versioned font subsets with the original faces for remaining characters. Keep the original licenses and font files in the site. Use new versioned filenames if replacing a subset and check joining, punctuation, diacritics and mixed Arabic and English text against the originals.
 - `guide.py`, `guide.js` and `guide.css` define the role-based paths and local question matching. `common.css` contains shared adjustments.
 - `decision_upgrade.py` updates the existing browser calculator, rounding, language behavior and editable memo. When refreshing archives, check each insertion point against the new sources and rerun tests.
 

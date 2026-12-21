@@ -6,7 +6,8 @@ import re
 import shutil
 
 HERE = Path(__file__).resolve().parent
-FONTS = ('Sphere-Arabic-Bold-v1.woff2', 'Sphere-Arabic-Regular-v1.woff2')
+FONTS = ('Sphere-Arabic-Bold-v1.woff2', 'Sphere-Arabic-Regular-v1.woff2',
+         'Sphere-Latin-Bold-v1.woff2', 'Sphere-Latin-Regular-v1.woff2')
 MEDIA = ('harbor-mobile.avif', 'building-detail.webp', 'vessel-detail.webp')
 
 
@@ -26,8 +27,10 @@ def prepare(root):
 
 
 def styles(original):
-    """Serve common Arabic text in the same typeface, keeping original faces for other glyphs."""
-    faces = (HERE / 'arabic-faces.css').read_text(encoding='utf-8').splitlines()
+    """Serve common Arabic and Latin text in the same typeface, keeping original faces for other glyphs."""
+    faces = []
+    for name in ('arabic-faces.css', 'latin-faces.css'):
+        faces.extend((HERE / name).read_text(encoding='utf-8').splitlines())
 
     def replace(match):
         face = match[0]
@@ -36,13 +39,16 @@ def styles(original):
             if len(rules) != 2:
                 raise ValueError('Missing Naskh coverage')
             return '\n'.join(rules)
-        if 'identity/Noto-Sans-Arabic-' not in face:
+        if 'identity/DM-Sans-' in face:
+            alias = 'DM' if 'font-family:DM;' in face else "'DM Sans'"
+        elif 'identity/Noto-Sans-Arabic-' in face:
+            alias = 'NA' if 'font-family:NA;' in face else "'Noto Sans Arabic'"
+        else:
             return face
-        alias = 'NA' if 'font-family:NA;' in face else "'Noto Sans Arabic'"
         weight = 700 if '-Bold.' in face else 400
         rules = [line for line in faces if f'font-family:{alias};' in line and f'font-weight:{weight};' in line]
         if len(rules) != 2:
-            raise ValueError('Missing Arabic font coverage')
+            raise ValueError('Missing font coverage for '+alias)
         return '\n'.join(rules)
     return re.sub(r'@font-face\s*\{[^}]*\}', replace, original.decode()).encode()
 
@@ -114,9 +120,10 @@ def scripts(s, root):
     if not scene.issubset(scripts):
         raise ValueError('Missing interactive scripts')
     navigation = [f for f in scripts if f not in optional | scene]
-    motion = [f for f in scripts if f in scene]
-    tags = write_group(navigation, 'navigation') + write_group(motion, 'harbor')
-    return tag.sub('', s).replace('</head>', tags+'</head>')
+    tags = write_group(navigation, 'navigation')
+    tags += write_group(['harbor.js'], 'comparison')
+    tags += write_group(['entrance.js', 'pavilion.js'], 'harbor')
+    return tag.sub('', s).replace('</body>', tags+'</body>')
 
 
 def inline_home_styles(root, s):
@@ -136,7 +143,9 @@ def inline_home_styles(root, s):
     header.write_text(policy.replace(marker, marker + f" 'sha256-{token}'"), encoding='utf-8')
     s = pattern.sub('', s)
     if '<html lang="ar"' in s:
-        s = s.replace('</title>', '</title><link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/identity/Sphere-Arabic-Bold-v1.woff2">')
+        hints = ''.join(f'<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/identity/{name}">'
+                        for name in FONTS if name.startswith('Sphere-Arabic-'))
+        s = s.replace('</title>', '</title>'+hints)
     return s.replace('</head>', '<style>'+css+'</style></head>')
 
 
