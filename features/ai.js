@@ -62,6 +62,23 @@
     'job-kpi':['/insights/', t('Explore charts','استكشف الرسوم البيانية')],
     'job-improve':['/roadmap/', t('Plan improvements','خطّط للتحسين')]
   };
+  // Carry only fixed menu choices in the language link's fragment. Never
+  // transmit searches or prompts, or persist settings in browser storage.
+  const choices = ['tool', 'input', 'audience', 'format', 'language'];
+  let languageChosen = false;
+  function linkSettings(id) {
+    const params = new URLSearchParams();
+    for (const key of choices) {
+      const field = $(key);
+      if (key === 'language' ? languageChosen : field.selectedIndex > 0) {
+        params.set(key, field.value);
+      }
+    }
+    const suffix = params.toString();
+    document.querySelectorAll('a.language').forEach(link => {
+      link.hash = suffix ? id + '?' + suffix : id;
+    });
+  }
   function refresh() {
     const task = jobs.get(select.value);
     if (!task) return;
@@ -78,7 +95,7 @@
     const [url,label] = more[task.id] || ['/practice/', t('Try a tutorial','جرّب تطبيقًا عمليًا')];
     $('follow').href = prefix + url;
     $('follow').textContent = label;
-    document.querySelectorAll('a.language').forEach(link => { link.hash = task.id; });
+    linkSettings(task.id);
   }
   function scrollToBuilder(focus = false) {
     if (focus) $('head').focus({preventScroll:true});
@@ -93,14 +110,28 @@
     if (scroll) scrollToBuilder(true);
   }
   function route() {
-    const id = location.hash.slice(1);
+    const [id, settings] = location.hash.slice(1).split('?', 2);
     if (jobs.has(id)) {
+      if (settings) {
+        const params = new URLSearchParams(settings);
+        for (const key of choices) {
+          const field = $(key);
+          const value = params.get(key);
+          if (value && Array.from(field.options).some(option => option.value === value)) {
+            field.value = value;
+            if (key === 'language') languageChosen = true;
+          }
+        }
+        // Keep copied URLs and saved task links canonical after the handoff.
+        try { history.replaceState(history.state, '', '#' + id); } catch { /* Static preview. */ }
+      }
       select.value = id;
       refresh();
       requestAnimationFrame(() => scrollToBuilder());
     }
   }
   editor.addEventListener('change', event => {
+    if (event.target === $('language')) languageChosen = true;
     if (event.target === select) setTask(select.value, false);
     else refresh();
   });
@@ -171,6 +202,11 @@
   refresh();
   search();
   route();
+  // Shared navigation syncs the fragment on DOM ready and on history traversal.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (jobs.has(location.hash.slice(1))) linkSettings(select.value);
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
   window.addEventListener('hashchange', route);
   window.addEventListener('load', route, {once:true});
 })();
