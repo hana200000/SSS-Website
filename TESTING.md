@@ -15,6 +15,7 @@ The optional checks require lxml, Playwright with installed Chromium, WebKit and
 ```sh
 python3 check_site.py ss-public --out /tmp/ss-check --widths 320 390 1280 --axe /path/to/axe.min.js
 python3 check_journeys.py ss-public
+python3 check_contact.py ss-public
 python3 check_studio.py ss-public
 python3 -m http.server 8080 --bind 127.0.0.1 --directory ss-public
 ```
@@ -37,7 +38,11 @@ Open the six editable documents and review the recommendation, Arabic reading di
 
 Run three cold Lighthouse mobile tests per homepage in alternating language order. Compare median performance, largest contentful paint and bytes transferred under matching conditions. Confirm the mobile harbor image decodes, the original WebP remains available and the bookshelf still works after scrolling with reduced motion enabled.
 
-Verify keyboard focus, zoom, reduced motion, contrast over imagery and a screen reader on a real device. Check that switching languages keeps the decision intact and only synthetic public examples appear in navigation. Preview an inquiry without sending it. Confirm delivery separately with authorization. Review Lighthouse lab results in both languages and distinguish them from 75th-percentile field measurements. Have new users try the comparison, templates and advisory inquiry unaided.
+Verify keyboard focus, zoom, reduced motion, contrast over imagery and a screen reader on a real device. Check that switching languages keeps the decision intact and only synthetic public examples appear in navigation. Review Lighthouse lab results in both languages and distinguish them from 75th-percentile field measurements. Have new users try the comparison, templates and advisory inquiry unaided.
+
+Run `check_contact.py` on the local build. It intercepts submissions in the browser, blocks external requests and simulates a lost connection, a rejected submission and a successful response. Both languages are tested in narrow portrait, landscape and desktop layouts. Check that validation and language switching send nothing, double submission is blocked, failures preserve input and success clears it.
+
+Verify actual delivery separately with authorization. Send one synthetic message per language with distinct references. Check each reference in the destination mailbox and confirm the text, topic and reply address. If delivery is uncertain, inspect the inbox and spam folder before retrying. Keep visitor data and activation links out of GitHub.
 
 After deployment check both homepages, the finder at `/hub/#guide`, the comparison at `/decision/` and their Arabic equivalents. Verify the live page assets match the build. If rollback is needed, revert the release commit through GitHub and rebuild. Keep the older single-page directory and original archives unchanged.
 
