@@ -62,8 +62,9 @@ def apply(root):
         html = replace_range(html, '<button type="submit" disabled id="preview-inquiry"', '</form>', f'''
  <div hidden><label for="website">Website</label>
  <input id="website" name="_honey" tabindex="-1" autocomplete="off"></div>
- <button type="submit" disabled id="send-inquiry" class="btn" aria-describedby="notice">{label}</button>
- <div role="status" aria-atomic="true" tabindex="-1" id="feedback"></div>''')
+ <button type="submit" disabled id="send-inquiry" class="btn" aria-describedby="notice">{label}</button>''')
+        # A status inside an aria-busy form may not be announced until it is idle.
+        html = once(html, '</form>', '</form><div role="status" aria-atomic="true" tabindex="-1" id="feedback"></div>')
         path.write_text(html, encoding='utf-8')
 
         path = folder / 'privacy' / 'index.html'
