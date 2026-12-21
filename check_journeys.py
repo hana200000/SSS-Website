@@ -55,7 +55,7 @@ def check(browser, origin, ar, mobile):
     page.goto(base)
     expect(loc("html")).to_have_attribute("lang", "ar" if ar else "en")
     assert page.evaluate("getComputedStyle(document.body).direction") == ("rtl" if ar else "ltr")
-    expect(loc("#nav details a")).to_have_count(12)
+    expect(loc("#nav details a")).to_have_count(27)
     expect(loc(".launch13 a").first).to_have_attribute("href", root+"decision/")
     loc(".pilot9 a").click()
     # Wait for the animated anchor transition to settle before selecting a quantity.
@@ -78,7 +78,7 @@ def check(browser, origin, ar, mobile):
     assert loc("#ssd-units").input_value().translate(digits) == "400"
     page.goto(base)
     open_nav()
-    loc("#nav summary").nth(1).click()
+    loc("#nav summary").first.click()
     loc('#nav a[href="'+root+'decision/"]').click()
     expect(page).to_have_url(base+"decision/")
     expect(loc('#footer-nav6 a[href="'+root+'decision/"]')).to_have_count(1)

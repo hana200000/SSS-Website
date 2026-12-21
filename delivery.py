@@ -184,3 +184,13 @@ def group_marks(source):
  ).join('');
 ''')
     return source
+
+
+def portable(root):
+    """Spend less drawing work on small touch screens, without changing navigation."""
+    p = root/'assets/pavilion.js'
+    s = p.read_text()
+    s = s.replace("const limit=()=>paused()", "const small=matchMedia('(max-width:52em)');\n  const limit=()=>paused()")
+    s = s.replace("Math.min(2,devicePixelRatio||1)","Math.min(small.matches?1:2,devicePixelRatio||1)")
+    s = s.replace('time-prev<39','time-prev<(small.matches?62:39)').replace('i<235','i<(small.matches?119:235)')
+    p.write_text(s)

@@ -22,7 +22,7 @@ from lxml import html
 
 SITE = 'https://ss-sphere.com'
 WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
-SMOKE = ['/', '/hub/', '/decision/', '/lab/', '/templates/', '/contact/', '/toolkit/']
+SMOKE = ['/ai/','/practice/','/audit/','/roadmap/','/desk/','/insights/', '/', '/hub/', '/decision/', '/lab/', '/templates/', '/contact/', '/toolkit/']
 
 
 def save(path, data):
@@ -307,7 +307,7 @@ def main():
     p.add_argument('--chromium',help='Local browser executable, defaults to Playwright Chromium')
     p.add_argument('--axe',type=Path,help='Path to trusted axe.min.js')
     p.add_argument('--workers',type=int,default=3)
-    p.add_argument('--quick',action='store_true',help='Run the browser on seven journeys in both languages')
+    p.add_argument('--quick',action='store_true',help='Run the browser on thirteen journeys in both languages')
     p.add_argument('--static-only',action='store_true')
     p.add_argument('--widths',nargs='+',type=int,default=[320,1280])
     args=p.parse_args()

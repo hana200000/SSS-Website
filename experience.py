@@ -7,6 +7,8 @@ from pathlib import Path
 import guide
 import decision_upgrade
 import delivery
+import studio_site
+import frontdoor
 
 HERE = Path(__file__).resolve().parent
 MAIN_NAV = re.compile(r'<nav id="nav".*?</nav>', re.S)
@@ -15,21 +17,7 @@ ICON = re.compile(r'<svg.*?</svg>', re.S)
 ADVANCED = ('Life-cycle cost &amp; scoring', 'تكلفة دورة الحياة وتقييم العروض')
 COMPARE = ('Compare offers', 'قارن العروض')
 CHOOSE = ('Start by role', 'اختر حسب دورك')
-MENU = (
-    (('Services', 'الخدمات'), (
-        ('services/consulting', ('Consulting', 'الاستشارات')),
-        ('services/training', ('Training', 'التدريب')),
-        ('cases', ('Case studies', 'دراسات الحالة')),
-        ('services', ('All services', 'جميع الخدمات')))),
-    (('Tools', 'الأدوات'), (
-        ('decision', COMPARE), ('lab', ADVANCED),
-        ('templates', ('Templates', 'النماذج')),
-        ('toolkit', ('All tools', 'جميع الأدوات')))),
-    (('Library', 'المكتبة'), (
-        ('journal', ('Guides &amp; articles', 'الأدلة والمقالات')),
-        ('dictionary', ('Dictionary', 'قاموس المشتريات')),
-        ('hub', CHOOSE), ('library', ('All resources', 'جميع الموارد')))),
-)
+MENU = studio_site.MENU
 ARROW = ('<svg width="14" height="14" viewBox="0 0 16 16" fill="none" '
          'stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>')
 
@@ -43,13 +31,14 @@ def replace_once(source, before, after):
 def nav_markup(old, prefix, route, ar):
     links = {key: val for key, val in LINK.findall(old)}
     def item(path, label, cls=''):
+        path, _, fragment = path.partition('#')
         url = prefix+path+'/'
         icon = ICON.search(links.get(url if path != 'lab' else prefix+'calculators/', ''))
-        current = ' aria-current="page"' if route == url else ''
+        current = ' aria-current="page"' if route == url and not fragment else ''
         if current:
             cls = (cls + ' here').strip()
         svg = icon[0] if icon and not cls.startswith('compact') else ''
-        suffix = '#guide' if path == 'hub' else ''
+        suffix = '#guide' if path == 'hub' else ('#'+fragment if fragment else '')
         return f'<a href="{url}{suffix}" class="{cls}"{current}>{svg}{label[ar]}</a>'
     out = [old.split('>',1)[0]+'>']
     for title, entries in MENU:
@@ -58,8 +47,7 @@ def nav_markup(old, prefix, route, ar):
         out.append(f'<details class="drop6{state}"><summary>{title[ar]}{ARROW}</summary><div>')
         out.extend(item(p,l) for p,l in entries)
         out.append('</div></details>')
-    out.extend((item('about', ('About','نبذة عني')),
-                item('contact', ('Contact','تواصل معي'), 'compact'), '</nav>'))
+    out.extend((item('contact', ('Contact','تواصل معي'), 'compact'), '</nav>'))
     return ''.join(out)
 
 
@@ -173,6 +161,7 @@ def finder(root):
                 r[2] = ADVANCED[ar].replace('&amp;', '&')
             if r[0] == prefix+'decision/':
                 r[3] += '\nمذكرة توصية\nWord memo\nمذكرة وورد'
+        studio_site.index(rows,ar)
     new = hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()[:16]
     for p,rows in zip(files,data):
         rows[0][-1]['version'] = new
@@ -213,7 +202,10 @@ def apply(root: Path):
     for file in ('guide.js','guide.css'):
         shutil.copyfile(HERE/file,root/'assets'/file)
     delivery.prepare(root)
+    delivery.portable(root)
     decision_upgrade.apply(root)
+    studio_site.prepare(root)
+    studio_site.build(root)
     finder(root)
     for folder in (root/'assets',root/'assets/paired'):
         app=folder/'site.js'
@@ -253,6 +245,9 @@ def apply(root: Path):
             s=s.replace('rel="preload" as="image"', 'rel="preload" as="image" fetchpriority="high"')
         elif route == prefix+'hub/':
             s=hub(s,prefix,ar)
+        s=frontdoor.connect(s,prefix,route,ar)
+        if route[len(prefix):].rstrip('/') in studio_site.PAGES:
+            s=studio_site.streamline(s,root)
         if route in (prefix,prefix+'decision/'):
             s=bundle_styles(root,s)
             s=s.replace('<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/identity/Noto-Sans-Arabic-Bold.woff2">','')

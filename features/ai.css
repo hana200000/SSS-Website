@@ -1,0 +1,87 @@
+/* The two halves sit in reading order in both languages. */
+.sp-ai .ai-skip{gap:.15rem clamp(1rem,3vw,2.2rem);margin-block:1.2rem}
+.sp-ai .ai-skip a,.sp-ai .ai-back{display:inline-flex;min-block-size:44px;align-items:center}
+.sp-ai .ai-work{display:grid;grid-template-columns:43% 1fr;box-shadow:0 10px 40px #0631510c;border-radius:20px}
+.sp-ai .ai-editor,.sp-ai .ai-result{padding:clamp(18px,2.5vw,32px)}
+.sp-ai .ai-editor{background:white;border:1px solid var(--line);border-start-start-radius:20px;border-end-start-radius:20px}
+.sp-ai .ai-editor h2{margin-block-end:.4rem}
+.sp-ai .ai-fields,.sp-ai .ai-filters{display:grid;grid-template-columns:1fr 1fr;gap:.95rem .75rem;align-items:end}
+.sp-ai .ai-fields{margin-block:1.1rem}
+.sp-ai .ai-full{grid-column:1 / -1}
+.sp-ai #ai-workbook{margin-bottom:1rem}
+.sp-ai #ai-more-settings summary{color:var(--sea);font-size:.95rem}
+.sp-ai #ai-more-settings .ai-fields{margin-block:0 1rem}
+.sp-ai .ai-fields label,.sp-ai .ai-filters label{font-size:.93rem;margin-bottom:.3rem}
+.sp-ai .ai-fields select{font-size:1rem;padding-block:.6rem}
+.sp-ai .ai-privacy{font-size:.89rem;color:#205f5b;border-inline-start:3px solid #2a9488;padding-inline-start:.8rem}
+.sp-ai .ai-result{background:linear-gradient(143deg,#082b54 45%,#063f4c);border-start-end-radius:20px;border-end-end-radius:20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem}
+.sp-ai .ai-row,.sp-ai .ai-brow,.sp-ai .ai-key{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.sp-ai .ai-row{margin-block-end:.6rem}
+.sp-ai .ai-result .sp-tag,.sp-ai #ai-frame{color:#bbf9e8}
+.sp-ai #ai-frame{font-weight:700;border:1px solid #82b7bc;border-radius:8px;display:inline-grid;place-items:center;padding:.4rem .75rem;min-height:44px}
+.sp-ai #ai-output{color:#fff;font-size:clamp(1.3rem,2vw,1.6rem)}
+.sp-ai #ai-text{font-size:1rem;line-height:1.6;color:#eff8fb;white-space:pre-line;max-height:29rem;overflow:auto;scrollbar-color:#b7f1dd #1d4565;padding-inline-end:.42rem}
+.sp-ai #ai-text:lang(ar){line-height:1.9}
+.sp-ai #ai-hint{color:#d2e7ee;font-size:.89rem;margin:.8rem 0 0}
+.sp-ai .ai-result .sp-btn{background:#b7f1dd;color:#082b54}
+.sp-ai .ai-result .sp-ghost{background:#082f4c;color:white;border:1px solid #82b7bc}
+.sp-ai .ai-result button:hover,.sp-ai #ai-frame:hover{background:white;color:#092957}
+.sp-ai .ai-key{background:#ddf4ed;margin-block:1rem 2.7rem;padding:1.3rem clamp(18px,2.5vw,32px);border-radius:16px}
+.sp-ai .ai-key>div{flex:1 1 60%}
+.sp-ai .ai-key h3{font-size:1rem;color:#065c57;margin-block-end:.4rem}
+.sp-ai .ai-key a{display:inline-flex;align-items:center;min-height:44px}
+.sp-ai .ai-filters{grid-template-columns:1fr minmax(14rem,34%) auto;margin-block:1.3rem .85rem}
+.sp-ai .ai-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sp-ai .ai-task{display:flex;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,1.85vw,25px)}
+.sp-ai .ai-brow{color:var(--sea);font-size:.86rem;font-weight:700;margin-block-end:.85rem}
+.sp-ai .ai-brow bdi,.sp-ai .ai-frames bdi{display:inline-block;background:#e6f5f1;color:#006863;padding:.22rem .55rem;border-radius:6px;font-size:.86rem;font-family:DM,Arial,sans-serif;font-weight:700;letter-spacing:.045em;text-align:center;direction:ltr}
+.sp-ai .ai-case{font-size:.96rem;color:#405a6f}
+.sp-ai .ai-action{font-size:.96rem}
+.sp-ai .ai-task details{margin-top:auto;border-top:1px solid var(--line);margin-bottom:1.1rem}
+.sp-ai .ai-task summary{color:var(--sea)}
+.sp-ai .ai-task details p{font-size:.95rem;color:#064c48;background:#edf7f6;padding:.8rem;margin-bottom:.8rem;border-radius:.5rem}
+.sp-ai:dir(rtl) .ai-select svg{transform:scaleX(-1)}
+.sp-ai .ai-more{display:flex;margin:1rem auto}
+.sp-ai .ai-frames{margin-block:1.2rem}
+.sp-ai .ai-frames>div{display:grid;grid-template-columns:5rem 1fr;align-items:start;gap:1.15rem;border-top:1px solid var(--line);padding:.94rem .6rem}
+.sp-ai .ai-frames>div:target{background:var(--soft);outline:2px solid var(--sea)}
+.sp-ai .ai-frames bdi{margin-top:.28rem}
+@media(max-width:960px){
+ .sp-ai .ai-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sp-ai .ai-work{grid-template-columns:48% 1fr}
+ .sp-ai .ai-fields{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .sp-ai .ai-work,.sp-ai .ai-filters{grid-template-columns:1fr}
+ .sp-ai .ai-editor{border-radius:18px 18px 0 0}
+ .sp-ai .ai-result{border-radius:0 0 18px 18px}
+ .sp-ai .ai-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sp-ai .ai-editor>.ai-fields>div{grid-column:1 / -1}
+ .sp-ai .ai-key>div{flex-basis:100%}
+ .sp-ai #ai-copy{flex:1 0 100%}
+ .sp-ai .ai-result .sp-ghost{flex:auto}
+ .sp-ai .ai-skip{gap:0 1rem}
+ .sp-ai .ai-skip a{font-size:.94rem}
+}
+@media(max-width:630px){
+ .sp-ai .ai-list{grid-template-columns:1fr}
+ .sp-ai .ai-frames>div{grid-template-columns:4.3rem 1fr;gap:.78rem}
+}
+@media(max-width:435px){
+ .sp-ai .ai-fields{grid-template-columns:1fr}
+ .sp-ai .ai-result-actions .sp-ghost{padding-inline:.68rem;font-size:.93rem}
+}
+@media print{
+ .sp-ai .ai-result,.sp-ai .ai-result *{background:white!important;color:black!important}
+ .sp-ai #ai-text{max-height:none;overflow:visible}
+ .sp-ai .ai-editor,.sp-ai .ai-result-actions,.sp-ai .ai-filters,.sp-ai .ai-skip,.sp-ai .ai-more,.sp-ai .ai-select,.sp-ai .ai-back{display:none}
+ .sp-ai .ai-work{display:block}
+ .sp-ai .ai-list{display:block}
+ .sp-ai .ai-task{break-inside:avoid}
+}
+/* The server renders the controls. Reserve their place before the prompt script runs. */
+@media screen and (scripting:enabled){
+ .sp-ai #builder[hidden]{display:grid!important}
+ .sp-ai #builder[hidden] .ai-result{min-block-size:21rem}
+ .sp-ai #builder[hidden] .ai-result-actions{visibility:hidden}
+}
