@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 import guide
 import decision_upgrade
+import delivery
 
 HERE = Path(__file__).resolve().parent
 MAIN_NAV = re.compile(r'<nav id="nav".*?</nav>', re.S)
@@ -188,6 +189,7 @@ def bundle_styles(root, s):
     if not styles or styles[-1] != 'refine.css':
         raise ValueError('Unexpected page styles')
     bundle = b'\n'.join((root/'assets'/f).read_bytes() for f in styles)
+    bundle = delivery.styles(delivery.page_rules(bundle,s,root))
     name = 'page-'+hashlib.sha256(bundle).hexdigest()[:12]+'.css'
     (root/'assets'/name).write_bytes(bundle)
     s = pattern.sub('',s)
@@ -210,6 +212,7 @@ def bundle_scripts(root, s):
 def apply(root: Path):
     for file in ('guide.js','guide.css'):
         shutil.copyfile(HERE/file,root/'assets'/file)
+    delivery.prepare(root)
     decision_upgrade.apply(root)
     finder(root)
     for folder in (root/'assets',root/'assets/paired'):
@@ -244,7 +247,7 @@ def apply(root: Path):
                           '<h2>مساعد المشتريات</h2><p>يطابق المساعد سؤالك مع أدلّتنا المنشورة داخل المتصفّح، من دون إرسال السؤال أو حفظه. إذا كان تخزين الجلسة متاحًا، يتذكّر المساعد الدور والموضوع المحدّدين فقط في علامة التبويب هذه. تُمسح الاختيارات عند إغلاقها.</p>')[ar]
             s=replace_once(s,title,disclosure+'</section><section>'+title)
         if route == prefix:
-            s=home(s,prefix,ar)
+            s=delivery.home(home(s,prefix,ar))
             if ar:
                 s=replace_once(s,'<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/identity/Noto-Sans-Arabic-Regular.woff2">','')
             s=s.replace('rel="preload" as="image"', 'rel="preload" as="image" fetchpriority="high"')
@@ -252,6 +255,9 @@ def apply(root: Path):
             s=hub(s,prefix,ar)
         if route in (prefix,prefix+'decision/'):
             s=bundle_styles(root,s)
+            s=s.replace('<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/identity/Noto-Sans-Arabic-Bold.woff2">','')
             if route == prefix+'decision/':
                 s=bundle_scripts(root,s)
+            else:
+                s=delivery.scripts(delivery.inline_home_styles(root,s),root)
         path.write_text(s,encoding='utf-8')

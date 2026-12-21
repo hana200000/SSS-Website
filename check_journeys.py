@@ -111,6 +111,21 @@ def check(browser, origin, ar, mobile):
     loc("#guide-find").click()
     expect(loc("#guide-help")).to_be_visible()
     page.goto(base)
+    # Confirm that both the immediate hero and the deferred illustrations work under CSP.
+    assert loc('img[src="/assets/pavilion.webp"]').evaluate("img => img.complete && img.naturalWidth > 0")
+    loc("[data-harbor-glass]").scroll_into_view_if_needed()
+    expect(loc("[data-harbor-glass] canvas.glass10")).to_have_count(1)
+    loc("#academy .wrap > figure").scroll_into_view_if_needed()
+    if mobile:
+        expect(loc("#academy .voyage10")).to_have_count(0)
+    else:
+        expect(loc("#academy .voyage10")).to_have_count(1)
+    loc(".bookcase10").scroll_into_view_if_needed()
+    expect(loc(".turn10 button")).to_have_count(2)
+    loc(".turn10 button").last.click()
+    expect(loc(".bookcase10 .spine7").nth(1)).to_have_attribute("data-layer", "0")
+    private()
+    page.goto(base)
     loc(".launch13 a").last.click()
     expect(loc("#subject")).to_have_value("consulting")
     loc("#fullname").fill("اختبار تجريبي" if ar else "Synthetic test")
