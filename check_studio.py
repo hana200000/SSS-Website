@@ -68,10 +68,10 @@ def check(browser, origin, ar, mobile):
         expect(loc('html')).to_have_attribute('lang', lang)
         assert page.evaluate('getComputedStyle(document.body).direction') == direction
 
-    def switch(target, url):
+    def switch(target, url, settings=''):
         verify()
         link = loc('header a.language')
-        expect(link).to_have_js_property('href', origin + url)
+        expect(link).to_have_js_property('href', origin + url + settings)
         link.click()
         expect(page).to_have_url(origin + url)
         expect(loc('html')).to_have_attribute('lang', target)
@@ -123,9 +123,15 @@ def check(browser, origin, ar, mobile):
     workbook = download('#ai-workbook')
     assert len(workbook) == 25 and {r[2] for r in workbook[1:]} == {'RTF','TAG','RISE','BAB','CARE'}
     loc('#ai-save').click()
-    switch(other, alternate + 'ai/#job-clauses')
-    expect(loc('#ai-job')).to_have_value('job-clauses')
-    switch(lang, prefix + 'ai/#job-clauses')
+    loc('#ai-input').select_option('blank')
+    settings = '?tool=office&input=blank&audience=audit&format=steps&language=both'
+    for target, base in [(other, alternate), (lang, prefix)]:
+        switch(target, base + 'ai/#job-clauses', settings)
+        for key, value in [('job','job-clauses'), ('tool','office'), ('input','blank'),
+                           ('audience','audit'), ('format','steps'), ('language','both')]:
+            expect(loc('#ai-' + key)).to_have_value(value)
+        expect(loc('#ai-text')).to_contain_text('لا تبحث' if target == 'ar' else 'Do not search')
+    loc('#ai-input').select_option('case')
     next_tool('practice', '#ai-follow', '#clauses')
 
     loc('#pr-check').click()
