@@ -3,6 +3,8 @@
 Run `python3 build_site.py` from this directory with Python 3.10 or later. The build uses only the standard library. It expands the three original archives into a temporary directory, applies the source changes, and replaces the generated `ss-public` directory only after assembly succeeds. Do not edit the generated output or commit it.
 
 - `experience.py` updates shared navigation, page copy, search and the homepage example. It generates fingerprinted CSS for the home and comparison pages, and one deferred script for the comparison.
+- `delivery.py` prepares local media, filters page styles and bundles the homepage scripts. `after-fold.js` starts the ship, globe and bookshelf features as they approach the viewport. Homepages embed their CSS with exact content hashes in the generated security policy. Publish the HTML and headers together and verify the styles load with no policy errors. When adding a dynamic CSS class, retain its full name in the source or add its prefix to the keep list in `page_rules`.
+- `arabic-faces.css` pairs three versioned Arabic font subsets with the original faces for remaining characters. Keep the original licenses and font files in the site. Use new versioned filenames if replacing a subset and check joining, punctuation, diacritics and mixed Arabic and English text against the originals.
 - `guide.py`, `guide.js` and `guide.css` define the role-based paths and local question matching. `common.css` contains shared adjustments.
 - `decision_upgrade.py` updates the existing browser calculator, rounding, language behavior and editable memo. When refreshing archives, check each insertion point against the new sources and rerun tests.
 
@@ -31,6 +33,8 @@ Open the six editable documents and review the recommendation, Arabic reading di
 | 400 | 16,900 | 17,200 | A saves 300 |
 
 ## Before and after publication
+
+Run three cold Lighthouse mobile tests per homepage in alternating language order. Compare median performance, largest contentful paint and bytes transferred under matching conditions. Confirm the mobile harbor image decodes, the original WebP remains available and the bookshelf still works after scrolling with reduced motion enabled.
 
 Verify keyboard focus, zoom, reduced motion, contrast over imagery and a screen reader on a real device. Check that switching languages keeps the decision intact and only synthetic public examples appear in navigation. Preview an inquiry without sending it. Confirm delivery separately with authorization. Review Lighthouse lab results in both languages and distinguish them from 75th-percentile field measurements. Have new users try the comparison, templates and advisory inquiry unaided.
 
