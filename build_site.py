@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from tempfile import TemporaryDirectory
 import shutil
 from experience import apply
+from contact import apply as apply_contact
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'ss-public'
@@ -52,6 +53,7 @@ if __name__ == '__main__':
         stage = Path(temp) / 'site'
         assemble(stage)
         apply(stage)
+        apply_contact(stage)
         if OUTPUT.exists():
             if OUTPUT.is_symlink() or not (OUTPUT / 'assets' / 'pavilion.css').exists():
                 raise ValueError('Unexpected build output folder')

@@ -21,6 +21,7 @@ class Site(SimpleHTTPRequestHandler):
 
 def check(browser, origin, ar, mobile):
     ctx = browser.new_context(viewport={"width": 390 if mobile else 1440, "height": 860},
+                              service_workers="block",
                               reduced_motion="reduce" if mobile else "no-preference",
                               locale="ar-SA" if ar else "en-US")
     page = ctx.new_page()
@@ -129,18 +130,31 @@ def check(browser, origin, ar, mobile):
     loc(".launch13 a").last.click()
     expect(loc("#subject")).to_have_value("consulting")
     loc("#fullname").fill("اختبار تجريبي" if ar else "Synthetic test")
-    loc("#email").fill("test@example.invalid")
+    loc("#email").fill("invalid")
     loc("#message").fill(("أرغب في مراجعة قرار التجديد. " if ar else "Review the renewal decision. ")+marker)
-    loc("#preview-inquiry").click()
-    expect(loc("#draft-body")).to_contain_text(marker)
-    href = unquote(loc("#open-draft").get_attribute("href"))
-    assert href.startswith("mailto:") and marker in href
+    loc("#send-inquiry").click()
+    expect(loc("#email")).to_be_focused()
+    expect(loc("#err-email")).to_be_visible()
+    loc("#email").fill("test@example.invalid")
+    expect(loc("#err-email")).to_have_count(0)
+    assert marker in loc("#message").input_value()
     private()
     ctx.close()
     print("PASS", browser.browser_type.name, root, "mobile" if mobile else "desktop", flush=True)
 
 
-def run(args):
+def journeys(browser, origin):
+    for ar in (False, True):
+        for mobile in (True, False):
+            check(browser, origin, ar, mobile)
+    for root in ["/", "/ar/"]:
+        page = browser.new_page(java_script_enabled=False)
+        page.goto(origin+root+"hub/#guide")
+        expect(page.locator(".guide-basic a").first).to_be_visible()
+        page.close()
+
+
+def run(args, suite=journeys):
     Site.policy = next(s.split(": ", 1)[1] for s in (args.root / "_headers").read_text().splitlines()
                        if s.strip().startswith("Content-Security-Policy:"))
     with ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Site, directory=args.root)) as http:
@@ -152,22 +166,19 @@ def run(args):
                 executable = args.chromium if name == "chromium" and args.chromium else engine.executable_path
                 browser = engine.launch(executable_path=executable)
                 print(name, browser.version, flush=True)
-                for ar in (False, True):
-                    for mobile in (True, False):
-                        check(browser, origin, ar, mobile)
-                for root in ["/", "/ar/"]:
-                    page = browser.new_page(java_script_enabled=False)
-                    page.goto(origin+root+"hub/#guide")
-                    expect(page.locator(".guide-basic a").first).to_be_visible()
-                    page.close()
+                suite(browser, origin)
                 browser.close()
         http.shutdown()
 
 
-if __name__ == "__main__":
+def main(suite):
     parser = argparse.ArgumentParser()
     parser.add_argument("root", type=Path, help="Built public directory")
     parser.add_argument("--chromium", help="Override local Chromium executable")
     parser.add_argument("--engines", nargs="+", default=["chromium", "firefox", "webkit"],
                         choices=["chromium", "firefox", "webkit"])
-    run(parser.parse_args())
+    run(parser.parse_args(), suite)
+
+
+if __name__ == "__main__":
+    main(journeys)
