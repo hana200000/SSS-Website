@@ -323,7 +323,7 @@ def apply(root: Path):
     voyage.write_text(animation,encoding='utf-8',newline='\n')
     harbor = root/'assets/harbor.js'
     s = replace_once(harbor.read_text(encoding='utf-8'), "$('quantityText').textContent=u;",
-                     "if($('continue-example')) $('continue-example').hash='example-'+q;\n $('quantityText').textContent=u;")
+                     "if($('continue-example')) $('continue-example').hash='example-'+q;\n if($('edit-example')) $('edit-example').hash='example-'+q;\n $('quantityText').textContent=u;")
     harbor.write_text(s,encoding='utf-8', newline='\n')
     entry_states.prepare(root)
     continuity.install(root)

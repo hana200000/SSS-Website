@@ -26,8 +26,25 @@ def _icon(name):
             f'<path d="{paths[name]}"/></svg>')
 
 
+# The read-only explanation must be present even when the script never arrives.
+_MESSAGES = {
+    "en": ("This example is read-only until the calculator loads. If you cannot edit the numbers, use the workbook.", "Open Excel workbook", "Prepare a decision memo", "Could not open that page. Your entries are still here. Please try again."),
+    "ar": ("هذا المثال للقراءة فقط إلى أن تُحمّل الحاسبة. إذا تعذّر تعديل الأرقام، استخدم ملف إكسل.", "فتح ملف إكسل", "إعداد مذكرة القرار", "تعذّر فتح الصفحة. مدخلاتك محفوظة هنا. حاول مرة أخرى."),
+    "de": ("Bis der Rechner geladen ist, bleibt das Beispiel schreibgeschützt. Wenn sich die Zahlen nicht ändern lassen, nutzen Sie die Excel-Datei.", "Excel-Datei öffnen", "Entscheidungsvorlage erstellen", "Die Seite konnte nicht geöffnet werden. Ihre Eingaben bleiben auf dieser Seite. Bitte erneut versuchen."),
+    "zh-Hans": ("计算器加载完成前，此示例为只读。如果无法修改数字，请使用工作簿。", "打开 Excel 工作簿", "编写决策备忘录", "页面无法打开。您的输入仍保留在此页，请重试。"),
+    "es": ("Este ejemplo es de solo lectura hasta que se cargue la calculadora. Si no puede cambiar las cifras, utilice el archivo de Excel.", "Abrir el archivo de Excel", "Preparar una nota de decisión", "No se pudo abrir la página. Sus datos siguen aquí. Vuelva a intentarlo."),
+    "fr": ("Cet exemple est en lecture seule pendant le chargement du calculateur. Si vous ne pouvez pas modifier les chiffres, utilisez le classeur Excel.", "Ouvrir le classeur Excel", "Préparer une note de décision", "Impossible d’ouvrir la page. Vos données sont toujours ici. Veuillez réessayer."),
+    "pt-BR": ("Este exemplo é somente para leitura até a calculadora carregar. Se não puder editar os números, use a planilha.", "Abrir a planilha do Excel", "Preparar uma nota de decisão", "Não foi possível abrir a página. Seus dados continuam aqui. Tente novamente."),
+    "hi": ("कैलकुलेटर लोड होने तक यह उदाहरण केवल पढ़ने के लिए है। अगर आप संख्याएँ नहीं बदल पा रहे हैं, तो एक्सेल फ़ाइल का उपयोग करें।", "एक्सेल फ़ाइल खोलें", "निर्णय का मसौदा बनाएँ", "पेज नहीं खुल सका। आपके दर्ज किए हुए मान यहीं हैं। फिर कोशिश करें।"),
+    "ja": ("計算ツールの読み込みが終わるまで、この例は読み取り専用です。数値を変更できない場合は、Excel ファイルをご利用ください。", "Excel ファイルを開く", "決裁用メモを作成", "ページを開けませんでした。入力内容はこのページに残っています。もう一度お試しください。"),
+}
+
+
 def render(lang, c):
     """Return the calculator body. The host page supplies the H1, summary and guide."""
+    notice, workbook, memo, failure = map(escape, _MESSAGES[lang])
+    destination = 'ar' if lang == 'ar' else 'en'
+    suffix = '' if lang in ('en', 'ar') else ' · English'
     def t(key):
         return escape(c[key], quote=True)
 
@@ -65,6 +82,10 @@ def render(lang, c):
 
     return f"""<section class="cw-widget" lang="{escape(lang, quote=True)}" aria-label="{t('title')}"
       data-lower-label="{t('lower')}" data-equal-label="{t('tie')}">
+      <p class="cw-fallback" id="cw-fallback">{notice}
+        <a href="/assets/templates/bid-{destination}.xlsx" download>{workbook}{suffix}</a>
+      </p>
+      <p class="cw-fallback" id="cw-retry" role="alert" hidden>{failure}</p>
       <div class="cw-controls">
         <div class="cw-top">
           {field("qty", "qty", 200)}
@@ -79,6 +100,7 @@ def render(lang, c):
         <p id="cw-error" class="cw-error" role="alert" hidden>{t("invalid")}</p>
         <div role="status" aria-live="polite" aria-atomic="true">
           <div class="cw-results" id="cw-result" data-lower="b">
+            <p class="cw-count">{t("qty")} <bdi id="cw-count" dir="ltr">{_number(200, lang)}</bdi></p>
             {line("a", 8900)}
             {line("b", 8600)}
             <div class="cw-bottom">
@@ -91,5 +113,6 @@ def render(lang, c):
             </div>
           </div>
         </div>
+        <button type="button" class="cw-memo" id="cw-memo" hidden>{memo}{suffix}</button>
       </div>
     </section>"""

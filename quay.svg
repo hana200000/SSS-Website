@@ -1,0 +1,23 @@
+<svg id="harbour" viewBox="0 0 640 222" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#0a3447"/><stop offset="1" stop-color="#277e86"/></linearGradient>
+<linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffe9ab"/><stop offset="1" stop-color="#ffb279"/></linearGradient>
+<pattern id="corr" patternUnits="userSpaceOnUse" width="9" height="34"><path d="M3 4v27" stroke="#925323" stroke-width="3" opacity=".45"/></pattern>
+<g id="box"><rect width="43" height="20" rx="1"/><path stroke="#102e39" opacity=".32" stroke-width="2" d="M6 3v14m6 0V3m6 0v14m6 0V3m6 0v14m6 0V3"/></g>
+<g id="wheel"><circle r="10" fill="#071f2e"/><circle r="5" fill="#bed9d5"/><circle r="2.5" fill="#39636c"/></g>
+<g id="dock" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 0l30-78L62 0M13-31h36M18-47h24M30-78v-24M-34-67h128"/><path stroke-width="2" d="M-29-66l59-36 59 36M77-66v34m-4 0h8"/></g></defs>
+<path fill="url(#sky)" d="M0 0h640v167H0z"/><circle fill="url(#sun)" cx="481" cy="100" r="53"/>
+<g fill="none" stroke="#adf2e3" stroke-linecap="round" opacity=".8"><path d="M406 41q7 0 9 6 2-6 10-6M378 56q6 0 8 4 3-4 8-4M580 74q5 0 7 4 4-4 8-4" stroke-width="2"/>
+<path d="M337 78h88m-13 9h62m-103-7h8m164-27h50m-34 7h20m-339 41h85" opacity=".6"/></g>
+<path fill="#1a5d6d" d="M0 147V98h24V82h25v18h8V62h8V47h3v15h6v35h37v16h80v-8h52V72h18V58h3v14h4v38h9V99h6V86h15v21h13V87l27-10v33h14v-8h50v14h52l22-9v5h12v-6h20v8h32V95h52v24h48v28z"/>
+<use href="#dock" transform="translate(524 141) scale(.88)" color="#144556"/><use href="#dock" transform="translate(609 141) scale(-.63 .63)" color="#124151"/>
+<path fill="#46a69f" d="M0 139h640v37H0z"/><path stroke="#addfcf" stroke-width="2" opacity=".7" d="M23 144h120m60 6h98m65 11h111m35-15h114m-104 9h40m-436-8h35m-95 7h64"/>
+<g id="ship" transform="translate(260,0)"><path fill="#c5e2d5" d="M6 130v-25h9V95h-4v-4h8V76h3v15h18v4h-3v35z"/><path stroke="#113849" stroke-width="4" d="M18 98h17m-15 9h7"/>
+<use href="#box" x="44" y="106" fill="#f2aa55"/><use href="#box" x="89" y="106" fill="#4cbbb0"/><use href="#box" x="134" y="106" fill="#c7eed0"/><use href="#box" x="89" y="84" fill="#bc6952"/><use href="#box" x="44" y="84" fill="#68cec4"/><path fill="#0b2a42" d="M0 124h180l6-7h34l-21 28H14z"/><path d="M11 141h191l-5 6H17z" fill="#df7656"/><path d="M23 151h158m-102 5h62" stroke="#abebda" stroke-width="2" opacity=".7"/></g>
+<path d="M0 168H640V222H0Z" fill="#0a3447"/><path d="M0 168H640M0 202H640" stroke="#76b7b0" opacity=".8" stroke-width="2"/><path d="M0 216H640" stroke-dasharray="20 20" stroke="#4c8085" opacity=".8" stroke-width="2"/>
+<g stroke="#90dacc" fill="none"><path d="M32 192L86 51l54 141M51 143h70M86 52V7" stroke-width="10"/><path d="M12 50L86 7l210 43M86 7l101 43" stroke-width="3"/><path d="M12 48h319" stroke-width="10"/><path d="M13 55h319" stroke="#06263b" stroke-width="3"/></g>
+<path d="M104 56h31v20h-22z" fill="#f4d187"/><path d="M110 59h21v11h-17z" fill="#194254"/><path d="M21 193h22m85 0h22" stroke-width="10" stroke="#0a2235"/>
+<g id="rig" transform="translate(270 0)"><rect x="-20" y="44" width="40" height="14" rx="2" fill="#fcae53"/><path id="cable" d="M-15 57L-50 65M15 57L50 65" stroke="#ffdc97" stroke-width="3" fill="none"/><path id="hook" transform="translate(0 66)" d="M-58 0h116" stroke="#ffe4a6" stroke-width="5"/></g>
+<g id="truck" transform="translate(451 0)"><path d="M-77 177H127v11H-77Z" fill="#041d2f"/><path d="M75 176v-42h35l19 26v23H75z" fill="#caf791"/><path d="M89 140h18l12 17H89Z" fill="#19495a"/><path d="M81 139v34m9-9h8" stroke="#417467" stroke-width="3"/><path d="M118 176h13" stroke="#fff5cc" stroke-width="5"/><use href="#wheel" x="-56" y="191"/><use href="#wheel" x="-32" y="191"/><use href="#wheel" x="52" y="191"/><use href="#wheel" x="104" y="191"/></g>
+<g id="crate" transform="translate(451 143)"><rect x="-72" width="144" height="34" fill="#ffbc54" rx="3"/><rect x="-72" width="144" height="34" fill="url(#corr)"/><rect x="-52" y="1" width="104" height="32" fill="#ffcf77"/><text id="tag" x="0" y="25" font-family="Arial,sans-serif" font-size="23" font-weight="700" direction="ltr" text-anchor="middle" fill="#0a3447">+ 900</text></g>
+</svg>

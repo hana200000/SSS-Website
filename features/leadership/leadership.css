@@ -72,3 +72,23 @@
 @media(max-width:43em){.ls .ls-lead{grid-template-columns:1fr;gap:1.5rem}.ls .ls-lead>svg{display:none}.ls .ls-h1 figure{width:11rem;grid-row:1}.ls .ls-h1 img{border-radius:50%;height:11rem;object-fit:cover;object-position:center 22%}.ls .ls-act,.ls .ls-nav{gap:.9rem 1rem}.ls .ls-lead{padding-block:2rem}.ls .ls-market{gap:.6rem}.ls .ls-card>div{max-height:none}}
 @media print{.ls .ls-lead,.ls .ls-body{display:block;padding-block:1rem}.ls .ls-hero,.ls .ls-hero *{background:white!important;color:black!important}.ls .ls-art,.ls .ls-nav,.ls .ls-act,.ls figure,.ls form{display:none!important}.ls .ls-market,.ls .ls-inset{break-inside:avoid}.ls h1{font-size:24pt}.ls h2{font-size:18pt}.ls .ls-copy>p{font-size:11pt}}
 @media screen and (scripting:enabled){#ls-match[hidden]{display:block!important;visibility:hidden}}
+
+.ls .ls-published{color:#365673;font-size:.98rem;font-weight:700;display:block;margin-bottom:1.3rem}
+.ls .ls-case{margin-block-end:clamp(2.6rem,5vw,4.5rem);border-bottom:1px solid #bad4d3;padding:0 0 2.15rem}
+.ls .ls-case .ls-tag{color:var(--leaf);margin-top:0}
+.ls .ls-evidence{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:1.8rem 0;counter-reset:evidence;gap:.12rem}
+.ls .ls-evidence li{list-style:none;background:var(--mist);color:var(--ink);padding:1.5rem;margin:0;counter-increment:evidence}
+.ls .ls-evidence li:first-child{border-start-start-radius:1.1rem;border-end-start-radius:1.1rem}
+.ls .ls-evidence li:last-child{border-start-end-radius:1.1rem;border-end-end-radius:1.1rem;background:#0b3847;color:white}
+.ls .ls-evidence strong{font-size:1.2rem;display:flex;align-items:center;gap:.58rem;color:inherit}
+.ls .ls-evidence strong:before{content:counter(evidence,decimal-leading-zero);font-size:.85rem;border-radius:50%;background:#c1f095;color:#0c3c3b;min-width:2.1rem;min-height:2.1rem;display:grid;place-items:center}
+.ls .ls-evidence p{color:inherit;margin-block-end:0}
+@media(max-width:54rem){
+ .ls .ls-evidence{grid-template-columns:minmax(0,1fr)}
+ .ls .ls-evidence li:first-child{border-radius:1rem 1rem 0 0}
+ .ls .ls-evidence li:last-child{border-radius:0 0 1rem 1rem}
+}
+@media print{.ls .ls-evidence li:last-child{color:#0b3847}}
+
+.ls .ls-act a.ls-link{display:inline-flex;align-items:center;min-height:44px}
+.ls .ls-h1 .ls-act{gap:.55rem 1.4rem}

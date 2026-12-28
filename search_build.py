@@ -100,6 +100,10 @@ def runtime(js):
     # ranker untouched for library filters, spelling and more specific queries.
     js=single(js,"  function render() {",r"""  const destinations=new Map();
   for(const [path,queries] of [
+    ['savings/', ['calculate savings','procurement savings calculator','savings calculator','net savings','savings calculation','cost savings','calculate cost savings','حساب الوفورات','حساب التوفير','حساب الوفر','حاسبة الوفورات','حاسبة التوفير','وفورات المشتريات','صافي الوفورات','حساب وفورات المشتريات','احتساب الوفورات']],
+    ['compare/', ['compare offers','offer comparison','compare quotes','compare prices','compare bids','delivered cost','compare delivered costs','مقارنة العروض','قارن العروض','مقارنة الأسعار','مقارنة عروض الأسعار','قارن عرضين','مقارنة التكلفة']],
+    ['decision/', ['decision memo','offer decision memo','bid decision memo','مذكرة القرار','مذكرة الترسية']],
+    ['gcc/', ['Etimad','Etimad tenders','Saudi public tenders','منصة اعتماد','اعتماد','منافسات اعتماد','local content','Saudi local content','المحتوى المحلي','المحتوى المحلي السعودي']],
     ['dashboard/', ['dashboard','procurement dashboard','procurement KPI dashboard',
       'لوحة التحكم','لوحة المشتريات','لوحة الأداء','لوحة المؤشرات','لوحة مؤشرات المشتريات',
       'لوحة تحكم المشتريات','لوحة أداء المشتريات','لوحة مؤشرات أداء المشتريات']],

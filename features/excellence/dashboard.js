@@ -8,6 +8,43 @@ const lang=ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB';
 const num=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money=n=>n===null?'—':num(n/100,n%100?2:0), sar=t('SAR','ر.س'), cash=n=>n===null?'—':money(n)+' '+sar;
 const pct=(n,d)=>d?num(n/d*100,1)+'%':'—', pad=x=>String(x).padStart(2,'0');
+// Keep target checks in integer halalas, order counts or days. Do not let
+// one-decimal display rounding disguise a near miss (or an overachievement).
+function atTarget(n,d,target){
+ const value=n/d,delta=n-target*d;
+ if(!delta||Math.abs(delta)*20>d)return num(value,1);
+ const close=num(value,3);
+ return close===num(target,3)?(delta<0?'< ':'> ')+target:close;
+}
+function rate(n,d,target){
+ return d?atTarget(n*100,d,target)+'%':'—';
+}
+// Like the import template and all monetary KPIs, use Latin digits in both
+// languages. Arabic one, dual and counted forms differ even in short labels.
+function orderCount(n,closed=false){
+ if(!ar)return n+(closed?' closed':'')+(n===1?' order':' orders');
+ if(!n)return closed?'لا توجد أوامر شراء مغلقة':'لا توجد أوامر';
+ if(n===1)return closed?'أمر شراء مغلق واحد':'أمر واحد';
+ if(n===2)return closed?'أمرا شراء مغلقان':'أمران';
+ if(n%100>=3&&n%100<=10)return n+(closed?' أوامر شراء مغلقة':' أوامر');
+ if(n%100>=11)return n+(closed?' أمر شراء مغلقًا':' أمرًا');
+ return n+(closed?' أمر شراء مغلق':' أمر');
+}
+function supplierCount(n){
+ if(!ar)return n+(n===1?' supplier':' suppliers');
+ if(!n)return 'لا يوجد مورّدون';
+ if(n===1)return 'مورّد واحد';
+ if(n===2)return 'مورّدان';
+ return n+(n%100>=3&&n%100<=10?' مورّدين':n%100>=11?' مورّدًا':' مورّد');
+}
+function dayCount(label){
+ if(/^[<>] /.test(label))return t(label[0]+' ',label[0]==='<'?'أقل من ':'أكثر من ')+dayCount(label.slice(2));
+ const n=Number(label.replace(/,/g,''));
+ if(!ar)return label+(n===1?' day':' days');
+ if(n===2)return 'يومان';
+ if(n%100>=3&&n%100<=10&&Number.isInteger(n))return label+' أيام';
+ return label+(n%100>=11||!Number.isInteger(n)?' يومًا':' يوم');
+}
 const fmt=new Intl.DateTimeFormat(lang,{month:'short',year:'numeric',timeZone:'UTC'});
 const month=m=>fmt.format(new Date(m+'-01T00:00:00Z'));
 const header='order_id,requested,released,category,supplier,spend_sar,baseline_sar,contract,otif';
@@ -141,7 +178,7 @@ function refresh(){
  $('report').disabled=!n;
  $('source').textContent=custom?t('Local CSV','ملف محلي'):t('Fictional data','بيانات افتراضية');
  $('demo').hidden=!custom;
- $('scope').textContent=n+t(' closed orders · SAR excluding VAT',' أمر شراء مغلق · ريال سعودي قبل الضريبة');
+ $('scope').textContent=orderCount(n,true)+t(' · SAR excluding VAT',' · ريال سعودي قبل الضريبة');
  lines=['SS Sphere  /  '+ux.querySelector('h1').textContent,$('source').textContent,$('scope').textContent,from+' — '+to,cat||t('All categories','كل الفئات'),sup||t('All suppliers','كل المورّدين'),''];
  if(!n){
   const msg=from>to?t('The start month must precede or match the end month.','يجب ألا يسبق شهر النهاية شهر البداية.'):t('No orders match these filters. Try another selection.','لا توجد أوامر مطابقة. جرّب خيارات أخرى.');
@@ -150,18 +187,22 @@ function refresh(){
  const spend=total(view),covered=total(view.filter(r=>r.contract==='Y')),eligible=view.filter(r=>r.base!==null);
  const net=eligible.length?sum(eligible,r=>r.base-r.cost):null,assessed=view.filter(r=>r.otif!=='NA').length,ok=view.filter(r=>r.otif==='Y').length;
  const days=sum(view,r=>r.days), [main,share]=group(view,'sup')[0],vendors=group(view,'sup').length;
- const count=(v,d)=>v+' / '+d, goal=t('Target','الهدف'), vs=t('orders','أوامر');
+ const count=(v,d)=>v+t(' / ',' من ')+d;
+ const minimum=goal=>t('Target ≥ ','الحد الأدنى ')+goal+'%';
+ // The minimum increase in contracted spend at a fixed denominator, in whole halalas.
+ const gap=Math.ceil((spend*goals[0]-covered*100)/100);
+ const shortfall=gap>0?' · '+t('Shortfall ','الفجوة ')+cash(gap):'';
  const marks=[
- ['chart',t('Invoiced spend','الإنفاق المفوتر'),money(spend),sar+' · '+vendors+t(' suppliers',' مورّدين')],
+ ['chart',t('Invoiced spend','الإنفاق المفوتر'),money(spend),sar+' · '+supplierCount(vendors)],
  ['price',t('Net variance','صافي الفرق'),money(net),sar+' · '+count(eligible.length,n)+' '+t('with baseline','بمرجع'),net===null?null:net>=0],
- ['contract',t('Contract coverage','التغطية التعاقدية'),pct(covered,spend),goal+' ≥ '+goals[0]+'%',covered*100>=spend*goals[0]],
- ['truck',t('On time in full','التسليم الكامل في الموعد'),pct(ok,assessed),count(ok,assessed)+' · ≥ '+goals[1]+'%',assessed?ok*100>=goals[1]*assessed:null],
- ['clock',t('PO cycle','مدة إصدار الأمر'),num(days/n,1)+' '+t('days','يوم'),goal+' ≤ '+goals[2]+' '+t('days','يوم'),days<=goals[2]*n]
+ ['contract',t('Contract coverage','التغطية التعاقدية'),rate(covered,spend,goals[0]),minimum(goals[0])+shortfall,covered*100>=spend*goals[0]],
+ ['truck',t('On time in full','التسليم الكامل في الموعد'),rate(ok,assessed,goals[1]),count(ok,assessed)+' · '+minimum(goals[1]),assessed?ok*100>=goals[1]*assessed:null],
+ ['clock',t('PO cycle','مدة إصدار الأمر'),dayCount(atTarget(days,n,goals[2])),t('Target ≤ ','الحد الأقصى ')+dayCount(String(goals[2])),days<=goals[2]*n]
  ];
  const kpis=marks.map(([symbol,name,value,note,good],i)=>{
   const state=good===undefined?'':good===null?t('No data','غير متاح'):i===1?(net===0?t('Even','متعادل'):good?t('Favourable','إيجابي'):t('Adverse','سلبي')):good?t('Met','محقق'):t('Review','للمراجعة');
   lines.push(name+'   '+value+'   '+note+'   '+state);
-  return '<div class="ux-panel ux-kpi"><div class="ux-row ux-between">'+icon(symbol)+(state?'<small class="'+(good===false?'warn':'')+'">'+state+'</small>':'')+'</div><h2>'+name+'</h2><strong><bdi dir="ltr">'+value+'</bdi></strong><span>'+note+'</span></div>';
+  return '<div class="ux-panel ux-kpi"><div class="ux-row ux-between">'+icon(symbol)+(state?'<small class="'+(good===false?'warn':'')+'">'+state+'</small>':'')+'</div><h2>'+name+'</h2><strong><bdi dir="'+(ar&&symbol==='clock'?'rtl':'ltr')+'">'+esc(value)+'</bdi></strong><span>'+esc(note)+'</span></div>';
  }).join('');
  queues=[
  ['coverage',t('Outside contract','خارج العقود'),r=>r.contract==='N'],
@@ -176,8 +217,8 @@ function refresh(){
  lines.push('',t('Spend covered','الإنفاق المغطى')+'   '+cash(covered),leading,t('Variance is not validated savings.','الفرق ليس وفرًا معتمدًا.'),'',heading,note);
  const href=ux.querySelector('.ux-links a').getAttribute('href');
  const qhtml=queues.map(({key,name,rows,amount},i)=>{
-  lines.push(name+'   '+cash(amount)+'   '+rows.length+' '+vs);
-  return '<div class="ux-queue"><strong>'+name+'</strong>'+b(cash(amount))+btn('q'+i,rows.length+' '+vs)+'<a href="'+href+'#'+key+'">'+t('Review guide','دليل المراجعة')+icon('next')+'</a></div>';
+  lines.push(name+'   '+cash(amount)+'   '+orderCount(rows.length));
+  return '<div class="ux-queue"><strong>'+name+'</strong>'+b(cash(amount))+btn('q'+i,orderCount(rows.length))+'<a href="'+href+'#'+key+'">'+t('Review guide','دليل المراجعة')+icon('next')+'</a></div>';
  }).join('');
  for(const [k,title] of [['m',t('Month','الشهر')],['cat',t('Category','الفئة')],['sup',t('Supplier','المورّد')]]){
   lines.push('',title);

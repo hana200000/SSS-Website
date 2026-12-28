@@ -64,3 +64,18 @@
     filterItems();
   }
 })();
+
+(() => {
+  const detail = document.querySelector('.ds-advanced');
+  if (!detail) return;
+  function revealComparison() {
+    const key=location.hash.slice(1);
+    const target=key && document.getElementById(key);
+    if(target && detail.contains(target)) {
+      detail.open=true;
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  revealComparison();
+  window.addEventListener('hashchange',revealComparison);
+})();

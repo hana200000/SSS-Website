@@ -163,7 +163,9 @@ def audit(browser,origin):
    if not offline:
     for k in ('dashboard','excellence'):
      expect(loc('#nav a[href="'+('/ar/' if ar else '/')+k+'/"]')).to_have_count(1)
-    assert loc('#nav .here').get_attribute('href').endswith('excellence/')
+    current = loc('#nav a[aria-current="page"]')
+    expect(current).to_have_count(1)
+    expect(current).to_have_attribute('href', ('/ar/' if ar else '/')+'excellence/')
    ctx.close()
    assert not errors,errors[:5]
    assert all(not row for name,row in a11y),a11y

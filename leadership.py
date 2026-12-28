@@ -5,13 +5,16 @@ from zipfile import ZipFile
 from html import escape as e, unescape
 import json, re, math
 import intelligence as studio
-from executive import commercial_cases
+from executive import WORLDCC, PROCURIST
 from static_assets import fingerprint
 
 SRC=Path(__file__).resolve().parent/'features'/'leadership'
 SITE='https://ss-sphere.com'
 AUTHOR=('Abdulmajeed Al Sheraim','عبدالمجيد آل شريم')
 NOTES=json.loads((SRC/'fieldnotes.json').read_text(encoding='utf8'))
+# First publication of the six articles verified against the public responses for
+# b01fb38 on 28 December 2026. Keep genuine editorial dates independent of builds.
+FIELD_DATES={'renewal':'2026-12-28','savings':'2026-12-28','supplier-risk':'2026-12-28'}
 NEWS='https://www.linkedin.com/newsletters/saudi-procurement-brief-6996120341525749761'
 LINKEDIN='https://www.linkedin.com/in/abdulmajeed-alsheraim/'
 X='https://x.com/A_AlSheraim666'
@@ -90,23 +93,27 @@ def render(k,ar):
     if k in studio.PAGES:
         body=studio.render(k,ar,link,cta,hero,engraving)
     elif k=='fieldnotes':
-        intro=hero(link('portfolio',name)+' · '+t('Strategy & practice','الاستراتيجية والتطبيق'),description=t(
+        intro=hero(link('about',name)+' · '+t('Strategy & practice','الاستراتيجية والتطبيق'),description=t(
           'Would you renew a contract if 98% of repairs closed on time? Find out how twelve reopened orders change the decision.',
           'هل تجدّد عقدًا إذا أُغلقت ٩٨٪ من أوامر الصيانة في موعدها؟ انظر كيف تؤثر إعادة فتح ١٢ أمرًا في قرارك.'),
-          actions=cta('fieldnotes/renewal',t('Read the opening note','اقرأ المقال الأول'))+link('portfolio',t('About the author','عن الكاتب')))
+          actions=cta('fieldnotes/renewal',t('Read the opening note','اقرأ المقال الأول'))+link('about',t('About the author','عن الكاتب')))
         first=callout(t('Bring a question to your next review','سؤال لاجتماعك المقبل'),t('Find a decision guide or run a monthly check using evidence from your own team.','اختر دليلًا لقرار محدد أو قيّم ممارسات فريقك شهريًا بالرجوع إلى سجلاته.'),cta('adviser',LABELS[4][ar])+link('procurement-index',LABELS[2][ar])+link('gcc',LABELS[3][ar]))
         community=callout(t('Keep reading','تابع القراءة'),t('I write Saudi Procurement Brief in English. For Arabic and English sessions, explore the talks and volunteer mentoring programme.','أكتب نشرة Saudi Procurement Brief بالإنجليزية. ويمكنك متابعة اللقاءات وبرنامج الإرشاد التطوعي بالعربية والإنجليزية.'),link(NEWS,t('Newsletter on LinkedIn','النشرة على لينكدإن'))+link(X,t('Follow on X','تابعني على إكس'))+link('speaking',t('Talks','اللقاءات'))+link('services/volunteering',t('Mentoring','الإرشاد')))
         body=intro+panel('<h2>'+t('Decisions in practice','قرارات من واقع العمل')+'</h2><div class="ls-grid">'+''.join(map(item,range(3)))+'</div><div class="ls-pair">'+first+community+'</div>')
     elif k.startswith('fieldnotes/'):
         n=idx-5
         a=NOTES[n][lang]
-        intro=hero(link('fieldnotes',LABELS[0][ar])+f' · 0{n+1}',actions=link('portfolio',name)+link('#check',t('Go to checklist','انتقل إلى قائمة المراجعة')))
+        intro=hero(link('fieldnotes',LABELS[0][ar])+f' · 0{n+1}',actions=link('about',name)+link('#check',t('Go to checklist','انتقل إلى قائمة المراجعة')))
+        published=FIELD_DATES[NOTES[n]['slug']]
+        date_label=t('Published 28 December 2026','نُشر في ٢٨ ديسمبر ٢٠٢٦')
+        date=f'<time class="ls-published" datetime="{published}">{date_label}</time>'
         paragraphs=''.join('<h2>'+e(x['heading'])+'</h2><p>'+e(x['body'])+'</p>' for x in a['sections'])
         example=a['example']
         box='<aside class="ls-inset"><span class="ls-tag">'+t('Worked example · fictional figures','مثال توضيحي بأرقام افتراضية')+'</span><h2>'+e(example['heading'])+'</h2><p>'+e(example['body'])+'</p></aside>'
         checklist='<h2 id="check">'+t('Before the next meeting','قبل الاجتماع المقبل')+'</h2><ul>'+''.join('<li>'+e(c)+'</li>' for c in a['checklist'])+'</ul>'
         end=callout(t('Try it on a decision','طبّق الفكرة على قرارك'),e(a['takeaway']),cta(a['tool'].strip('/'),a['tool_label'])+link('fieldnotes/'+NOTES[(n+1)%3]['slug'],t('Next article','المقال التالي')))
-        body='<article>'+intro+panel('<p class="ls-open">'+e(a['intro'])+'</p>'+paragraphs+box+checklist+end,'ls-copy')+'</article>'
+        end=end.replace('</div></div>',link('field-guide/#'+NOTES[n]['slug'],t('See the illustrated example','شاهد المثال المصوّر'))+'</div></div>')
+        body='<article>'+intro+panel(date+'<p class="ls-open">'+e(a['intro'])+'</p>'+paragraphs+box+checklist+end,'ls-copy')+'</article>'
     elif k=='procurement-index':
         body=hero(t('SS Sphere · Team self-assessment','SS Sphere · تقييم ذاتي للفريق'),actions=link('assessment',t('Explore the full maturity assessment','التقييم التفصيلي للنضج'))+link('dashboard',t('Performance dashboard','لوحة الأداء')))+panel((SRC/f'index_{lang}.html').read_text(encoding='utf8'))
     elif k=='gcc':
@@ -124,20 +131,46 @@ def render(k,ar):
         body=hero(t('GCC · Bid preparation','دول مجلس التعاون · إعداد العروض'))+panel('<div id="markets" class="ls-act">'+links+'</div><p>'+notice+'</p>'+regions)
     elif k=='portfolio':
         pdf='/assets/cv/Abdulmajeed-Al-Sheraim-Executive-CV-'+lang.upper()+'.pdf'
-        actions=link(pdf,t('Download CV · PDF','تنزيل السيرة · PDF'),'ls-btn',True)+link('about/#mandate',t('Discuss an executive mandate','مناقشة فرصة قيادية'))
+        actions=link(pdf,t('Download CV · PDF','تنزيل السيرة · PDF'),'ls-btn',True)+link(base+'contact/?topic=leadership',t('Discuss a leadership role','مناقشة فرصة قيادية'))+link('about/#mandate',t('Discuss an executive mandate','مناقشة فرصة قيادية'))
         photo=f'<figure><img fetchpriority="high" src="/assets/portrait-sm.webp" width="580" height="725" alt="{name}"><figcaption>{t("AI-assisted lighting","إضاءة محسّنة بمساعدة الذكاء الاصطناعي")}</figcaption></figure>'
         intro=hero(t('CPO portfolio · Riyadh, Saudi Arabia','ملف القيادة التنفيذية للمشتريات · الرياض، السعودية'),name,t(
           'Managing Director & Principal Consultant at Strategic Sourcing Sphere. I started in contracting at Saudi Aramco in 2012. I now advise public and private organisations on sourcing, supplier risk and contract performance.',
           'المدير العام والمستشار الرئيسي في Strategic Sourcing Sphere. بدأت مسيرتي في العقود بأرامكو السعودية عام ٢٠١٢. واليوم أقدّم المشورة للجهات الحكومية والخاصة في التوريد ومخاطر الموردين وأداء العقود.'),actions,photo)
-        records='<h2>'+t('Commercial decisions','قرارات تجارية')+'</h2><p>'+t(
-          'Choose a case to explore in an interview. Each question focuses on a decision and the evidence behind it.',
-          'اختر حالة لمناقشتها في المقابلة. يركّز كل سؤال على قرار واحد والأدلة التي يستند إليها.')+'</p>'
-        for label,title,body,q in commercial_cases(ar):
-            records+=f'<section class="ls-market"><div><span class="ls-tag">{label}</span><h3>{title}</h3></div><div><p>{body}</p><details><summary>{t("Interview question","سؤال للمقابلة")}</summary><p>{q}</p></details></div></section>'
+        case_title=t('Keeping a Saudi infrastructure project on track','الحفاظ على مسار مشروع بنية تحتية في السعودية')
+        evidence=[
+            (t('Mandate','نطاق العمل'),t('Protect the agreed schedule and budget as supply disruptions and regulatory changes put pressure on the contract.',
+                 'حماية الجدول الزمني والميزانية المتفق عليهما في ظلّ اضطرابات التوريد وتغيّر المتطلبات التنظيمية.')),
+            (t('Action','الإجراء'),t('Strategic Sourcing Sphere adapted the terms, coordinated contract changes and addressed disputes as they arose.',
+                 'عدّلت مؤسسة Strategic Sourcing Sphere بنود العقد، ونسّقت التغييرات وعالجت الخلافات فور ظهورها.')),
+            (t('Result','النتيجة'),t('WorldCC reports that the contract met its intended outcomes within the agreed time and cost limits.',
+                 'بحسب WorldCC، تحقّقت أهداف العقد ضمن حدود الوقت والتكلفة المتفق عليها.')),
+        ]
+        steps=''.join(f'<li><strong>{label}</strong><p>{text}</p></li>' for label,text in evidence)
+        records=(
+          '<section class="ls-case" id="worldcc"><p class="ls-tag">'+t('Company case · WorldCC EMEA winner, 2025','تجربة المؤسسة · جائزة WorldCC الإقليمية لعام ٢٠٢٥')+'</p>'
+          '<h2>'+case_title+'</h2><ol class="ls-evidence" role="list">'+steps+'</ol>'
+          '<div class="ls-act">'+link(WORLDCC,t('WorldCC’s account of the company award','تقرير WorldCC عن جائزة المؤسسة'))+
+          link('cases',t('Explore a change-control question','كيف تراجع طلب تغيير؟'))+'</div></section>')
+        records+='<h2>'+t('How I approach a commercial decision','كيف أتخذ قرارًا تجاريًا؟')+'</h2>'
+        cases=[
+          (t('Drilling logistics','لوجستيات الحفر'),t('Fewer suppliers, dependable deliveries','موردون أقل وتسليم موثوق'),
+            t('After reviewing spend on a drilling operation, I brought work together under fewer suppliers and restructured the logistics contracts.',
+              'بعد مراجعة الإنفاق في إحدى عمليات الحفر، جمعت الأعمال لدى عدد أقل من المورّدين وأعدت هيكلة عقود الخدمات اللوجستية.'),
+            t('The test I use for consolidation is whether a disruption at one depot could stop every supplier. Check the backup route and ask who controls the stock.',
+              'عند دمج الأعمال، أختبر ما إذا كان تعطّل مستودع واحد سيوقف جميع المورّدين. أراجع المسار البديل وأتحقّق ممّن يملك حق التصرف في المخزون.'),
+            'fieldnotes/supplier-risk',t('Check for shared stock','تحقّق من المخزون المشترك')),
+          (t('Advisory work','العمل الاستشاري'),t('Changing a price or changing a cost?','هل تغيّر السعر أم التكلفة؟'),
+            t('In supplier negotiations, I return to the quantities the buyer actually needs. A discount can disappear when delivery, setup or minimum orders change.',
+              'في مفاوضات التوريد أعود إلى الكميات التي يحتاج إليها المشتري فعلًا. فقد يختفي أثر الخصم إذا تغيّرت تكلفة التوصيل أو التهيئة أو الحد الأدنى للطلب.'),
+            t('For Finance, I separate an increase we prevented from a reduction we can trace to invoices. The worked example below uses fictional figures.',
+              'أفصل عند المراجعة مع المالية بين زيادة تجنّبناها وانخفاض نثبته بالفواتير. وأشرح ذلك في المثال أدناه بأرقام افتراضية.'),
+            'fieldnotes/savings',t('Review a savings calculation','راجع حساب الوفورات'))]
+        for label,title,work,lesson,destination,cta_text in cases:
+            records+=f'<section class="ls-market"><div><span class="ls-tag">{label}</span><h3>{title}</h3></div><div><p>{work}</p><p>{lesson}</p>{link(destination,cta_text)}</div></section>'
         practice=[
           (t('Portfolio & authority','المحافظ والصلاحيات'),t('As Contract Lead at Saudi Aramco, I managed procurement and contract portfolios worth over SAR 50 million. In advisory work I help define purchasing authority and supplier criteria.','بصفتي مسؤولًا عن العقود في أرامكو السعودية، أدرت محافظ مشتريات وعقود تجاوزت قيمتها ٥٠ مليون ريال. وفي العمل الاستشاري أساعد الجهات على تحديد صلاحيات الشراء ومعايير اختيار الموردين.'),link('about/#industries',t('Industries and procurement systems','القطاعات وأنظمة المشتريات'))),
           (t('100+ trained or mentored','١٠٠ مستفيد على الأقل'),t('Across training and mentoring I count each person once. One colleague I managed described how individual guidance helped her move from legal work into procurement.','أحسب كل مستفيد مرة واحدة في التدريب والإرشاد معًا. وذكرت زميلة كانت تعمل تحت إدارتي كيف ساعدها الإرشاد الفردي في الانتقال من العمل القانوني إلى المشتريات.'),link(LINKEDIN,t('Recommendations on LinkedIn','التوصيات على لينكدإن'))+link('services/volunteering',t('Volunteer mentoring','الإرشاد التطوعي'))),
-          (t('AI & commercial strategy','الذكاء الاصطناعي والتعاقد'),t('When a vendor quotes a unit price, I test the economics of higher usage, failed requests and exit. In Arabic correspondence, I defined the use case for Khitabik, developed by Cycls.','أختبر أثر زيادة الاستخدام وإعادة المحاولات وتكلفة الخروج عند تسعير خدمات الذكاء الاصطناعي. وحددت حالة استخدام المراسلات العربية لمساعد خطابك الذي طورته سايكلز.'),link('about/#work',t('AI projects and published analysis','المشروعات والتحليل المنشور'))+link('ai',t('Prompt Studio','استوديو الأوامر'))),
+          (t('AI & commercial strategy','الذكاء الاصطناعي والتعاقد'),t('When a vendor quotes a unit price, I test the economics of higher usage, failed requests and exit. In Arabic correspondence, I defined the use case for Khitabik, developed by Cycls.','أختبر أثر زيادة الاستخدام وإعادة المحاولات وتكلفة الخروج عند تسعير خدمات الذكاء الاصطناعي. وحددت حالة استخدام المراسلات العربية لمساعد خطابك الذي طورته سايكلز.'),link('about/#work',t('AI projects and published analysis','المشروعات والتحليل المنشور'))+link(PROCURIST,t('My perspective in The Procurist','رأيي في The Procurist'))),
           (t('Professional recognition','التقدير المهني'),t('Strategic Sourcing Sphere won WorldCC’s 2025 EMEA award for Post-Award Contract Excellence. The award recognises the organisation.','فازت Strategic Sourcing Sphere بجائزة WorldCC للتميّز في إدارة العقود بعد الترسية لعام ٢٠٢٥ على مستوى أوروبا والشرق الأوسط وأفريقيا. وهي جائزة للمنشأة.'),link('https://info.worldcc.com/iea-emea-region',t('WorldCC results','نتائج WorldCC'))+link('about/#credentials',t('Qualifications and credentials','المؤهلات والشهادات')))]
         more='<div class="ls-pair">'+''.join(callout(*row) for row in practice)+'</div>'
         speak=callout(t('Speaking & published work','المشاركات والمؤلفات'),t('I write in English and Arabic and have published two reference works. For an event, choose a talk and send the audience, language and proposed date.','أكتب بالعربية والإنجليزية ونشرت مرجعين. لتنظيم لقاء، اختر الموضوع وحدد الجمهور واللغة والموعد المقترح.'),link('/assets/cv/Speaker-'+lang.upper()+'.pdf',t('Speaker sheet · PDF','بطاقة المتحدث · PDF'),'ls-btn',True)+link('speaking',t('Talks and recordings','اللقاءات والتسجيلات'))+link('books',t('Books','الكتب'))+link('about',t('Full career history','السيرة الكاملة')))
@@ -157,6 +190,45 @@ def render(k,ar):
         <h2 id="ls-response" role="status" aria-live="polite">{t("All decision checks","كل خطوات المراجعة")}</h2><div id="ls-list" class="ls-grid">{routecards}</div>'''+
         callout(t('Take the question to AI','جهّز سؤالك للذكاء الاصطناعي'),t('Prepare a prompt using fictional or approved material. Verify any response against your own documents.','جهّز أمرًا باستخدام بيانات افتراضية أو مصرح بها، وراجع الرد بالرجوع إلى مستنداتك.'),cta('ai',t('Open AI Prompt Studio','افتح استوديو الأوامر'))))
     return '<div class="ls">'+body+nav()+'</div>'
+
+# Use stable story IDs rather than position or keywords so that bilingual versions
+# open the same task. Leave unrelated commentary without a forced procurement link.
+JOURNAL_ACTIONS=(
+    ('603429897bf7 756541da908b 7b2b87938d67','guides/continuity/','Test supply continuity','اختبر استمرارية التوريد'),
+    ('be1d8947c117 e7e9ec4928d0 09108132f2c2 866d26c369d0','fieldnotes/supplier-risk/','Check for shared inventory','تحقّق من المخزون المشترك'),
+    ('20849edfdbc6 799386afbf6b 7df332b13d39 39f73dacf39a eb84f3e86868','procurement-index/','Assess team practices','قيّم ممارسات الفريق'),
+    ('382b4594bbd1 98d055080645 c0a86e3d6aa3 a31d7dd20670 fa703a399359','industries/','Compare sourcing by industry','قارن التوريد حسب القطاع'),
+    ('bfa10c916255 56a1454585df 2b5ad577ccc4 941cdefc1652','about/#people','Explore sustainable procurement work','تعرّف على أعمال المشتريات المستدامة'),
+    ('73a7efc97bab 9b1518e5674e 01c0b998af67 088f072537ec 31323283485c','careers/','Plan your next role','خطط لخطوتك المهنية'),
+    ('29485ee6e611 b8451976a3b1 6ffb376b0d8b','dashboard/','Explore performance measures','استعرض مؤشرات الأداء'),
+    ('065e058850f3 3276801c72d8','audit/','Review payment controls','راجع ضوابط الدفع'),
+    ('34be2c9a22b4 a450b690ecfe','guides/scorecards/','Build a supplier scorecard','صمّم بطاقة تقييم المورّد'),
+    ('3d8935a40ad5 f7e45e683c0c b0f6ea71e5b2 f4da03b00caa 5532957ca417 31dfc6037539','desk/#saudi','Check Saudi procurement resources','راجع مصادر المشتريات السعودية'),
+    ('be7070f1566e 4c7ff3f48a72 2270f2199937','value/','Review the business value','راجع القيمة المتحققة'),
+    ('1ff90b8af498 83775f2834ea d8358457623e','sourcing-studio/supplier-check/','Review supplier evidence','راجع أدلة المورّد'),
+    ('d92d408cfd99','workbooks/','Open the editable workbooks','افتح ملفات العمل القابلة للتعديل'),
+    ('218e8acf3a8f 407cc834ce07','ai/','Try a procurement prompt','جرّب أمرًا للمشتريات'),
+    ('08498ac85398 ac0ca6f09d53','sourcing-studio/renewals/','Review contract dates','راجع مواعيد العقد'),
+    ('6f3666a6798d 66215970c19c 23c494523c44 be867b3cc750','brief/','Draft a sourcing plan','أعدّ خطة توريد'),
+    ('e76c546b4e84','fieldnotes/savings/','Check a savings claim','تحقّق من الوفورات'),
+    ('8c60a9b8c027','sourcing-studio/negotiation/','Plan a negotiation','حضّر للمفاوضات'),
+    ('0c25154a8a1a','invoice/','Match an invoice','طابق فاتورة'),
+)
+def journal_actions(html,pre,ar):
+    paths={}
+    for ids,route,en,arabic in JOURNAL_ACTIONS:
+        for identifier in ids.split():
+            if identifier in paths:
+                raise ValueError('Duplicate journal route '+identifier)
+            paths[identifier]=(route,arabic if ar else en)
+    def attach(m):
+        identifier=m[1]
+        if identifier not in paths:return m[0]
+        route,label=paths.pop(identifier)
+        return m[0]+f'<a href="{pre}{route}" class="textlink">{e(label)}</a>'
+    html=re.sub(r'<article id="story-([a-f0-9]+)"[^>]*>(?:(?!</article>).)*?<div class="links7">',attach,html,flags=re.S)
+    if paths:raise ValueError('Unlinked journal stories '+str(list(paths)))
+    return html
 
 def apply(root):
     assets=studio.assets(root)
@@ -194,7 +266,7 @@ def apply(root):
                 page['mainEntity']={'@type':'WebApplication','name':tt[ar],'url':url,'inLanguage':lang,'operatingSystem':'Any','applicationCategory':'BusinessApplication','description':dd[ar]}
             if k=='portfolio': page['about']={'@id':SITE+'/#person'}
             if k.startswith('fieldnotes/'):
-                page.update({'@type':'Article','headline':tt[ar],'image':SITE+'/'+asset,'author':{'@id':SITE+'/#person'},'publisher':{'@id':SITE+'/#sphere'}})
+                page.update({'@type':'Article','datePublished':FIELD_DATES[k.split('/')[1]],'headline':tt[ar],'image':SITE+'/'+asset,'author':{'@id':SITE+'/#person'},'publisher':{'@id':SITE+'/#sphere'}})
                 head=head.replace('property="og:type" content="website"','property="og:type" content="article"')
             crumbs=data['@graph'][-1]
             crumbs['@id']=url+'#breadcrumb'
@@ -244,12 +316,14 @@ def apply(root):
             read=('Read procurement field notes','اقرأ «من واقع المشتريات»')[ar]
             before=before.replace('</head>',f'<link rel="stylesheet" href="{css}"></head>')
             before=before.replace(pos,f'<section class="ls ls-entry"><div class="wrap"><div><span class="ls-tag">{t}</span><h2>{heading}</h2></div><div class="ls-act"><a class="ls-btn" href="{pre}fieldnotes/">{read}</a>{a(1)}{a(2)}{a(3)}{a(4)}</div></div></section>'+pos)
+        if path==pre+'journal/':
+            before=journal_actions(before,pre,ar)
         if path==pre+'about/':
             marker='<section id="impact"'
             target=re.search(r'<section [^>]*id="impact"',before)
             assert target
             pos=target.start()
-            before=before[:pos]+f'<div class="wrap"><a class="textlink" href="{pre}portfolio/">'+('Explore my CPO portfolio and interview questions','ملف القيادة التنفيذية وأسئلة المقابلة')[ar]+'</a></div>'+before[pos:]
+            before=before[:pos]+f'<div class="wrap"><a class="textlink" href="{pre}portfolio/">'+('View my leadership portfolio and project case','ملف القيادة وتجربة المؤسسة في إدارة العقود')[ar]+'</a></div>'+before[pos:]
         destinations={'speaking':1,'assessment':2,'dashboard':2,'excellence':0,'cases':0,'ai':4,'services/volunteering':1,'library':3}
         route=path[len(pre):].strip('/')
         if route in destinations:

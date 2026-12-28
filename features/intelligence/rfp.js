@@ -166,16 +166,25 @@
   root.innerHTML = header +
     panel(t('1. Define the request', '١. حدّد طلب العروض'),
       '<p>' + limits + '</p>' +
+      '<p class="iq-note">' + t(
+        'Changing scope clears both offers’ assessments. Changing an offer code clears that offer. Recheck any requirement or criterion you edit. Download the current record before revising it.',
+        'تغيير النطاق يمسح تقييم العرضين، وتغيير رمز العرض يمسح تقييمه وحده. أعد فحص أي شرط أو معيار تعدّله. نزّل المحضر الحالي قبل التعديل.') + '</p>' +
       area('rfp-scope', t('Scope, deliverables and acceptance test', 'النطاق والمخرجات واختبار القبول')) +
       pair(field('rfp-owner', t('Evaluator and approval roles', 'أدوار التقييم والاعتماد')),
         field('rfp-budget', t('Internal budget approval or waiver reference', 'مرجع اعتماد الميزانية أو الاستثناء الداخلي'))) +
       area('rfp-date', t('Response deadline, time zone and submission method', 'موعد تسلّم العروض والمنطقة الزمنية وطريقة التقديم')) +
+      '<p role="status" class="iq-note" id="rfp-reset-note"></p>' +
       '<h3>' + t('Mandatory requirements', 'الشروط الإلزامية') + '</h3>' +
-      pair(field('gate1', gateName(1)), field('gate2', gateName(2)))) +
+      pair(field('gate1', gateName(1)), field('gate2', gateName(2))) +
+      '<p role="status" class="iq-note" id="rfp-gate-note"></p>') +
     panel(t('2. Agree the scorecard', '٢. حدّد بطاقة التقييم'),
       '<p>' + methods + '</p>' + numbers.map(i => pair(
         field('criterion' + i, name(i)), line('w' + i, t('Weight ', 'الوزن ') + i + ' (%)', 3))).join('') +
+      '<p role="status" class="iq-note" id="rfp-score-note"></p>' +
       '<p id="rfp-total" aria-live="polite"></p>' +
+      '<div id="rfp-reweight" hidden><label for="rfp-approved"><input type="checkbox" value="" id="rfp-approved"> ' +
+        t('I checked that the revised weights are authorised and the ratings still apply.',
+          'تحققت من اعتماد الأوزان المعدّلة وصلاحية التقييمات الحالية.') + '</label></div>' +
       field('rfp-reason', t('Approval rationale if a weight exceeds 50% (otherwise optional)', 'مبرر الاعتماد عند تجاوز وزن أي معيار 50٪ (اختياري خلاف ذلك)')) +
       '<p>' + t('Prepare the request before entering offers. The draft includes internal review notes. Keep them private.',
         'جهّز الطلب قبل إدخال العروض. تتضمن المسودة ملاحظات مراجعة داخلية فاحتفظ بها سرية.') + '</p>' +
@@ -200,15 +209,83 @@
           t('Confirm both requirements before scoring.', 'تحقّق من الشرطين قبل التقييم.');
     }
   }
-  root.addEventListener('input', update);
-  root.addEventListener('change', e => {
-    if (e.target.tagName === 'SELECT') {
-      const id = e.target.id[0];
-      // An amended gate invalidates prior scoring, even if the gate is later restored.
-      for (const i of numbers) for (const col of ['s','r']) $(id + col + i).value = '';
-    }
+  // A report belongs to one set of terms. Never attach old evidence to a new question.
+  const fields = [...root.querySelectorAll('input:not([type=checkbox]),textarea,select')];
+  const previous = new Map();
+  const changes = new Set();
+  const revisionNotes = [];
+  const ids = ['a','b'];
+  const clearPair = (id, suffixes, i) => {
+    for (const col of suffixes) $(id + col + i).value = '';
+  };
+  const clearRatings = id => numbers.forEach(i => clearPair(id, 'sr', i));
+  const clearOffer = id => {
+    for (const i of [1, 2]) clearPair(id, 'ge', i);
+    clearRatings(id);
+  };
+  const remember = () => fields.forEach(el => previous.set(el.id, el.value));
+  const evidence = id => fields.some(el => el.id.startsWith(id) && /^[ab][gers]\d$/.test(el.id) && el.value.trim());
+  const notice = (id, text) => { $(id).textContent = text; };
+  function restart() {
+    changes.clear();
+    revisionNotes.length = 0;
+    $('rfp-reweight').hidden = true;
+    $('rfp-approved').checked = false;
+    for (const k of ['reset','gate','score']) notice('rfp-' + k + '-note', '');
+    remember();
     update();
-  });
+  }
+  function revise(e) {
+    const el = e.target, id = el.id;
+    const prior = previous.get(id);
+    // Some browsers fire input and change for the same edit.
+    if (prior === undefined || prior === el.value) return;
+    const affected = ids.filter(evidence);
+    if (revisionNotes.length) changes.add(el.labels[0].textContent);
+    if (id === 'rfp-scope' && affected.length) {
+      ids.forEach(clearOffer);
+      notice('rfp-reset-note', t('Scope changed. Recheck eligibility and scoring for both offers.',
+        'تغيّر النطاق. أعد فحص أهلية العرضين وتقييمهما.'));
+    } else if (/^[ab]id$/.test(id) && evidence(id[0])) {
+      clearOffer(id[0]);
+      notice('rfp-reset-note', offer(id[0]) + t(' · Code changed. Recheck this offer’s findings, ratings and references.',
+        ' · تغيّر الرمز. أعد فحص نتائج هذا العرض وتقييماته ومراجعه.'));
+    } else if (/^gate[12]$/.test(id) && affected.length) {
+      ids.forEach(k => clearPair(k, 'ge', id.at(-1)));
+      notice('rfp-gate-note', t('Requirement changed. Re-enter the finding and proof for both offers before scoring.',
+        'تغيّر شرط إلزامي. أعد إدخال النتيجة والدليل للعرضين قبل التقييم.'));
+    } else if (/^criterion[123]$/.test(id) && affected.length) {
+      ids.forEach(k => clearPair(k, 'sr', id.at(-1)));
+      notice('rfp-score-note', t('Criterion changed. Re-enter its ratings and references for eligible offers.',
+        'تغيّر معيار التقييم. أعد إدخال درجاته ومراجعه للعروض المؤهلة.'));
+    } else if (/^w[123]$/.test(id) && affected.length) {
+      $('rfp-reweight').hidden = false;
+      $('rfp-approved').checked = false;
+      $('rfp-reason').value = '';
+    } else if (/^[ab]g[12]$/.test(id) && prior) {
+      // Revising an existing finding cancels this offer’s scoring, even after restoring a pass.
+      clearRatings(id[0]);
+      $(id[0] + 'e' + id[2]).value = '';
+    }
+    remember();
+    update();
+  }
+  root.addEventListener('input', revise);
+  root.addEventListener('change', revise);
+  function recordRevision() {
+    if (!revisionNotes.length || changes.size) {
+      const number = revisionNotes.length + 1;
+      const note = changes.size ? t('Changed fields', 'الحقول المعدّلة') + ' · ' +
+        [...changes].join(t(', ', '، ')) : t('Initial evaluation', 'التقييم الأول');
+      revisionNotes.push(t('Version ', 'الإصدار ') + number + ' · ' + note +
+        (!$('rfp-reweight').hidden ? t(' · Revised weights confirmed', ' · تم تأكيد الأوزان المعدّلة') : ''));
+      changes.clear();
+    }
+    $('rfp-reweight').hidden = true;
+    $('rfp-approved').checked = false;
+    for (const k of ['reset','gate','score']) notice('rfp-' + k + '-note', '');
+    return [t('Evaluation history on this page', 'سجل التقييم في هذه الصفحة'), ...revisionNotes];
+  }
   function integer(id, max) {
     const str = digits(text(id));
     if (!/^\d+$/.test(str) || Number(str) < 1 || Number(str) > max)
@@ -250,6 +327,9 @@
   }
   function evaluate() {
     const plan = definition();
+    if (!$('rfp-reweight').hidden && !$('rfp-approved').checked)
+      fail('rfp-approved', t('Confirm or correct the revised weights before comparing.',
+        'أكّد الأوزان المعدّلة أو صححها قبل المقارنة.'));
     const offers = ['a', 'b'].map(id => {
       const code = required(id + 'id');
       if (id === 'b' && key(code) === key(text('aid'))) fail('bid', t('Use a different code.', 'استخدم رمزًا مختلفًا.'));
@@ -282,7 +362,7 @@
     else summary = t('Higher weighted score for ', 'أعلى نتيجة مرجّحة للعرض ') + ranked[0].code + ' · ' + (ranked[0].points / 5).toFixed(1) +
       '/100. ' + t('Margin in points ', 'فارق النقاط ') + ((ranked[0].points - ranked[1].points) / 5).toFixed(1) +
       '. ' + t('A score alone cannot authorise an award.', 'لا تكفي النتيجة لاعتماد الترسية.');
-    show(t('Evaluation record', 'محضر التقييم'), summary, [...offers.map(o => o.lines), ...plan.sections]);
+    show(t('Evaluation record', 'محضر التقييم'), summary, [recordRevision(), ...offers.map(o => o.lines), ...plan.sections]);
     if (ranked.length < 2) {
       const gates = ['ag1', 'ag2', 'bg1', 'bg2'];
       const first = gates.find(id => text(id) === 'pending') || gates.find(id => text(id) === 'fail');
@@ -311,9 +391,9 @@
     as1:5,as2:3,as3:4,bs1:4,bs2:4,bs3:3,
     ar1:'A §3',ar2:'A §4',ar3:'A §5',br1:'B §3',br2:'B §4',br3:'B §5'
   };
-  const run = wire('rfp', sample, evaluate, update);
-  $('iq-example').addEventListener('click', update);
+  const run = wire('rfp', sample, evaluate, restart);
+  $('iq-example').addEventListener('click', () => { remember(); update(); });
   $('rfp-draft').addEventListener('click', () => run(draft));
   $('rfp-repeat').addEventListener('click', () => run(draft));
-  update();
+  restart();
 })();

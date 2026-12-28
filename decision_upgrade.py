@@ -131,7 +131,26 @@ def apply(root: Path):
     return incomplete?null:memo;""")
     replace("    if(open.includes('ssd-split')", """    if(open.includes('ssd-preview')&&!$('preview').hidden)$('preview').open=true;
     if(open.includes('ssd-split')""")
-    replace("  reset();\n})();", r"""  // Import a public lesson only. Reject arbitrary values and never serialize
+    replace("  reset();\n})();", r"""  // A private quick comparison populates the five costs only, never eligibility.
+  // Communication stays in the same JavaScript realm. No query, storage or POST.
+  host.addEventListener('ss-quick-check', event=>{
+    const values=event.detail;
+    if(!Array.isArray(values)||values.length!==5||
+       !values.every((value,i)=>Number.isSafeInteger(value) && value>=(i?0:1) && value<=(i?100000000:1000000)))return;
+    const [units,ua,fa,ub,fb]=values;
+    const price=cents=>arabicDigits((cents/100).toFixed(2));
+    const d={private:true,same:false,Apass:'',Bpass:'',Acurrency:'SAR',Bcurrency:'SAR',
+      units:arabicDigits(units),years:arabicDigits(1),ships:arabicDigits(1),
+      Aprice:price(ua),Bprice:price(ub),Afreight:price(fa),Bfreight:price(fb)};
+    dirty=true;
+    render(d,['ssd-judgment']);
+    $('mode').textContent=T(
+      'Carried over from the cost check. One shipment, excluding VAT. Check nonrecoverable tax, scope and eligibility before preparing your memo.',
+      'نُقلت الأرقام من مقارنة التكاليف لشحنة واحدة دون الضريبة. تحقّق من الضريبة غير القابلة للاسترداد والنطاق والأهلية قبل إعداد المذكرة.');
+    $('units').focus();
+    event.preventDefault();
+  }, {once:true});
+  // Import a public lesson only. Reject arbitrary values and never serialize
   // private edits or include them in language links.
   const lesson=/^#example-([1-9][0-9]{1,3})$/.exec(location.hash);
   if(lesson&&Number(lesson[1])>=50&&Number(lesson[1])<=1000){

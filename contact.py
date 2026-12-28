@@ -52,6 +52,9 @@ def apply(root):
     script = replace_range(script, "    const sample=$('draft6');",
                            "    $('preview-inquiry').disabled=false;", handler)
     script = once(script, "    $('preview-inquiry').disabled=false;", "    submit.disabled=false;")
+    # Distinguish recruiting Abdulmajeed from engaging him as a hiring adviser.
+    script = once(script, "      recruitment:t(", """      leadership:t("For a CPO or other leadership role, you can share the mandate, reporting line and location. Leave out confidential details and candidate documents.","يمكنك توضيح نطاق المسؤولية والارتباط التنظيمي ومقر العمل، دون ذكر معلومات سرية أو إرفاق مستندات تخص المرشحين."),
+      recruitment:t(""")
     # On an in-place language switch re-create only an untouched book prompt.
     # A visitor's own text (including an intentional deletion) takes priority.
     script = once(script, "const title=qs.get('book');",
@@ -88,6 +91,9 @@ def apply(root):
         folder = root / 'ar' if ar else root
         path = folder / 'contact' / 'index.html'
         html = path.read_text(encoding='utf-8')
+        role = 'فرصة قيادية لعبدالمجيد' if ar else 'Role for Abdulmajeed'
+        marker = '<option value="recruitment">'
+        html = once(html, marker, f'<option value="leadership">{role}</option>'+marker)
         html = once(html, '/assets/paired/site.js', '/assets/paired/contact.js')
         html = once(html, '/assets/paired/bridge.js', '/assets/paired/contact-bridge.js')
         html = once(html, '<script src="/assets/inquiry.js" defer></script>', '')
@@ -97,8 +103,8 @@ def apply(root):
         html = replace_range(html, '<p id="notice">', '<a href=', f'<p id="notice">{notice} ')
         # Lead with the visitor's task. Keep the full service disclosure
         # immediately before the control that actually transmits the form.
-        intro = ('أنا عبدالمجيد آل شريم. اكتب لي بالعربية أو الإنجليزية عن القرار الذي تدرسه أو ما يودّ فريقك تعلّمه.'
-                 if ar else 'I’m Abdulmajeed Al Sheraim. Tell me about your decision or training needs in English or Arabic.')
+        intro = ('أنا عبدالمجيد آل شريم. راسلني بالعربية أو الإنجليزية بشأن فرصة قيادية أو قرار شراء أو تدريب لفريقك.'
+                 if ar else 'I’m Abdulmajeed Al Sheraim. Write to me in English or Arabic about a leadership opportunity, a procurement decision or training.')
         html = once(html, '</head>', '<link rel="stylesheet" href="/assets/contact.css"></head>')
         email = 'راسلني بالبريد مباشرةً' if ar else 'Email me directly'
         html = once(html, '</h1>', f'''</h1><p>{intro}

@@ -154,16 +154,18 @@ def profile(ar,portrait,printer):
         return '<li>'+icon(key)+'<div><strong>'+value+'</strong><span>'+name+'</span></div></li>'
     pdf='/assets/cv/'+pdfname(ar)
     download=button(pdf,t('Download CV · PDF','تنزيل السيرة · PDF'),'download','fill')
-    contact=button(letter(ar),t('Discuss a role','مناقشة فرصة قيادية'),'mail')
+    contact=button(base+'contact/?topic=leadership',t('Discuss a role','مناقشة فرصة قيادية'),'mail')
     out=[]
     add=out.append
     add('<div class="cv"><section class="cv-mast" id="advisor" aria-labelledby="cv-name"><div class="cv-wrap cv-top"><div class="cv-intro">')
     add(label('brief',t('Executive CV · Procurement leadership','السيرة التنفيذية · قيادة المشتريات')))
     add('<h1 id="cv-name">'+t('<span>Abdulmajeed</span> <span>Al Sheraim</span>','<span>عبدالمجيد</span> <span>آل شريم</span>')+'</h1>')
     add('<p class="cv-position">'+t('Managing Director &amp; Principal Consultant','المدير العام والمستشار الرئيسي')+'<br><bdi lang="en">Strategic Sourcing Sphere</bdi></p>')
-    add('<p class="cv-summary">'+t('From Saudi Aramco to my advisory practice, I’ve helped leaders negotiate better terms, manage supplier risk and check what contracts deliver.',
-                                 'من أرامكو السعودية إلى عملي الاستشاري، ساعدت القيادات على تحسين شروط التعاقد وإدارة مخاطر الموردين والتحقق من نتائج العقود.')+'</p>')
+    add('<p class="cv-summary">'+t('I help leaders choose suppliers, negotiate contracts and check results after award. I welcome conversations about Chief Procurement Officer (CPO) and wider transformation roles.',
+         'أساعد القيادات على اختيار المورّدين والتفاوض على العقود وتقييم النتائج بعد الترسية. وأرحّب بمناقشة فرص رئاسة المشتريات <bdi>(CPO)</bdi> وقيادة التحوّل.')+'</p>')
     add('<div class="cv-action">'+download+contact+'</div>')
+    add('<div class="cv-evidence">'+link(WORLDCC,t('WorldCC · Company award','جائزة المؤسسة من <bdi>WorldCC</bdi>'),'cv-link','award','outside')+
+        link(PROCURIST,t('The Procurist · AI pricing','تسعير الذكاء الاصطناعي في <bdi>The Procurist</bdi>'),'cv-link','speech','outside')+'</div>')
     add('<div class="cv-meta"><span>'+icon('location')+t('Riyadh, Saudi Arabia','الرياض، السعودية')+'</span><span>'+icon('globe')+t('Arabic &amp; English','العربية والإنجليزية')+'</span>'+external(NETWORK,'LinkedIn','لينكدإن')+'</div></div>')
     add('<figure class="cv-portrait"><div class="cv-photo"><svg class="cv-orbit" viewBox="0 0 500 530" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><g transform="rotate(-22 250 290)">')
     add(''.join(f'<ellipse cx="250" cy="290" rx="{radius}" ry="222"/>' for radius in [222,209,166,103,35]))
@@ -187,6 +189,17 @@ def profile(ar,portrait,printer):
         'للتحقق من الوفورات، قارن تكلفة الكميات نفسها وبنطاق العمل نفسه وفق الشروط القديمة والجديدة، ثم راجع الفرق في ضوء الفواتير وتكاليف الانتقال.')+'</p>')
     add('</div></section>')
     add(section('experience','cv-pale'))
+    milestones=(
+        ('2012','brief','#experience-title',t('Contract Lead at Saudi Aramco','مسؤول أول عن العقود في أرامكو السعودية')),
+        ('2022','sector','#advisor',t('Leading Strategic Sourcing Sphere','قيادة مؤسسة Strategic Sourcing Sphere')),
+        ('2023','book','books/',t('Published Procurement Unveiled','نشر كتاب Procurement Unveiled')),
+        ('2025','award','portfolio/#worldcc',t('WorldCC recognised SS Sphere','جائزة WorldCC للمؤسسة')),
+    )
+    add('<ol class="cv-milestones" role="list" aria-label="'+t('Career milestones','محطات مهنية')+'">')
+    for year,key,dest,caption in milestones:
+        href=dest if dest.startswith('#') else base+dest
+        add('<li><a href="'+href+'">'+icon(key)+'<time datetime="'+year+'">'+year+'</time><span>'+caption+'</span></a></li>')
+    add('</ol>')
     add('<div class="cv-split"><div>'+heading('experience','brief',t('Experience','المسيرة المهنية'),t('From operations to executive advice','من إدارة العقود إلى تقديم المشورة للقيادات')))
     add('<p>'+t('I started in Dhahran in 2012. Today, I work from Riyadh on strategic sourcing, contract governance, local content and supplier performance.',
             'بدأت مسيرتي في الظهران عام 2012. وأعمل اليوم من الرياض على التوريد الاستراتيجي وحوكمة العقود والمحتوى المحلي وأداء الموردين.')+'</p>')
@@ -255,7 +268,7 @@ def profile(ar,portrait,printer):
     add('<p>'+t('In your first message, please share the mandate, reporting line and location. Leave out confidential details.',
           'يكفي في التواصل الأول توضيح نطاق المسؤولية والارتباط التنظيمي ومقر العمل، مع تجنّب أي معلومات سرّية.')+'</p>')
     add('<div class="cv-action">'+download+contact+'</div>')
-    add('<div class="cv-links">'+link(letter(ar),bdi(INBOX),'cv-link')+local('contact/?topic=other','Contact form','نموذج التواصل')+'</div>')
+    add('<div class="cv-links">'+link(letter(ar),bdi(INBOX),'cv-link')+local('portfolio/','Leadership portfolio','ملف القيادة')+'</div>')
     add('<div class="cv-links cv-print">'+link(pdf.replace('.pdf','.txt'),t('Plain-text CV · TXT','السيرة بصيغة نصية · TXT'),'cv-link','download')+printer+local('services/','Explore services','استعرض الخدمات')+'</div></div>')
     add('<div class="cv-questions"><h3>'+t('My first 90 days','أول 90 يومًا')+'</h3>')
     for group,question,answer in decisions(ar):

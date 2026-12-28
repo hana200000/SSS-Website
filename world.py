@@ -4,6 +4,8 @@ from pathlib import Path
 import re, json, hashlib
 from world_copy import COPY
 import cost_widget
+import decision_story as story
+import field_lab
 import world_art as art
 from field_copy import FIELD
 
@@ -67,7 +69,7 @@ def language(lang,key,paired=''):
 
 GROUPS=[
  (('Tools','الأدوات'),[
- ('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','decision','Compare offers','قارن العروض'),('chart','dashboard','Spend dashboard','لوحة الإنفاق'),('spark','ai','AI studio','أدوات الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
+ ('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','compare','Quick cost check','مقارنة سريعة للتكلفة'),('note','decision','Decision memo','مذكرة القرار'),('chart','dashboard','Spend dashboard','لوحة الإنفاق'),('spark','ai','AI studio','أدوات الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
  (('Library','المكتبة'),[
  ('book','excellence','Excellence library','مكتبة التميّز'),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
  (('About & services','عني وخدماتي'),[
@@ -87,7 +89,7 @@ def header(source,lang,key,paired):
     source=source[:start]+groups+source[end:]
     return re.sub(r'<a [^>]*class="language"[^>]*>.*?</a>',lambda _:language(lang,key,paired),source, count=1, flags=re.S)
 def footer(source,lang):
-    groups=[(('Decide','اتخذ قرارك'),['adviser','sourcing-studio','decision','dashboard']),
+    groups=[(('Decide','اتخذ قرارك'),['compare','sourcing-studio','decision','dashboard']),
             (('Learn','تعلّم'),['excellence','fieldnotes','academy','explore']),
             (('Work with me','تعاون معي'),['about','portfolio','services','contact'])]
     labels={sub:(en,ar) for _,links in GROUPS for _,sub,en,ar in links}
@@ -100,25 +102,7 @@ def footer(source,lang):
 
 
 def hero(lang):
-    intl = lang not in BASIC
-    t = lambda a,b:choose(lang,a,b)
-    c=TEXT[lang]
-    if intl:
-        heading,desc,button,second=c['hero'],c['intro'],c['tools'],c['profile']
-        url,other=route(lang,'compare'),route(lang,'about')
-    else:
-        heading=t('Procurement <em>made practical.</em>','المشتريات <em>ببساطة.</em>')
-        desc=t('Compare offers, prepare a tender or track spending. Use the examples to test your numbers before you decide.','قارن العروض، وأعدّ طلبًا للمورّدين، وتابع الإنفاق. اختر ما تحتاج إليه وابدأ بمثال يمكنك تعديله.')
-        button,second=t('Compare offers','قارن العروض'),t('Try an example','جرّب مثالًا')
-        url,other=route(lang,'decision'),'#compare'
-    person=t(PERSON,AR_PERSON)
-    return f'''<section class="w-sea" id="harbor" aria-labelledby="v3-question">
-    <picture><source media="(max-width:64em)" srcset="/assets/vessel-sm.webp"><img width="1983" height="793" src="/assets/vessel.webp" alt="" fetchpriority="high"></picture>
-    {art.voyage()}
-    <div class="w-max w-deck"><div><a class="w-by" href="{route(lang,'about')}"><img src="/assets/portrait-sm.webp" alt="" width="40" height="40">{person} {svg('arrow',17)}</a>
-    <h1 id="v3-question">{heading}</h1><p>{desc}</p>
-    <div class="w-actions"><a class="w-cta" href="{url}">{button}{svg('arrow')}</a>
-    <a class="w-outline" href="{other}">{'' if intl else svg('down',18)}{second}</a></div></div></div></section>'''
+    return story.harbor(lang,route,svg,choose(lang,PERSON,AR_PERSON))
 
 def shortcuts(lang):
     t=lambda a,b:choose(lang,a,b)
@@ -137,7 +121,9 @@ def homepage(lang,original):
     example=original[original.index('<div class="story8">'):original.index('<div class="ds-lessons">')]
     questions=original[original.index('<div class="ds-lessons">'):original.index('<section class="choices9"')]
     compare=t('Change prices and delivery fees','عدّل الأسعار ورسوم التوصيل')
-    example=example.replace('<a class="link8" href=',f'<a class="link8" href="{route(lang,"compare")}">{compare}</a><a class="link8" href=',1)
+    example=example.replace('<a class="link8" href=',f'<a class="link8" id="edit-example" href="{route(lang,"compare")}">{compare}</a><a class="link8" href=',1)
+    example=re.sub(r'(<a [^>]*id="continue-example"[^>]*>).*?</a>',lambda m:m[1]+t("Prepare a decision memo","أعدّ مذكرة القرار")+'</a>',example,count=1)
+    example=f'<details class="ds-advanced"><summary class="w-outline">{svg("chart")}{t("Explore 50 to 1,000 units and prepare a memo","جرّب من ٥٠ إلى ١٬٠٠٠ وحدة وأعدّ مذكرة قرار")}{svg("down")}</summary>{example}</details>'
     topics=[('renewal','What can a 98% service score hide?','ماذا تخفي نسبة أداء تبلغ ٩٨٪؟','Contract renewal','تجديد العقود'),
       ('savings','Which savings will Finance recognise?','ما الوفورات التي تعتمدها الإدارة المالية؟','Measuring value','قياس القيمة'),
       ('supplier-risk','Do two suppliers share one risk?','هل يتعرّض المورّدان للخطر نفسه؟','Supplier risk','مخاطر التوريد')]
@@ -145,7 +131,7 @@ def homepage(lang,original):
     for i,(sub,en,ar,tag,tagar) in enumerate(topics):
         notes+=f'<a href="{route(lang,"fieldnotes/"+sub)}"><div>{art.feature(i)}</div><small>{t(tag,tagar)}</small><h3>{t(en,ar)} {svg("arrow")}</h3></a>'
     name=t(PERSON,AR_PERSON)
-    return hero(lang)+shortcuts(lang)+example+f'''
+    return hero(lang)+shortcuts(lang)+example+field_lab.render(lang,route,svg)+f'''
     <section id="tools" class="w-learn w-max"><div class="w-heading"><div><small>{t("Field notes","من واقع التجربة")}</small>
     <h2>{t("Three decisions worth a closer look","ثلاثة قرارات تستحق التمعّن")}</h2></div>
     <a href="{route(lang,"field-guide")}">{t("Illustrated guide","دليل مصوّر")} {svg("arrow",18)}</a></div>
@@ -156,7 +142,7 @@ def homepage(lang,original):
     <h2>{name}</h2><p>{t('I started in contracting at Saudi Aramco in 2012. Today I advise public and private organisations on sourcing, negotiations and supplier performance.','بدأت مسيرتي في العقود لدى أرامكو السعودية عام ٢٠١٢. واليوم أقدّم المشورة للجهات الحكومية والشركات في التوريد والتفاوض وإدارة أداء المورّدين.')}</p>
     <div class="w-actions"><a class="w-cta" href="{route(lang,'portfolio')}">{t('Leadership portfolio','ملف القيادة')}{svg("arrow")}</a>
     <a class="w-inline" href="{route(lang,'about')}">{t('Executive CV','السيرة التنفيذية')}</a>
-    <a class="w-inline" href="{route(lang,'contact')}">{t('Contact me','تواصل معي')}</a></div></div></div></section>'''
+    <a class="w-inline" href="{route(lang,'contact')}?topic=leadership">{t('Discuss a leadership role','ناقش فرصة قيادية')}</a></div></div></div></section>'''
 
 def widget(lang):
     c=TEXT[lang]
@@ -209,9 +195,11 @@ def localized(lang,key):
     <a href="{route(lang,'field-guide')}">{art.badge('book')}<h2>{e(FIELD[lang]['title'])}</h2><p>{e(FIELD[lang]['intro'])}</p>{svg('arrow')}</a>
     <a href="{route(lang,'about')}">{art.badge('brief')}<h2>{e(c['profile'])}</h2><p>{e(c['profileIntro'])}</p>{svg('arrow')}</a></div>'''
     if key=='compare':return widget(lang)
+    text=story.COPY[lang].split('|')
     return f'''<article class="w-max w-about"><div class="w-person"><figure><img alt="{PERSON}" src="/assets/portrait-sm.webp" width="580" height="725"><figcaption>{e(c['credit'])}</figcaption></figure>
     <div><small>{e(c['profile'])}</small><h1>{PERSON}</h1><strong>{e(c['role'])} · {BRAND}</strong><p>{e(c['bio'])}</p>
     <div class="w-actions"><a class="w-cta" href="mailto:abdulmajeed@ss-sphere.com">{e(c['contact'])} {svg('arrow')}</a><a href="{LINKED}" class="w-inline">LinkedIn</a><a class="w-inline" href="{X}">X</a></div></div></div>
+    <nav class="ds-evidence"><a href="/portfolio/" hreflang="en">{e(text[20])} · EN</a><a href="/ar/portfolio/" hreflang="ar">{e(text[20])} · AR</a><a href="https://info.worldcc.com/iea-emea-region" hreflang="en">{e(text[22])} · WorldCC 2025 (EN)</a><a href="/contact/?topic=leadership" hreflang="en">{e(text[21])} · EN</a><a href="/ar/contact/?topic=leadership" hreflang="ar">{e(text[21])} · AR</a></nav>
     <dl><div><dt>{e(c['since'])}</dt><dd>2012</dd></div><div><dt>{e(c['people'])}</dt><dd>100+</dd></div></dl>
     <h2>{e(c['experience'])}</h2><p>{e(c['career'])}</p>
     <h2>{e(c['focus'])}</h2><p>{e(c['focusText'])}</p>
@@ -223,8 +211,11 @@ def intl_shell(lang,key,body):
     logo=f'<a class="w-brand" href="{route(lang)}"><img alt="{BRAND}" width="180" height="56" src="/assets/identity/SS-Sphere-Header.svg"></a>'
     nav=''.join(f'<a href="{route(lang,target)}"'+(' aria-current="page"' if key==target else '')+'>'+e(c[label])+'</a>' for target,label in [('','home'),('compare','tools'),('about','profile')])
     more=''
+    text=story.COPY[lang].split('|')
     for target,label,icon in [('sourcing-studio','studio','bid'),('excellence','library','book'),('dashboard','dashboard','chart')]:
         more+=f'<div>{svg(icon,24)}<b>{e(c[label])}</b><a lang="en" hreflang="en" href="{route("en",target)}">English</a><a lang="ar" hreflang="ar" dir="rtl" href="{route("ar",target)}">العربية</a></div>'
+    for target,label,icon in [('portfolio',text[20],'case'),('privacy',text[18],'check'),('accessibility',text[19],'person')]:
+        more+=f'<div>{svg(icon,24)}<b>{e(label)}</b><a lang="en" hreflang="en" href="{route("en",target)}">English</a><a lang="ar" hreflang="ar" dir="rtl" href="{route("ar",target)}">العربية</a></div>'
     return f'''<body class="w-local"><a class="w-skip" href="#main">{e(c['skip'])}</a><header><div class="w-max">{logo}<nav>{nav}</nav>{language(lang,key)}</div></header>
     <main id="main" tabindex="-1">{body}</main><footer><div class="w-max"><h2>{e(c['more'])}</h2><p>{e(c['langs'])}</p><div class="w-more">{more}</div>
     <div class="w-sign">© 2026 {BRAND} · <a href="{route(lang,'about')}">{PERSON}</a></div></div></footer>'''
@@ -266,7 +257,7 @@ def new_doc(lang,key,assets,template='',labels=None):
 
 def apply(stage):
     assets={}
-    for name in ['world.css','world.js','cost_widget.css','cost_widget.js']:
+    for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js']:
         data=(ROOT/name).read_bytes().replace(b'\r\n',b'\n')
         path=Path(name)
         fingerprint=hashlib.sha256(data).hexdigest()[:18]
@@ -312,6 +303,9 @@ def apply(stage):
                 text=re.sub(r'(<main [^>]+>).*?</main>',lambda m:m[1]+homepage(lang,text)+'</main>',text,flags=re.S,count=1)
             text=text.replace('"inLanguage": ["en", "ar"]','"inLanguage": '+json.dumps(list(LANGS)))
         text=text.replace('</head>',assets['world.css']+'</head>',1).replace('</body>',assets['world.js']+'</body>',1)
+        if not key:
+            text=re.sub(r'<link [^>]*href="/assets/vessel(?:-sm)?\.webp"[^>]*>','',text)
+            text=text.replace('</head>',assets['decision_story.css']+'</head>',1).replace('</body>',assets['decision_story.js']+'</body>',1)
         path.write_bytes(text.encode('utf8'))
     additions=''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in new)
     sitemap.write_bytes(xml.replace('</urlset>',additions+'</urlset>').encode('utf8'))
@@ -327,7 +321,7 @@ def field_guide(lang):
             links=f'<a class="w-inline" href="{route(lang,dst)}">{choose(lang,"Read the full example","اقرأ المثال الكامل")} {svg("arrow",17)}</a>'
         else:
             links=f'<div class="w-source"><span>{e(g["sources"])}</span><a lang="en" hreflang="en" href="{route("en",dst)}">English</a><a lang="ar" dir="rtl" hreflang="ar" href="{route("ar",dst)}">العربية</a></div>'
-        rows+=f'''<section class="w-case" id="{slug}"><div class="w-graphic"><bdi>{e(number)}</bdi>{art.diagram(i)}</div>
+        rows+=f'''<section class="w-case" id="{slug}"><div class="w-graphic"><bdi>{("٨٦ من ١٠٠" if lang=="ar" else "86 / 100") if i==0 else e(number)}</bdi>{art.diagram(i)}{story.guide(lang,i)}</div>
         <div><h2>{e(topic)}</h2><p>{e(scenario)}</p>
         <p><b>{e(g['test'])}</b> {e(test)}</p>{links}</div></section>'''
     return f'''<article class="w-max w-guide">
