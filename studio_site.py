@@ -148,6 +148,11 @@ def index(rows,ar):
     prefix='/ar/' if ar else '/'
     for k,(title,deck,keywords,*_) in PAGES.items():
         rows.append([prefix+k+'/',('Interactive tools','أدوات تفاعلية')[ar],title[ar],'\n'.join((*title,*deck,keywords)),'tool'])
+    for slug, en, arabic, terms in [
+        ('compare','Compare delivered costs','قارن التكلفة مع التوصيل','Shipping freight unit price total cost comparator رسوم الشحن تكلفة التوصيل سعر الوحدة حاسبة التوصيل'),
+        ('field-guide','Three checks before you sign','ثلاث مراجعات قبل التوقيع','Illustrated field guide contract renewal net savings stock coverage دليل مصور تجديد العقود صافي الوفورات مخاطر الموردين'),
+        ('explore','Procurement directory','دليل المشتريات','All tools and pages browse by task directory sitemap قائمة جميع الأدوات والصفحات خريطة الموقع')]:
+        rows.append([prefix+slug+'/',('Interactive tools','أدوات تفاعلية')[ar],(en,arabic)[ar],'\n'.join((en,arabic,terms)),'tool'])
     from features.continuity import CARDS as stock_tools
     for path,_,en,arabic,_,_,terms in stock_tools:
         rows.append([prefix+path,('Interactive tools','أدوات تفاعلية')[ar],(en,arabic)[ar],'\n'.join((en,arabic,terms)),'tool'])

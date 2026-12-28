@@ -1,0 +1,195 @@
+.cw-widget,
+.cw-widget * { box-sizing: border-box; min-inline-size: 0; }
+.cw-widget [hidden] { display: none !important; }
+.cw-widget {
+  --cw-ink: #092d40;
+  --cw-teal: #006754;
+  --cw-lime: #c1fa93;
+  --cw-rule: #ccdeda;
+  --cw-pad: clamp(1.1rem, 3vw, 2.1rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-block: 1.5rem;
+  border-radius: 1.25rem;
+  color: var(--cw-ink);
+  background: #fff;
+  border: 1px solid var(--cw-rule);
+  font: inherit;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.cw-widget:lang(ar) { line-height: 1.8; }
+.cw-widget .cw-icon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  display: inline-block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cw-controls, .cw-panel { padding: var(--cw-pad); }
+.cw-top { display: flex; flex-wrap: wrap; gap: .9rem; align-items: end; justify-content: space-between; }
+.cw-top .cw-field { flex: 1 1 9rem; max-inline-size: 15rem; }
+.cw-widget .cw-reset {
+  min-block-size: 3rem;
+  max-inline-size: 100%;
+  padding: .65rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background: #eaf6ef;
+  color: var(--cw-teal);
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  font: inherit;
+  line-height: 1.4;
+  font-weight: 700;
+  font-size: .93rem;
+  white-space: normal;
+  cursor: pointer;
+}
+.cw-widget .cw-reset:disabled { color: #446056; cursor: default; }
+.cw-widget .cw-reset:enabled:hover { background: #dcf2df; border-color: #6b978a; }
+.cw-controls .cw-offer {
+  display: block;
+  border: 0;
+  margin: 1.3rem 0 0;
+  padding: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.cw-offer legend {
+  display: block;
+  margin: 0 0 .75rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--cw-rule);
+  inline-size: 100%;
+  font: inherit;
+  color: var(--cw-teal);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.cw-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
+.cw-widget .cw-field { display: flex; flex-direction: column; gap: .45rem; }
+.cw-field label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0;
+  font-size: .93rem;
+  font-weight: 700;
+  color: var(--cw-ink);
+}
+.cw-field .cw-icon { color: var(--cw-teal); }
+.cw-widget .cw-field input {
+  display: block;
+  margin: auto 0 0;
+  padding: .52rem .8rem;
+  inline-size: 100%;
+  min-block-size: 3rem;
+  border: 1px solid #728b8d;
+  border-radius: .625rem;
+  color: var(--cw-ink);
+  background-color: #fff;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: none;
+}
+.cw-widget:dir(rtl) .cw-field input { text-align: right; }
+.cw-widget .cw-field input[aria-invalid="true"] { border: 2px solid #a23227; background: #fff6f2; }
+.cw-widget :is(input, button):focus-visible { outline: 3px solid var(--cw-teal); outline-offset: 3px; }
+.cw-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--cw-ink);
+  color: #fff;
+  border-radius: inherit;
+}
+.cw-widget .cw-heading {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(1.13rem, 2.1vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: normal;
+  margin: 0;
+}
+.cw-heading .cw-icon { inline-size: 1.55rem; block-size: 1.55rem; color: var(--cw-lime); }
+.cw-widget .cw-formula { color: #d7e6ea; margin: .5rem 0 .75rem; font-size: .96rem; }
+.cw-widget .cw-error {
+  margin: .75rem 0 0;
+  border-inline-start: .25rem solid #ffbd98;
+  padding: .3rem 1rem;
+  color: #fff;
+  font-weight: 700;
+}
+.cw-line { margin-block-start: 1.25rem; }
+.cw-caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .75rem; }
+.cw-caption span { font-weight: 700; }
+.cw-widget .cw-caption bdi, .cw-widget .cw-bottom bdi {
+  color: inherit;
+  font-size: clamp(1.125rem, 2vw, 1.45rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cw-widget .cw-plot {
+  display: block;
+  margin-block-start: .5rem;
+  inline-size: 100%;
+  block-size: .8rem;
+  border-radius: .25rem;
+  overflow: hidden;
+  background-color: #385564;
+}
+.cw-plot rect { fill: #98d9dc; }
+.cw-results[data-lower="a"] #cw-bar-a, .cw-results[data-lower="b"] #cw-bar-b { fill: var(--cw-lime); }
+.cw-widget:dir(rtl) .cw-plot { transform: scaleX(-1); }
+.cw-widget .cw-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .85rem 1.5rem;
+  border-block-start: 1px solid #52707e;
+  margin-block-start: 1.65rem;
+  padding-block-start: 1.15rem;
+}
+.cw-widget .cw-bottom span { display: block; color: #daebeb; font-size: .95rem; margin-block-end: .2rem; }
+.cw-widget .cw-bottom strong, .cw-widget .cw-bottom bdi { color: var(--cw-lime); font-size: 1.33rem; font-weight: 700; }
+@media (min-width: 55rem) {
+  .cw-widget { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+@container (max-width: 25rem) {
+  .cw-top .cw-field { max-inline-size: none; }
+  .cw-widget .cw-reset { padding-inline: .65rem; }
+  .cw-pair { gap: .75rem; }
+  .cw-widget .cw-field input { padding-inline: .55rem; font-size: 1rem; }
+}
+@container (max-width: 20rem) {
+  .cw-pair { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cw-plot rect { transition: width .3s cubic-bezier(.2,.7,.3,1), fill .2s ease; }
+  .cw-widget .cw-reset .cw-icon { transition: transform .25s ease; }
+  .cw-widget .cw-reset:enabled:hover .cw-icon { transform: rotate(-25deg); }
+}
+@media (forced-colors: active) {
+  .cw-panel, .cw-plot, .cw-widget .cw-reset { border: 1px solid CanvasText; }
+  .cw-widget .cw-plot rect { fill: CanvasText; }
+  .cw-widget .cw-field input[aria-invalid="true"] { border: 3px dashed CanvasText; }
+}
+@media print {
+  .cw-widget .cw-reset { display: none; }
+  .cw-widget { break-inside: avoid; }
+  .cw-widget .cw-panel, .cw-widget .cw-panel * { color: #092d40; background: #fff; }
+}

@@ -21,6 +21,7 @@ import spreadsheets
 import excellence
 import design
 import leadership
+import world
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'ss-public'
@@ -72,6 +73,7 @@ if __name__ == '__main__':
         excellence.apply(stage)
         design.apply(stage)
         leadership.apply(stage)
+        world.apply(stage)
         if OUTPUT.exists():
             if OUTPUT.is_symlink() or not (OUTPUT / 'assets' / 'pavilion.css').exists():
                 raise ValueError('Unexpected build output folder')
