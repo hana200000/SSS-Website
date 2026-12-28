@@ -1,91 +1,178 @@
+// The complete cost comparison is independent of the photos and their clock.
 (() => {
   'use strict';
-  const $ = id => document.getElementById(id), root = $('harbor');
-  if (!root || !root.matches('.ds-harbor')) return;
-  const lang = root.dataset.locale, ar=lang==='ar', money=ar?' ريال':' SAR';
-  const format = new Intl.NumberFormat(ar?'ar-SA-u-nu-arab':lang);
-  const result = root.querySelector('.ds-result'), labels = result.dataset.labels.split('|');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const picks = [...root.querySelectorAll('[data-units]')], slider = $('quantity'), player = $('ds-play');
-  const duration = 4250;
-  let n = Number(slider?.value || 200), running = false, progress = duration, startTime, frame, priceStage;
-  function controls() {
-    player.querySelector('span').textContent=labels[running?7:progress>=duration?9:8];
-    $('ds-symbol').setAttribute('d',running?'M4 3H8V17H4ZM12 3H16V17H12Z':progress>=duration?'M4 4L1 1V9H9L6 6A6 6 0 1 1 5 13L2 14A9 9 0 1 0 4 4Z':'M4 2L18 10L4 18Z');
-  }
-  function totals(delivered) {
-    if(priceStage===delivered) return;
-    priceStage=delivered;
-    const a=40*n+(delivered?900:0), b=43*n, factor=100/Math.max(40*n+900,b);
-    const caption=delivered ? a===b?6:a<b?4:5 : 3;
-    $('ds-stage').textContent=labels[delivered?1:0];
-    root.querySelector('.ds-charge-label').hidden=!delivered;
-    root.querySelector('.ds-plus').hidden=!delivered;
+  const $ = id => document.getElementById(id), root = $('quick-cost');
+  if (!root) return;
+  const lang=document.documentElement.lang, ar=lang==='ar', money=ar?' ريال':' SAR';
+  const format=new Intl.NumberFormat(ar?'ar-SA-u-nu-arab':lang);
+  const result=root.querySelector('.ds-result'), labels=result.dataset.labels.split('|');
+  const picks=[...root.querySelectorAll('[data-units]')], slider=$('quantity');
+  const valid=q=>Number.isInteger(q) && q>=50 && q<=1000;
+  let n;
+  function select(units) {
+    if(!valid(units))return;
+    n=units;
+    const a=40*n+900,b=43*n,factor=100/Math.max(a,b);
     $('ds-a').textContent=format.format(a)+money;
     $('ds-b').textContent=format.format(b)+money;
     $('ds-bar-a').style.width=40*n*factor+'%';
     $('ds-bar-b').style.width=b*factor+'%';
-    root.querySelector('.ds-charge').style.width=(delivered?900*factor:0)+'%';
-    result.querySelector('span').textContent=labels[caption].replace('{n}',format.format(a===b?a:Math.abs(a-b))+money);
-  }
-  function move(id,x,y) { $(id).setAttribute('transform','translate('+x+','+y+')'); }
-  function draw(ms) {
-    progress=ms;
-    totals(ms>=2420);
-    const ease=(start,end)=>{const z=Math.min(1,Math.max(0,(ms-start)/(end-start)));return z*z*(3-2*z)};
-    const x=122+148*ease(60,1520), y=86-17*ease(0,520)+74*ease(1470,2420);
-    const hoist=y-74*ease(2480,3280), drive=181*ease(2690,4160);
-    move('ship',327-76*ms/duration,0);
-    move('truck',98+172*ease(0,1420)+drive,0);
-    move('crate',x+drive,y); move('rig',x,0);
-    $('cable').setAttribute('d','M-15 57L-50 '+(hoist-4)+'M15 57L50 '+(hoist-4));
-    move('hook',0,hoist-3);
-  }
-  function tick(now){
-    if(!running)return;
-    draw(Math.min(duration,Math.max(0,now-startTime)));
-    if(progress>=duration){running=false;controls()}else frame=requestAnimationFrame(tick);
-  }
-  function halt(){running=false;cancelAnimationFrame(frame);controls()}
-  function play(){
-    cancelAnimationFrame(frame);
-    if(progress>=duration)draw(0);
-    running=true;startTime=performance.now()-progress;controls();
-    frame=requestAnimationFrame(tick);
-  }
-  function select(units) {
-    if(!Number.isInteger(units)||units<50||units>1000) return;
-    n=units;
-    halt();priceStage=undefined;draw(duration);controls();
-    picks.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.units===n)));
+    root.querySelector('.ds-charge').style.width=900*factor+'%';
+    result.querySelector('span').textContent=labels[a===b?6:a<b?4:5].replace('{n}',format.format(a===b?a:Math.abs(a-b))+money);
+    picks.forEach(button=>button.setAttribute('aria-pressed',String(+button.dataset.units===n)));
     root.querySelectorAll('.ds-qty').forEach(el=>el.textContent=format.format(n));
-    for(const a of [$('ds-edit'),$('edit-example'),$('continue-example')]){
-      if(a)a.hash='example-'+n;
-    }
-  }
-  player.addEventListener('click',()=>running?halt():play());
-  for(const button of picks)button.addEventListener('click',()=>{
-    select(+button.dataset.units);
-    if(slider && !slider.disabled){
+    for(const a of [$('ds-edit'),$('ds-open'),$('edit-example'),$('continue-example')])if(a)a.hash='example-'+n;
+    if(slider && !slider.disabled && +slider.value!==n){
       slider.value=String(n);
       slider.dispatchEvent(new Event('input',{bubbles:true}));
     }
-  });
-  // The detailed example has its own slider, presets and accessible dial.
+  }
+  for(const button of picks)button.addEventListener('click',()=>select(+button.dataset.units));
   const sync=()=>{if(slider && +slider.value!==n)select(+slider.value)};
-  slider?.addEventListener('input',sync);
   if(slider){
+    slider.addEventListener('input',sync);
     $('compare').addEventListener('click',sync);
     new MutationObserver(sync).observe(slider,{attributes:true,attributeFilter:['aria-valuetext']});
   }
-  select(n);
-  player.hidden=false;
+  // EN/AR's detailed exercise uses the same bounded one-use handoff.
+  const key='sphere-public-example';
+  let initial=Number(slider?.value || 200);
+  if(!slider){
+    try{
+      const sample=JSON.parse(sessionStorage.getItem(key)||'null');
+      sessionStorage.removeItem(key);
+      if(sample?.target===location.pathname && Date.now()-sample.time<15000 && valid(sample.q))initial=sample.q;
+    }catch{}
+  }
+  document.querySelectorAll('.w-lang a').forEach(link=>{
+    link.addEventListener('click',ev=>{
+      if(n===200||ev.ctrlKey||ev.metaKey||ev.altKey||ev.shiftKey||ev.button!==0||ev.defaultPrevented)return;
+      const url=new URL(link.href);
+      if(url.origin!==location.origin)return;
+      try{
+        sessionStorage.setItem(key,JSON.stringify({q:n,target:url.pathname,time:Date.now()}));
+      }catch{}
+    });
+  });
+  select(initial);
   root.querySelector('.ds-picks').hidden=false;
-  motion.addEventListener('change',()=>select(n));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)select(n)});
   addEventListener('pageshow',ev=>{if(ev.persisted)sync()});
-  if(!motion.matches && !document.hidden && !location.hash && n===200)play();
 })();
+
+(() => {
+  'use strict';
+  const hero=document.querySelector('.ds-harbor');
+  if(!hero)return;
+  const reel=hero.querySelector('.ds-reel'), player=hero.querySelector('#ds-play');
+  const frames=[...hero.querySelectorAll('.ds-photo')], buttons=[...reel.querySelectorAll('[data-scene]')];
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const interval=6000;
+  let active=0, timer, preload, generation=0, running=false, inView=true, animation;
+  const loading=new Map();
+  function prepare(i){
+    const img=frames[i];
+    if(loading.has(img))return loading.get(img);
+    if(!img.hasAttribute('src')){
+      img.srcset=img.dataset.srcset;
+      img.src=img.dataset.src;
+    }
+    const ready=img.decode ? img.decode().catch(()=>{}) : img.complete?Promise.resolve():new Promise(done=>{
+      img.addEventListener('load',done,{once:true});
+      img.addEventListener('error',done,{once:true});
+    });
+    const checked=ready.then(()=>{
+      if(img.naturalWidth)return true;
+      loading.delete(img);
+      if(img.dataset.src) {img.removeAttribute('srcset');img.removeAttribute('src')}
+      return false;
+    });
+    loading.set(img,checked);
+    return checked;
+  }
+  function schedule(){
+    clearTimeout(preload); clearTimeout(timer);
+    reel.classList.toggle('is-playing',running && inView && !document.hidden);
+    player.setAttribute('aria-label',running?player.dataset.pause:player.dataset.play);
+    player.title=player.getAttribute('aria-label');
+    hero.querySelector('#ds-symbol').setAttribute('d',running?'M4 3H8V17H4ZM12 3H16V17H12Z':'M5 2L18 10L5 18Z');
+    if(!running || document.hidden || !inView)return;
+    const next=(active+1)%frames.length;
+    preload=setTimeout(()=>prepare(next),interval-2200);
+    timer=setTimeout(()=>show(next),interval);
+  }
+  function stop(){
+    if(!running)return;
+    generation++;
+    running=false;
+    schedule();
+  }
+  async function show(index){
+    const token=++generation;
+    const ready=await prepare(index);
+    if(token!==generation)return;
+    if(!ready){
+      buttons[index].disabled=true;
+      player.disabled=true;
+      stop();
+      return;
+    }
+    if(active!==index){
+      animation?.cancel();
+      frames.forEach((f,i)=>{
+        f.classList.toggle('is-behind',i===active);
+        f.classList.toggle('is-current',i===index);
+        buttons[i].setAttribute('aria-pressed',String(i===index));
+      });
+      active=index;
+      const frame=frames[index];
+      if(!motion.matches && frame.animate)animation=frame.animate([{opacity:0},{opacity:1}],{duration:1050,easing:'cubic-bezier(.4,0,.2,1)'});
+    }
+    schedule();
+  }
+  // If the first photograph is unavailable, keep the page usable against
+  // the solid backdrop. A failed scene never replaces a successful one.
+  frames[0].classList.add('is-current');
+  function firstError(){
+    frames[0].hidden=true;
+    buttons[0].disabled=true;
+    player.disabled=true;
+    stop();
+  }
+  frames[0].addEventListener('error',firstError,{once:true});
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{stop();show(index)}));
+  // A pointer press on Pause must not turn into Play when the button takes focus.
+  let pressing=false;
+  player.addEventListener('pointerdown',()=>{pressing=true});
+  ['pointerup','pointercancel'].forEach(type=>window.addEventListener(type,()=>{pressing=false}));
+  player.addEventListener('click',()=>{
+    generation++;
+    running=!running;
+    schedule();
+  });
+  hero.addEventListener('focusin',ev=>{if(ev.target!==player || !pressing)stop()});
+  hero.addEventListener('pointerenter',ev=>{
+    // Some browsers send a fresh enter on every pointer press. Over the
+    // playback control the click itself must be the only state change.
+    if(ev.pointerType==='touch' || player.contains(document.elementFromPoint(ev.clientX,ev.clientY)))return;
+    stop();
+  });
+  motion.addEventListener('change',()=>{stop();animation?.cancel()});
+  function suspend(){
+    if(document.hidden || !inView)generation++;
+    schedule();
+  }
+  document.addEventListener('visibilitychange',suspend);
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+    if(inView===entry.isIntersecting)return;
+    inView=entry.isIntersecting;
+    suspend();
+  }).observe(hero);
+  running=!motion.matches && !navigator.connection?.saveData && !location.hash;
+  if(frames[0].complete && !frames[0].naturalWidth)firstError();
+  reel.hidden=false;
+  schedule();
+})();
+
 
 (() => {
   'use strict';

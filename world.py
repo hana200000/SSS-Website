@@ -131,7 +131,7 @@ def homepage(lang,original):
     for i,(sub,en,ar,tag,tagar) in enumerate(topics):
         notes+=f'<a href="{route(lang,"fieldnotes/"+sub)}"><div>{art.feature(i)}</div><small>{t(tag,tagar)}</small><h3>{t(en,ar)} {svg("arrow")}</h3></a>'
     name=t(PERSON,AR_PERSON)
-    return hero(lang)+shortcuts(lang)+example+field_lab.render(lang,route,svg)+f'''
+    return hero(lang)+shortcuts(lang)+story.sample(lang,route,svg)+example+field_lab.render(lang,route,svg)+f'''
     <section id="tools" class="w-learn w-max"><div class="w-heading"><div><small>{t("Field notes","من واقع التجربة")}</small>
     <h2>{t("Three decisions worth a closer look","ثلاثة قرارات تستحق التمعّن")}</h2></div>
     <a href="{route(lang,"field-guide")}">{t("Illustrated guide","دليل مصوّر")} {svg("arrow",18)}</a></div>
@@ -190,7 +190,7 @@ def directory(lang,pages):
 def localized(lang,key):
     c=TEXT[lang]
     if key=="field-guide":return field_guide(lang)
-    if not key:return hero(lang)+f'''<div class="w-max w-localcards">
+    if not key:return hero(lang)+story.sample(lang,route,svg)+f'''<div class="w-max w-localcards">
     <a href="{route(lang,'compare')}">{art.badge('chart')}<h2>{e(c['title'])}</h2><p>{e(c['toolIntro'])}</p>{svg('arrow')}</a>
     <a href="{route(lang,'field-guide')}">{art.badge('book')}<h2>{e(FIELD[lang]['title'])}</h2><p>{e(FIELD[lang]['intro'])}</p>{svg('arrow')}</a>
     <a href="{route(lang,'about')}">{art.badge('brief')}<h2>{e(c['profile'])}</h2><p>{e(c['profileIntro'])}</p>{svg('arrow')}</a></div>'''
@@ -228,7 +228,7 @@ def new_doc(lang,key,assets,template='',labels=None):
     title=title+' | '+(AR_PERSON if ar else PERSON)
     url=SITE+route(lang,key)
     graph={'@type':'ProfilePage' if key=='about' else 'WebPage','@id':url+'#page','url':url,'name':title,'description':description,'inLanguage':lang,'isPartOf':{'@id':SITE+'/#website'},'author':{'@id':SITE+'/#person'}}
-    image=SITE+'/assets/portrait-sm.webp' if key=='about' else SITE+'/assets/vessel.webp'
+    image=SITE+'/assets/portrait-sm.webp' if key=='about' else SITE+(story.FILES['voyage.jpg'] if not key else '/assets/vessel.webp')
     if key=='field-guide':graph.update({'@type':'Article','headline':FIELD[lang]['title']})
     if key=='about':graph['mainEntity']={'@id':SITE+'/#person'}
     data={'@context':'https://schema.org','@graph':[
@@ -256,6 +256,7 @@ def new_doc(lang,key,assets,template='',labels=None):
     return head+'</head>'+body+'</body></html>'
 
 def apply(stage):
+    story.install(stage)
     assets={}
     for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js']:
         data=(ROOT/name).read_bytes().replace(b'\r\n',b'\n')
