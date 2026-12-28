@@ -1,0 +1,8 @@
+.c13-slot{display:contents}
+@media screen and (scripting:enabled) {
+  /* Size the row from the real chooser even while its controls are hidden. */
+  .c13-slot:has(.c13-static){display:grid;grid-template-columns:minmax(0,1fr)}
+  .c13-slot>*{grid-area:1/1}
+}
+.c13 .c13-static{align-self:center;padding:.7rem 1rem;margin-block:.9rem;line-height:1.65;background:#e7f6f2;color:#103447;border-inline-start:4px solid #00635b}
+.c13-case input[readonly]{background:#f2f5f5;color:#254552;cursor:default}

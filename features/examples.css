@@ -1,0 +1,14 @@
+main .sf-case{margin-block:1.15rem;border:1px solid #b6d4cf;border-radius:.85rem;background:#f2f9f6;color:#0e3856}
+main .sf-case summary{min-height:54px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.25rem;line-height:1.55;gap:.85rem;font-weight:700;color:#00675f;list-style:none}
+main .sf-case summary:hover{text-decoration:underline;text-underline-offset:.21em}
+main .sf-case summary::-webkit-details-marker{display:none}
+main .sf-case summary:after{content:"";width:10px;height:10px;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:rotate(45deg);margin-top:-.25rem;flex:0 0 auto}
+main .sf-case summary:lang(ar):after{transform:rotate(-45deg)}
+main .sf-case[open] summary:after{rotate:180deg}
+main .sf-case>div{margin:0 1.25rem;padding:1.15rem 0 .65rem;border-block-start:1px solid #bddad3}
+main .sf-case h3{font-size:1.22rem;color:#0b314e;line-height:1.45;margin:0 0 .65rem}
+main .sf-case p{font-size:1rem;line-height:1.7;color:#27475e;margin:0}
+main .sf-case :is(h3,p):lang(ar){line-height:1.94}
+main .sf-case .textlink{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 0;margin-block-start:.35rem;color:#006059;font-size:1rem;line-height:1.6;text-decoration:underline;text-underline-offset:.17em}
+@media(max-width:25em){main .sf-case summary{padding-inline:.8rem}main .sf-case>div{margin-inline:.8rem}}
+@media print{main .sf-case{break-inside:avoid}main .sf-case:not([open]){display:none}}

@@ -1,0 +1,80 @@
+<div id="lx-index">
+<noscript>فعّل جافاسكربت لحساب النتيجة وإعداد التقرير.</noscript>
+<section class="ix-box">
+<div class="ix-line"><h2>المراجعة الشهرية</h2>
+<div class="ix-row"><button id="ix-example" type="button">جرّب مثالًا</button>
+<button id="ix-reset" type="button">مسح المراجعة</button></div></div>
+<p id="ix-demo" role="status" hidden>بيانات توضيحية تشمل أي تعديلات. امسح المراجعة للبدء ببياناتك.</p>
+<p>اختر فريقًا أو فئة واحدة واستند إلى السجلات المتاحة في نهاية الشهر. لا تحتفظ الصفحة بالبيانات. نزّل التقرير قبل المغادرة.</p>
+<div class="ix-top"><div><label for="ix-month">شهر المراجعة</label><input id="ix-month" type="month" dir="ltr" placeholder="YYYY-MM" min="2000-01" max="2099-12" required></div>
+<div><label for="ix-base">رمز تقرير الشهر السابق (اختياري)</label><input type="text" id="ix-base" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr" placeholder="SS1-YYYYMM-######" aria-describedby="ix-message"></div>
+<label class="ix-agree"><input id="ix-agree" type="checkbox">النطاق ومعايير الإثبات متطابقة في الشهرين</label></div>
+<p role="status" id="ix-message"></p>
+<details><summary>طريقة حساب المؤشر</summary>
+<p id="ix-method">هذا تقييم ذاتي داخلي من إس إس سفير، الإصدار الأول. تتساوى أوزان المحاور الستة ويلزم تقييمها جميعًا. اقسم مجموع النقاط على 24 واضرب في 100. يُحسب التغيّر قبل التقريب ويُعرض بمنزلة عشرية واحدة. تعني نتيجة 75 توثيق 18 نقطة من أصل 24، ولا تعبّر عن ترتيب في السوق.</p>
+<p id="ix-rules">يقترح التقرير ما يصل إلى ثلاث أولويات بدءًا بالأدنى تقييمًا، وعند التعادل يتبع ترتيب المحاور أدناه. صعّد المخاطر العاجلة فورًا. يضم الرمز الإصدار والشهر والتقييمات الستة بالترتيب. احفظه بسرية وأدخله الشهر القادم للمقارنة.</p></details>
+</section>
+<div class="ix-head"><h2>مراجعة الأدلة</h2>
+<p>اختر أعلى خطوة موثّقة تشمل جميع الخطوات السابقة بدءًا من 1. اختر صفرًا عند التأكد من وجود فجوة فقط. اترك المحور بلا إجابة إذا تعذّر التحقق.</p></div>
+<div class="ix-grid"><fieldset data-owner="مسؤول حوكمة المشتريات" data-link="/ar/excellence/#policy">
+<legend><span aria-hidden="true">01</span> <b>صلاحيات القرار</b></legend>
+<label><input type="radio" name="ix0" value="0"><strong>0</strong><span>لا توجد قواعد للاعتماد.</span></label>
+<label><input type="radio" name="ix0" value="1"><strong>1</strong><span>حدّد سقف الاعتماد لكل دور.</span></label>
+<label><input type="radio" name="ix0" value="2"><strong>2</strong><span>اعتمد مصفوفة للصلاحيات وسجّل الاستثناءات.</span></label>
+<label><input type="radio" name="ix0" value="3"><strong>3</strong><span>راجع خمسة قرارات ترسية وتحقّق من توافق الاعتمادات مع المصفوفة.</span></label>
+<label><input type="radio" name="ix0" value="4"><strong>4</strong><span>أعد فحص الاستثناءات بعد التصحيح ووثّق إغلاقها.</span></label>
+</fieldset>
+<fieldset data-owner="محلل الإنفاق" data-link="/ar/excellence/#market">
+<legend><span aria-hidden="true">02</span> <b>وضوح الإنفاق</b></legend>
+<label><input type="radio" name="ix1" value="0"><strong>0</strong><span>لا يوجد سجل موحّد للإنفاق.</span></label>
+<label><input type="radio" name="ix1" value="1"><strong>1</strong><span>اجمع بنود فواتير الفترة في ملف واحد.</span></label>
+<label><input type="radio" name="ix1" value="2"><strong>2</strong><span>اربط كل بند بمورّد وفئة أو أحله للمراجعة.</span></label>
+<label><input type="radio" name="ix1" value="3"><strong>3</strong><span>طابق الإجمالي مع دفتر الأستاذ ووثّق الفروق.</span></label>
+<label><input type="radio" name="ix1" value="4"><strong>4</strong><span>اطلب اعتماد المطابقة من المالية وعالج البنود غير المتطابقة.</span></label>
+</fieldset>
+<fieldset data-owner="مدير الفئة" data-link="/ar/excellence/#market">
+<legend><span aria-hidden="true">03</span> <b>قرارات التوريد</b></legend>
+<label><input type="radio" name="ix2" value="0"><strong>0</strong><span>لا يوجد توثيق لمبررات الترسية.</span></label>
+<label><input type="radio" name="ix2" value="1"><strong>1</strong><span>وثّق حاجة العمل وخيارات المورّدين.</span></label>
+<label><input type="radio" name="ix2" value="2"><strong>2</strong><span>اعتمد معايير التقييم قبل فتح العروض.</span></label>
+<label><input type="radio" name="ix2" value="3"><strong>3</strong><span>اربط درجات التقييم والتكلفة الإجمالية بالعرض الفائز.</span></label>
+<label><input type="radio" name="ix2" value="4"><strong>4</strong><span>قارن التكلفة والأداء الفعليين بأساس قرار الترسية.</span></label>
+</fieldset>
+<fieldset data-owner="ممثل المالية" data-link="/ar/excellence/#value">
+<legend><span aria-hidden="true">04</span> <b>التحقّق من الوفورات</b></legend>
+<label><input type="radio" name="ix3" value="0"><strong>0</strong><span>لا يوجد خط أساس للوفورات.</span></label>
+<label><input type="radio" name="ix3" value="1"><strong>1</strong><span>سجّل السعر والكمية والفترة لخط الأساس.</span></label>
+<label><input type="radio" name="ix3" value="2"><strong>2</strong><span>اتفق مع المالية على خط الأساس وافصل تجنّب التكلفة عن الوفورات.</span></label>
+<label><input type="radio" name="ix3" value="3"><strong>3</strong><span>تحقّق من الوفورات في الفواتير بمقارنة كميات وشروط متماثلة.</span></label>
+<label><input type="radio" name="ix3" value="4"><strong>4</strong><span>طابق الوفورات المحققة مع المالية واستبعد التكرار.</span></label>
+</fieldset>
+<fieldset data-owner="مسؤول مخاطر المورّدين" data-link="/ar/excellence/#resilience">
+<legend><span aria-hidden="true">05</span> <b>استمرارية التوريد</b></legend>
+<label><input type="radio" name="ix4" value="0"><strong>0</strong><span>لم تُحدّد مصادر التوريد الحرجة.</span></label>
+<label><input type="radio" name="ix4" value="1"><strong>1</strong><span>حدّد المورّدين الحرجين وحالات الاعتماد على مصدر وحيد.</span></label>
+<label><input type="radio" name="ix4" value="2"><strong>2</strong><span>عيّن مسؤولًا لكل خطر وحدّد متى يلزم التصعيد.</span></label>
+<label><input type="radio" name="ix4" value="3"><strong>3</strong><span>اختبر بديلًا لأعلى مصادر التوريد خطورة.</span></label>
+<label><input type="radio" name="ix4" value="4"><strong>4</strong><span>عالج الثغرات وتحقّق من زمن التعافي في تمرين ثانٍ.</span></label>
+</fieldset>
+<fieldset data-owner="مدير العقد" data-link="/ar/excellence/#delivery">
+<legend><span aria-hidden="true">06</span> <b>أداء التسليم</b></legend>
+<label><input type="radio" name="ix5" value="0"><strong>0</strong><span>لا توجد متابعة للتسليم.</span></label>
+<label><input type="radio" name="ix5" value="1"><strong>1</strong><span>سجّل تاريخ الاستحقاق والكمية لكل طلب.</span></label>
+<label><input type="radio" name="ix5" value="2"><strong>2</strong><span>طابق الاستلام مع المواعيد والكميات المتفق عليها.</span></label>
+<label><input type="radio" name="ix5" value="3"><strong>3</strong><span>راجع الطلبات المتأخرة أو الناقصة مع المورّدين شهريًا.</span></label>
+<label><input type="radio" name="ix5" value="4"><strong>4</strong><span>تحقّق من أثر الإجراءات التصحيحية في دورة التسليم التالية.</span></label>
+</fieldset></div>
+<section class="ix-box">
+<div class="ix-line"><h2>تقريرك الشهري</h2><button id="ix-save" type="button" disabled>تنزيل التقرير (TXT)</button></div>
+<div class="ix-results" aria-live="polite" aria-atomic="true">
+<div>المحاور المقيّمة<bdi dir="ltr" id="ix-count">0 / 6</bdi></div>
+<div>المؤشر من 100<bdi dir="ltr" id="ix-score">—</bdi></div>
+<div>الشهر السابق<bdi dir="ltr" id="ix-prior">—</bdi></div>
+<div>التغيّر بالنقاط<bdi dir="ltr" id="ix-delta">—</bdi></div>
+</div>
+<p id="ix-note" role="status"></p>
+<div id="ix-full" hidden>
+<p>رمز المقارنة للشهر القادم <bdi id="ix-code" dir="ltr"></bdi></p>
+<h3>خطة عمل لمدة 90 يومًا</h3>
+<div id="ix-plan"></div></div></section>
+</div>

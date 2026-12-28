@@ -13,7 +13,7 @@ MEDIA = ('harbor-mobile.avif', 'building-detail.webp', 'vessel-detail.webp')
 
 def prepare(root):
     dial = root / 'assets/harbor.js'
-    dial.write_text(group_marks(dial.read_text(encoding='utf-8')), encoding='utf-8')
+    dial.write_text(group_marks(dial.read_text(encoding='utf-8')), encoding='utf-8', newline='\n')
     for name in FONTS:
         shutil.copyfile(HERE / name, root / 'assets/identity' / name)
     naskh = 'Sphere-Naskh-Arabic-Bold-v1.woff2'
@@ -21,7 +21,7 @@ def prepare(root):
     for name in MEDIA:
         shutil.copyfile(HERE / name, root / 'assets' / name)
     # Only versioned resources receive the longer cache policy.
-    with (root / '_headers').open('a', encoding='utf-8') as f:
+    with (root / '_headers').open('a', encoding='utf-8', newline='\n') as f:
         for name in FONTS:
             f.write(f'\n/assets/identity/{name}\n  Cache-Control: public, max-age=31536000, immutable\n')
 
@@ -50,26 +50,71 @@ def styles(original):
         if len(rules) != 2:
             raise ValueError('Missing font coverage for '+alias)
         return '\n'.join(rules)
-    return re.sub(r'@font-face\s*\{[^}]*\}', replace, original.decode()).encode()
+    # A late swap can change the number of Arabic lines after a buyer starts
+    # reading. Prefer the already downloaded face, then stick with the local
+    # fallback for this view if the connection stalls.
+    rendered = re.sub(r'@font-face\s*\{[^}]*\}', replace, original.decode())
+    return rendered.replace('font-display:swap','font-display:optional').encode()
+
+
+def typography_hints(source,path):
+    """Preload the text faces actually used by each primary page."""
+    key = path.as_posix()
+    if not key.endswith('index.html') or 'noindex' in source.partition('</head>')[0]:
+        return source
+    ar = key.startswith('ar/')
+    route = key.removesuffix('index.html').removeprefix('ar/').strip('/')
+    lang = 'Arabic' if ar else 'Latin'
+    files = [f'identity/Sphere-{lang}-{weight}-v1.woff2' for weight in ('Bold','Regular')]
+    # These tools use only the sans-serif family for the page titles.
+    sans = {'calculators','industries','learn','reading-access','value'}
+    if ar:
+        if route not in sans | {'decision','hub','toolkit','workbench','workbooks'}:
+            files.append('fonts/Sphere-Naskh-Arabic-Bold-v1.woff2')
+    elif route not in sans:
+        files.append('fonts/Fraunces_400Regular.woff2')
+    head = source.partition('</head>')[0]
+    active = set(re.findall(r'<link[^>]*as="font"[^>]*href="/assets/([^"]+)"',head))
+    hints = ''.join(f'<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/{name}">'
+                    for name in files if name not in active)
+    return source.replace('</title>','</title>'+hints,1)
 
 
 def home(s):
-    # Prefer the compact AVIF on portrait displays. Retain both WebP fallbacks.
-    mobile = '(max-aspect-ratio: 9/10)'
-    old = f'<source media="{mobile}" srcset="/assets/pavilion-mobile.webp">'
-    if old not in s:
-        raise ValueError('Missing harbor picture')
-    s = s.replace(old, f'<source media="{mobile}" type="image/avif" srcset="/assets/harbor-mobile.avif">' + old)
-    s = s.replace(f'media="{mobile}" href="/assets/pavilion-mobile.webp"',
-                  f'type="image/avif" media="{mobile}" href="/assets/harbor-mobile.avif"')
-    # The two in-text images are decorative thumbnails. Leave the large ship scene alone.
-    for image in ('building', 'vessel'):
-        old = f'<img src="/assets/{image}-sm.webp" alt="" width="1024" height="410" loading="lazy">'
-        new = f'<img src="/assets/{image}-detail.webp" alt="" width="420" height="168" loading="lazy" fetchpriority="low">'
+    # Preload exactly the source selected by the static <picture> in surface.landing.
+    for old, new in [
+        ('type="image/webp" media="(aspect-ratio > 9/10)" href="/assets/pavilion.webp"',
+         'type="image/webp" media="(min-width: 64.01em)" href="/assets/vessel.webp"'),
+        ('media="(max-aspect-ratio: 9/10)" href="/assets/pavilion-mobile.webp"',
+         'type="image/webp" media="(max-width: 64em)" href="/assets/vessel-sm.webp"')
+    ]:
         if s.count(old) != 1:
-            raise ValueError('Missing thumbnail: '+image)
-        s = s.replace(old, new)
-    return s.replace('</title>', '</title><link rel="preload" as="image" href="/assets/identity/SS-Sphere-Header.svg">')
+            raise ValueError('Unexpected hero hint')
+        s=s.replace(old,new)
+    mark = ('<link rel="preload" as="image" media="(max-width: 359px)" href="/assets/identity/SS-Sphere-Globe.svg">'
+            '<link rel="preload" as="image" media="(min-width: 359.001px)" href="/assets/identity/SS-Sphere-Header.svg">')
+    return s.replace('</title>', '</title>'+mark)
+
+
+def prioritize(s, page, ar):
+    """Match discovery hints to the files painted above the fold."""
+    preload = '<link rel="preload" as="image" type="image/webp" href="/assets/vessel-sm.webp">'
+    if preload in s:
+        wide = preload.replace('href=', 'media="(min-width: 36.001em)" href=')
+        small = preload.replace('href=', 'media="(max-width: 36em)" href=').replace('vessel-sm','vessel-detail')
+        s = s.replace(preload,small + wide)
+    if page == 'about':
+        # A circular frame inset from the edges. The image is 4:5 and
+        # the mobile frame leaves 40px at its foot for the caption.
+        s = s.replace('sizes="(max-width:767px) 90vw, 40vw"',
+                      'fetchpriority="high" sizes="(max-width: 767px) min(calc(80vw - 32px), 340px), min(40vw, 480px)"')
+    if page == 'services':
+        s = s.replace('class="ports" src=', 'class="ports" fetchpriority="high" src=')
+    if ar and page in ('workbench','decision') and 'as="font"' not in s:
+        hints = ''.join(f'<link rel="preload" as="font" crossorigin type="font/woff2" '
+                        f'href="/assets/identity/Sphere-Arabic-{w}-v1.woff2">' for w in ('Bold','Regular'))
+        s = s.replace('</title>', '</title>'+hints, 1)
+    return s
 
 
 def page_rules(css, markup, root):
@@ -122,7 +167,7 @@ def scripts(s, root):
     navigation = [f for f in scripts if f not in optional | scene]
     tags = write_group(navigation, 'navigation')
     tags += write_group(['harbor.js'], 'comparison')
-    tags += write_group(['entrance.js', 'pavilion.js'], 'harbor')
+    tags += write_group(['motion.js'], 'harbor')
     return tag.sub('', s).replace('</body>', tags+'</body>')
 
 
@@ -140,7 +185,7 @@ def inline_home_styles(root, s):
     marker = "style-src 'self'"
     if policy.count(marker) != 1:
         raise ValueError('Expected a single site style policy')
-    header.write_text(policy.replace(marker, marker + f" 'sha256-{token}'"), encoding='utf-8')
+    header.write_text(policy.replace(marker, marker + f" 'sha256-{token}'"), encoding='utf-8', newline='\n')
     s = pattern.sub('', s)
     if '<html lang="ar"' in s:
         hints = ''.join(f'<link rel="preload" as="font" crossorigin type="font/woff2" href="/assets/identity/{name}">'
@@ -189,8 +234,8 @@ def group_marks(source):
 def portable(root):
     """Spend less drawing work on small touch screens, without changing navigation."""
     p = root/'assets/pavilion.js'
-    s = p.read_text()
+    s = p.read_text(encoding='utf-8')
     s = s.replace("const limit=()=>paused()", "const small=matchMedia('(max-width:52em)');\n  const limit=()=>paused()")
     s = s.replace("Math.min(2,devicePixelRatio||1)","Math.min(small.matches?1:2,devicePixelRatio||1)")
     s = s.replace('time-prev<39','time-prev<(small.matches?62:39)').replace('i<235','i<(small.matches?119:235)')
-    p.write_text(s)
+    p.write_text(s, encoding='utf-8', newline='\n')

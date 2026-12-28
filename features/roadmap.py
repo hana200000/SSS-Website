@@ -112,7 +112,7 @@ def render(ar: bool) -> str:
           <p class="rm-ask"><strong>{t('Ask a reviewer','اسأل المراجع')}</strong> <span>{challenge}</span></p>
           <div class="sp-actions"><a class="sp-btn" href="{base}workbooks/#{book}">{t('Open the template','افتح النموذج')}</a>
           <a class="sp-ghost" href="{base}{url}">{caption}</a>
-          <button class="sp-ghost rm-copy" hidden>{t('Copy an AI review prompt','انسخ أمرًا للمراجعة بالذكاء الاصطناعي')}</button></div></article>'''
+          <button class="sp-ghost rm-copy" hidden>{t('Copy AI prompt','انسخ طلب المراجعة بالذكاء الاصطناعي')}</button></div></article>'''
                     for i,(role,title,task,challenge,skill,book,url,caption) in enumerate(careers))
     return f'''
     <div class="sp-actions rm-jumps">
@@ -137,7 +137,7 @@ def render(ar: bool) -> str:
         <details><summary>{t('What do levels 1 to 5 mean?','ما دلالة المستويات من ١ إلى ٥؟')}</summary>
         <ol>{''.join(f'<li>{s}</li>' for s in levels)}</ol>
         <p class="sp-note">{t('This SS Sphere planning aid does not compare you with peers or certify performance.','هذه الأداة من إس إس سفير للتخطيط فقط ولا تمنح شهادة أداء أو مقارنة مع جهات أخرى.')}</p></details>
-        <div class="rm-summary" role="status"><strong id="rm-status"></strong><span id="rm-sample" hidden>{t('Fictional example','مثال افتراضي')}</span></div>
+        <div class="rm-summary" role="status"><strong id="rm-status">{t('Review the eight areas below. Any saved ratings appear when the worksheet is ready.','راجع المجالات الثمانية أدناه. تظهر التقييمات المحفوظة عند جاهزية ورقة العمل.')}</strong><span id="rm-sample" hidden>{t('Fictional example','مثال افتراضي')}</span></div>
         <div class="rm-legend"><span>{now}</span><span>{goal}</span></div>
         {''.join(rows)}
         <p id="rm-privacy" class="sp-note">{t('This tab remembers your plan across languages. Use role titles and sample data only. Clear the plan on shared devices.','تحتفظ علامة التبويب هذه بالخطة عند تبديل اللغة. استخدم مسميات وظيفية وبيانات تجريبية فقط. امسح الخطة على الأجهزة المشتركة.')}</p>
@@ -149,11 +149,11 @@ def render(ar: bool) -> str:
       <p>{t('Choose a priority based on impact and capacity. Edit the suggested milestones for any area, then export all eight together.','اختر الأولوية بحسب الأثر والقدرة على التنفيذ. عدّل الخطوات المقترحة لأي محور ثم صدّر المحاور الثمانية معًا.')}</p>
       <div class="sp-grid sp-three">
         <label>{t('Priority area','المحور ذو الأولوية')}<select id="rm-area">{priority}</select></label>
-        <label>{t('Responsible role','المسؤول عن التنفيذ')}<input id="rm-owner" maxlength="80" dir="auto"></label>
+        <label>{t('Responsible role','المسؤول عن التنفيذ')}<textarea id="rm-owner" rows="2" maxlength="80" dir="auto"></textarea></label>
         <label>{t('Review date','تاريخ المراجعة')}<input type="date" id="rm-date"></label></div>
       <p id="rm-delta" role="status"></p>
       <div class="sp-grid sp-three rm-steps">{phases}</div>
-      <label>{t('Evidence to review','أدلة المراجعة')}<input id="rm-proof" dir="auto" maxlength="180"></label>
+      <label>{t('Evidence to review','أدلة المراجعة')}<textarea id="rm-proof" dir="auto" rows="2" maxlength="180"></textarea></label>
       <div class="sp-actions sp-gap"><button class="sp-btn" id="rm-export">{t('Download the plan (CSV)','نزّل الخطة (CSV)')}</button>
       <a id="rm-template" class="sp-ghost" href="{base}workbooks/#sourcing-plan">{t('Open related template','افتح النموذج المرتبط')}</a></div>
       <p class="sp-note">{t('Based on the','بناءً على')} <a href="{base}library/d-bda9edf05446ae58/">{t('Procurement Maturity Matrix','مصفوفة نضج المشتريات')}</a>

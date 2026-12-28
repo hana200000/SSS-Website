@@ -2,6 +2,7 @@
   'use strict';
   const root = document.querySelector('.sp-roadmap');
   if (!root) return;
+  window.Sphere.activate(root);
   const ar = document.documentElement.lang === 'ar';
   const t = (en, arabic) => ar ? arabic : en;
   const n = val => Number(val).toLocaleString(ar ? 'ar-SA-u-nu-arab' : 'en');
@@ -15,24 +16,50 @@
     $('privacy').textContent = t('Tab storage is unavailable. Download your plan before switching pages. Use fictional records only.',
       'يتعذّر الحفظ في علامة التبويب. نزّل الخطة قبل الانتقال إلى صفحة أخرى. استخدم بيانات افتراضية فقط.');
   }
-  try {
-    const s = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
-    if (s && Array.isArray(s.items) && s.items.length === rows.length) {
-      state.sample = s.sample === true;
-      state.area = rows[s.area] && Number.isInteger(s.area) ? s.area : 0;
-      state.role = Number.isInteger(s.role) && $('role').options[s.role] ? s.role : 0;
-      state.items.forEach((item,i) => {
-        for (const k of fields) {
-          const v = s.items[i]?.[k];
-          if (typeof v === 'string' && v.length <= 450) item[k] = v;
-        }
-        for (const k of ['now','goal']) {
-          const v = s.items[i]?.[k];
-          if (typeof v === 'string' && /^[1-5]$/.test(v)) item[k] = v;
-        }
-      });
-    }
-  } catch (_) { noStorage(); }
+  const readDate=CalendarDay.optional($('date'),ar);
+  const warning = document.createElement('p');
+  warning.className = 'sp-note';
+  warning.hidden = true;
+  warning.setAttribute('role','status');
+  $('privacy').after(warning);
+  function skipped() {
+    warning.hidden = false;
+    warning.textContent = t('Some saved values could not be restored. Check the eight areas before downloading the plan.',
+      'تعذّر استرجاع بعض القيم المحفوظة. راجع المحاور الثمانية قبل تنزيل الخطة.');
+  }
+  function restore(raw) {
+    if (raw===null) return;
+    let s;
+    try { s=JSON.parse(raw); } catch (_) { skipped();return; }
+    if (!s || !Array.isArray(s.items) || s.items.length!==rows.length) { skipped();return; }
+    state.sample = s.sample === true;
+    if (Number.isInteger(s.area) && rows[s.area]) state.area = s.area;
+    if (Number.isInteger(s.role) && $('role').options[s.role]) state.role = s.role;
+    state.items.forEach((item,i) => {
+      const source = s.items[i];
+      if (!source || typeof source!=='object' || Array.isArray(source)) { skipped();return; }
+      for (const k of fields) {
+        const v = source[k];
+        if (v===undefined) continue;
+        const field = $(k).cloneNode(false);
+        if (typeof v!=='string' || v.includes('\0') ||
+          (field.maxLength>=0 && v.length>field.maxLength) ||
+          (k==='date' && CalendarDay.iso(v)!==v)) { skipped();item[k]='';continue; }
+        // Use the same calendar and text rules for the control and CSV.
+        field.value = v;
+        if (field.value!==v) { skipped();item[k]='';continue; }
+        item[k] = v;
+      }
+      for (const k of ['now','goal']) {
+        const v = source[k];
+        if (v===undefined) continue;
+        if (typeof v==='string' && /^[1-5]$/.test(v)) item[k]=v;
+        else skipped();
+      }
+    });
+  }
+  try { restore(sessionStorage.getItem(storageKey)); }
+  catch (_) { noStorage(); }
 
   function save() {
     try { sessionStorage.setItem(storageKey, JSON.stringify(state)); }
@@ -56,16 +83,20 @@
       describe(state.area)
     ].join('   /   ');
   }
+  const fitArea=fitChoice($('area')), fitRole=fitChoice($('role'));
   function showArea() {
     const i = state.area;
     $('area').selectedIndex = i;
+    fitArea();
     for (const k of fields) $(k).value = val(i, k);
+    readDate();
     $('template').setAttribute('href', (ar ? '/ar/' : '/') + 'workbooks/#' + rows[i].dataset.form);
     rows.forEach((row,j)=>row.classList.toggle('rm-selected',i===j));
     delta();
   }
   function showRole() {
     $('role').selectedIndex = state.role;
+    fitRole();
     root.querySelectorAll('.rm-path').forEach((p,i) => { p.hidden = i !== state.role; });
   }
   function exampleControl() {
@@ -111,8 +142,9 @@
   for (const k of fields) {
     $(k).addEventListener('input', () => {
       const i = state.area;
-      if ($(k).value === (rows[i].dataset[k] ?? '')) delete state.items[i][k];
-      else state.items[i][k] = $(k).value;
+      const value=k==='date'?readDate():$(k).value;
+      if (value === (rows[i].dataset[k] ?? '')) delete state.items[i][k];
+      else state.items[i][k] = value;
       exampleControl();
       save();
     });
@@ -166,6 +198,7 @@
   $('yes').addEventListener('click', () => {
     const role = state.role;
     state = blank();
+    warning.hidden = true;
     state.role = role;
     try { sessionStorage.removeItem(storageKey); } catch (_) { noStorage(); }
     $('confirm').hidden = true;
@@ -173,7 +206,7 @@
     showArea();
     $('example').focus();
   });
-  $('export').addEventListener('click', () => {
+  window.Sphere.pair($('export'), write => {
     const records = [[
       t('Area','المحور'),t('Selected priority','الأولوية المحدّدة'),t('Current','الحالي'),t('Target','المستهدف'),
       t('Review','المراجعة'),t('Owner','المسؤول'),t('Review date','تاريخ المراجعة'),
@@ -184,7 +217,7 @@
       records.push([row.dataset.name, state.area === i ? t('Yes','نعم') : '',now || '',goal || '', describe(i),
         ...fields.map(k => val(i,k)), state.sample ? t('Fictional example','مثال افتراضي') : t('Draft','مسوّدة')]);
     });
-    window.Sphere.csv('SS-Sphere-90-'+(ar?'AR':'EN')+'.csv',records);
+    write('SS-Sphere-90-'+(ar?'AR':'EN')+'.csv',records);
   });
   draw();
   showArea();

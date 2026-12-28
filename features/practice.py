@@ -164,14 +164,15 @@ def render(ar: bool) -> str:
 </div>
 <div class="pr-sheet">
 <span class="sp-tag">{mode}</span><p class="pr-prompt">{annotated(task[ar])}</p>
-<div class="sp-actions"><button type="button" class="sp-btn pr-copy" hidden>{t('Copy','انسخ')} {t(mode.lower(),mode)}</button></div>
+<div class="sp-actions"><button type="button" class="sp-btn pr-copy" hidden>{t('Copy steps','انسخ الخطوات') if slug in ('flow','bi') else t('Copy prompt','انسخ نص الطلب')}</button></div>
 <details class="pr-answer"><summary>{t('Check your result','راجِع النتيجة')}</summary><p>{annotated(answer[ar])}</p></details>
 </div></div>
 <div class="pr-line pr-tail"><a href="#guides">{t('Choose another app','اختر تطبيقًا آخر')}</a><a href="{nxt}">{next_title} <span aria-hidden="true">{t('→','←')}</span></a></div>
 </article>'''
     return f'''
 <div class="sp-actions pr-top">
-<a class="sp-btn" href="#guides">{t('Choose an app','اختر تطبيقًا')}</a>
+<a class="sp-btn" href="{prefix}/verify/">{t('Check the quote summary','راجع ملخّص العروض')}</a>
+<a class="sp-ghost" href="#guides">{t('Choose an app','اختر تطبيقًا')}</a>
 <a class="sp-ghost" href="#clauses">{t('Compare two clauses','قارن بين نصّين')}</a>
 <a class="sp-ghost" href="#negotiate">{t('Practice negotiation','تدرّب على التفاوض')}</a>
 </div>
@@ -195,7 +196,7 @@ def render(ar: bool) -> str:
 <p class="sp-note">{t('Use fictional data only in an approved account. The first six guides need access to the relevant AI feature. The last two use standard data tools. Plans, languages and workplace permissions vary. No app is connected here.',
 'استخدم البيانات الافتراضية فقط وفي حساب معتمد. تتطلب الأدلة الستة الأولى إتاحة ميزة الذكاء الاصطناعي المناسبة، ويعتمد الأخيران على أدوات البيانات المعتادة. تختلف الاشتراكات واللغات والصلاحيات. لا يتصل الموقع بهذه التطبيقات.')}</p>
 <div class="pr-grid">{nav}</div>{content}</section>
-{_challenge(t)}
+{_challenge(t,prefix)}
 {_bargain(t)}
 <div class="sp-actions sp-gap">
 <a class="sp-btn" href="{prefix}/ai/#builder">{t('Build your own prompt','صمّم طلبك')}</a>
@@ -203,7 +204,7 @@ def render(ar: bool) -> str:
 <a class="sp-ghost" href="{prefix}/decision/">{t('Compare offers','قارن العروض')}</a></div>'''
 
 
-def _challenge(t):
+def _challenge(t,prefix):
     labels = [t('Obligation','الإلزام'),t('Quantity','الكمية'),t('Action','الإجراء'),t('Deadline','الموعد')]
     picks = ''.join(f'<label><input type="checkbox" value="{i}">{v}</label>' for i,v in enumerate(labels))
     return f'''
@@ -225,6 +226,7 @@ def _challenge(t):
 <li>{t('Day 10 is the latest acceptable arrival. Day 12 is a proposed dispatch date. Both specify 300 kits.','اليوم العاشر آخر موعد مقبول للوصول، واليوم الثاني عشر موعد مقترح للإرسال. الكمية في النصّين 300 طقم.')}</li></ul>
 <p>{t('Ask the document owner to confirm the binding event and deadline and issue aligned wording. Do not assume which language prevails.',
 'اطلب من صاحب الوثيقة تأكيد الإجراء الملزم وموعده وتوحيد الصياغة. لا تفترض أولوية إحدى اللغتين.')}</p></details>
+<div class="sp-actions"><a class="sp-ghost" href="{prefix}/wording/">{t('Compare your own excerpts','قارن نصّين من اختيارك')}</a></div>
 </section>'''
 
 

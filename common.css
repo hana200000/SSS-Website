@@ -1,4 +1,19 @@
 /* Direct, legible choices in both writing directions. */
+/* Give the section label and secondary action the same dark area
+   as the heading, including when larger type wraps to a new line. */
+@media screen and (min-width:54.01em){
+ body .mast .wrap .kicker{max-inline-size:67%;text-wrap:balance}
+ body .mast .wrap .review-actions{max-inline-size:67%}
+}
+@media screen and (max-width:54em){
+ body .mast:has(.review-actions)::before{opacity:.3}
+}
+@media screen and (max-width: 27em) {
+ body[data-page="decision"] :is(.v3-intro p,.ss-head h2):lang(ar) {
+  min-block-size:2lh;
+  text-wrap:balance
+ }
+}
 html body #harbor .titles9 :is(.v3-question,.v3-deck,.launch13,.v3-by),
 html body #harbor .titles9 :is(.launch13,.v3-by) a{
   opacity:1!important;animation:none!important;visibility:visible;
@@ -47,6 +62,29 @@ body .profile8 .review-proof p{color:#17374a;font-size:1rem;line-height:1.62;mar
 body .profile8 .review-proof a{color:#005e50;font-weight:700;text-underline-offset:.2em;text-decoration:underline;line-height:1.7}
 body .profile8 .review-proof .award-proof{margin:1.2rem 0 .5rem;font-size:.96rem}
 body .profile8 .review-proof p:lang(ar){line-height:1.95}
+/* The sample memo is a real example that can be read before contacting the advisor. */
+body .mast .review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.55rem;margin-top:1.5rem}
+body .mast .review-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:48px;font-size:1rem;line-height:1.55;font-weight:700;text-decoration:underline;text-underline-offset:.25em;color:white}
+body .mast .review-actions a:first-child{color:#062849;background:#aef0d7;border-radius:3rem;padding:.65rem 1.38rem;text-decoration:none}
+body .mast .review-actions a:hover{color:#aef0d7}
+body .mast .review-actions a:first-child:hover{color:#062849;background:white}
+body .mast .review-actions a:focus-visible{outline:3px solid white;outline-offset:3px}
+body aside .review-credit{border-top:1px solid #b6d0d3;margin-top:1.4rem;padding-top:1.35rem;color:#133351}
+body aside .review-credit p{font-size:.975rem;line-height:1.7;margin:.5rem 0 0}
+body aside .review-credit a{color:#005e50;font-weight:700;text-decoration:underline;text-underline-offset:.2em;line-height:1.75}
+body aside .review-credit p:lang(ar){line-height:1.95}
+/* A short desktop viewport can place the second inquiry below the fold. */
+body .mast .review-actions a:last-child{color:#aef0d7}
+@media(max-width:32em){
+ body .mast .review-actions{gap:.3rem .9rem}
+ body .mast .review-actions a{width:100%;text-align:center}
+}
+@media screen and (max-height:30em) and (min-width:38em){
+ html body main .mast.service-head{padding-block:1.2rem}
+ html body main .service-head .pre-service{margin-block-end:.55rem}
+ html body main .service-head .review-actions{margin-top:.65rem}
+}
+@media print{body .mast .review-actions{display:none}}
 body #guide,body #compare,body .profile8{scroll-margin-top:6.5rem}
 @media(max-width:47.99em){
  body .profile8 .memo-proof{padding-inline:1rem}
@@ -101,17 +139,26 @@ body .bookcase10 .stand7 .spine7:not([data-layer]){
   min-width:0;
   flex:1 1 0;
 }
-/* New destinations fit the current header. Keep the logo's docking zone free. */
+/* The logo and the Studio shortcut share a cell. The controls always
+   receive their own column, including on RTL screens with a scrollbar. */
 body .navrow .sp-entry{display:none}
-@media(max-width:66em){
- html.nav-ready body[data-page=""]:not(.scrolled6) .navrow:not(:has(.show)) .sp-entry:has(+.brand[style*="hidden"]){
-  position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  min-height:44px;color:#00665a;padding-inline:6px;font-size:.985rem;font-weight:700;z-index:2
+@media screen and (max-width:66em){
+ html.nav-ready body header>.navrow.wrap{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:center
+ }
+ html.nav-ready body header>.navrow .brand{
+  grid-area:1/1;max-width:100%;min-width:0;justify-self:start
+ }
+ html.nav-ready body header>.navrow .actions{grid-area:1/2;justify-self:end}
+ html.nav-ready body[data-page=""]:not(.scrolled6) .navrow:not(.tight13):not(:has(.show)) .sp-entry:has(+.brand[style*="hidden"]){
+  grid-area:1/1;display:inline-flex;justify-self:start;align-items:center;gap:7px;
+  min-height:44px;min-width:0;max-width:100%;color:#00665a;padding-inline:4px;
+  font-size:.985rem;font-weight:700;line-height:1.45;z-index:2
  }
 }
-@media(max-width:374px){
+@media screen and (max-width:374px),screen and (min-width:417px) and (max-width:460px){
  body .navrow .sp-entry svg{display:none}
- html.nav-ready body[data-page=""]:not(.scrolled6) .navrow:not(:has(.show)) .sp-entry:has(+.brand[style*="hidden"]){font-size:.855rem;padding-inline:0}
+ html.nav-ready body[data-page=""]:not(.scrolled6) .navrow:not(.tight13):not(:has(.show)) .sp-entry:has(+.brand[style*="hidden"]){font-size:.855rem;padding-inline:0}
 }
 body #nav:not(.show) .drop6>div{max-height:calc(100svh - 9rem);overflow:auto}
 @media(min-width:66.01em) and (max-width:79em){
@@ -120,6 +167,20 @@ body #nav:not(.show) .drop6>div{max-height:calc(100svh - 9rem);overflow:auto}
  body .navrow .brand{max-width:11rem}
 }
 body #quick-start,body #explore{scroll-margin-top:6rem}
+/* Keep the format and the two language downloads readable before a tap. */
+body .tpl .file-links{gap:.6rem 1.4rem}
+body .tpl .file-link{display:grid;grid-template-columns:auto auto;gap:0 .5rem;line-height:1.55;padding-block:.25rem}
+body .tpl .file-link svg{grid-row:span 2;color:#006355}
+body .tpl .file-link small{grid-column:2;font-size:.865rem;color:#345467;font-weight:400;justify-self:start}
+body .tpl .view-pdf6{border-block-end:1px solid #d2e0e5;min-height:48px}
+body .tpl .file-link:hover{text-underline-offset:.18em}
+body .kit-size {display:inline-block;font-size:.925em;unicode-bidi:isolate;overflow-wrap:normal}
+body a.btn:has(.kit-size) {max-width:100%;white-space:normal;line-height:1.55}
+body a.btn:has(.kit-size) svg {flex:none}
+@media (max-width:24em){
+ body a.btn:has(.kit-size) {width:100%}
+ body .kit-size {display:block}
+}
 body #quick-start{background:#fff;border-bottom:1px solid #d3e3e6;padding-block:18px}
 body #quick-start .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 body #quick-start a{display:flex;align-items:center;justify-content:center;gap:12px;font-size:1.02rem;color:#092957;min-height:58px;font-weight:700;line-height:1.45;text-wrap:balance;padding-inline:12px}

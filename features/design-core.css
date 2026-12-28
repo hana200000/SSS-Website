@@ -1,0 +1,30 @@
+/* Site navigation and focus. The existing controls own disclosure, escape and keyboard events. */
+@media screen{
+html body header .navrow{min-height:74px}
+html body header{border-block-end:1px solid #e5edec;box-shadow:none}
+html body #nav .drop6>div{border:1px solid #d3e2e1;box-shadow:0 14px 36px #08223b19;border-radius:14px;padding:.45rem}
+html body #nav .drop6>div>a{display:flex;align-items:center;gap:.82rem;padding:.68rem .82rem;min-height:46px;line-height:1.45;color:#102f48;font-weight:600;border-radius:.5rem;transition:background-color .14s ease}
+html body #nav .drop6>div>a>.ux-i{width:1.13rem;height:1.13rem;display:block;flex:0 0 auto;color:#006962}
+html body #nav .drop6>div>a:is(:hover,:focus-visible,.here){background:#eaf6f2;color:#044a47;text-decoration:none}
+html body #nav .drop6 summary{border-radius:.45rem}
+html body #nav .drop6:is([open],.current6)>summary{color:#025e59;background:#ecf7f3}
+html body header .actions a.btn{background:#07675d;color:white;border-radius:.53rem}
+html body header .actions a.btn:hover{background:#07463f}
+html body header .actions a.language{color:#123655}
+html body #nav .drop6>div>a:lang(ar){line-height:1.75}
+html body .navrow :is(a,summary,button):focus-visible,html body footer a:focus-visible{outline:3px solid #096459;outline-offset:2px;box-shadow:0 0 0 2px white}
+html body footer .ds-up{color:#075d55;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+html body #nav details.drop6:first-of-type>div>a:last-child{color:#075f59;background:#ecf7f4}
+html body #nav details.drop6:first-of-type>div>a:last-child:hover{background:#d8f2e9}
+html body #nav details.drop6:first-of-type>div>a:nth-child(6){border-block-start:1px solid #d4e5e5;border-start-start-radius:0;border-start-end-radius:0}
+html body footer{border-top:1px solid #cfdfdf}
+html body footer .footrow{padding-block:clamp(2.25rem,4vw,4rem)}
+html body #footer-nav6 strong{font-size:1.02rem}
+html body #footer-nav6 a{min-height:2.5rem;line-height:1.5}
+@media(max-width:68em){
+html body header .navrow{min-height:64px}
+html body #nav .drop6>div{box-shadow:none}
+html body #nav .drop6>div>a{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){html body #nav .drop6>div>a{transition:none}}
+}

@@ -82,3 +82,9 @@
  .sp-audit .au-row,.sp-audit article,.sp-audit .au-result{break-inside:avoid}
  .sp-audit .au-result .au-eyebrow,.sp-audit .au-result dt,.sp-audit #au-lesson{color:var(--ink)}
 }
+
+.sp-audit .au-pick:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;min-width:0;margin-block:.8rem}
+.sp-audit #au-name{min-width:0;overflow-wrap:anywhere;line-height:1.65}
+.sp-audit #au-loaded:not(:empty){display:block;padding-block:.75rem}
+
+.sp-audit #au-owner,.sp-audit #au-finance{min-height:3.45rem;field-sizing:content;height:auto;line-height:1.8;padding-block:.57rem;overflow-wrap:anywhere;resize:vertical}

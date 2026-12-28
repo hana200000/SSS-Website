@@ -1,0 +1,16 @@
+.term5 a.term-task{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  max-width:100%;
+  margin-top:.3rem;
+  color:#00645f;
+  font-weight:700;
+  line-height:1.6;
+  text-decoration:underline;
+  text-decoration-thickness:.08em;
+  text-underline-offset:.2em;
+  overflow-wrap:anywhere;
+}
+.term5 a.term-task:hover{color:#102e51;text-decoration-thickness:.14em}
+@media print{.term5 a.term-task{display:none}}

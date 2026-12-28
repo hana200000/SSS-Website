@@ -105,12 +105,33 @@ def render(ar):
         return (f'<bdi dir="ltr">{code}</bdi>' +
                 (f' <bdi dir="rtl">{code.translate(digits)}</bdi>' if ar else ''))
 
+    # Derive the static illustration from the same opening evidence as the
+    # exercise. Never paint a full recovery bar while the controls are pending.
+    due, transfers, recovered = 48000, 2, 30000
+    paid = due * transfers
+    excess = paid - due
+    balance = excess - recovered
+    amounts = dict(owed=due, paid=paid, returned=recovered, excess=excess, balance=balance)
+    recovered_pct = 100 * recovered / excess
+    if recovered_pct != 62.5:
+        raise ValueError('Review the recovery rail and percentage labels')
+    def formatted(n):
+        printed = f'{n:,}'
+        return printed.translate(digits).replace(',', '٬').replace('.', '٫') if ar else printed
+    def money(n):
+        return formatted(n) + ' ريال' if ar else 'SAR ' + formatted(n)
+    shares = (formatted(recovered_pct) + '٪ مسترد · ' + formatted(100-recovered_pct) + '٪ متبقٍ'
+              if ar else formatted(recovered_pct) + '% recovered · ' + formatted(100-recovered_pct) + '% open')
+    opening = tr('0 / 72 documented · 0 exceptions · 0 inconclusive · 0 excluded|٠ / ٧٢ موثّق · ٠ استثناء · ٠ بأدلة غير كافية · ٠ مستبعد')
+
     def options(items):
         return ''.join(f'<option value="{i}">{tr(item)}</option>' for i,item in enumerate(items))
 
-    def field(name, label, extra='', area=False):
+    def field(name, label, extra='', area=False, role=None):
         elem = (f'<textarea id="au-{name}" rows="2" maxlength="700" dir="auto"></textarea>' if area
                 else f'<input id="au-{name}" {extra} maxlength="72">')
+        if role is not None:
+            elem=f'<textarea id="au-{name}" rows="2" maxlength="72" dir="auto">{tr(role)}</textarea>'
         return f'<div><label for="au-{name}">{tr(label)}</label>{elem}</div>'
 
     nav = ['payment','register','cases']
@@ -138,7 +159,7 @@ def render(ar):
 
     return f'''
 <nav class="au-jump" aria-label="{tr('Audit sections|أقسام التدقيق')}">{jump}</nav>
-<noscript><p>{tr('Enable JavaScript for the payment exercise and register. The case studies are readable below.|فعّل جافاسكربت لتشغيل تمرين السداد والسجل. يمكنك قراءة دراسات الحالة أدناه مباشرة.')}</p></noscript>
+<noscript><p>{tr('The example uses the starting figures. Enable JavaScript to change the evidence or edit the register. You can still read the case studies.|يعرض المثال الأرقام الابتدائية. فعّل جافاسكربت لتغيير الأدلة أو تعديل السجل. يمكنك قراءة دراسات الحالة مباشرة.')}</p></noscript>
 <section id="payment" class="sp-gap au-payment sp-card" aria-labelledby="au-p-head">
 <div class="au-task">
 <div class="sp-tag">{tr('Fictional exercise|تمرين افتراضي')} · {display('B21')}</div>
@@ -152,17 +173,17 @@ def render(ar):
 </div>
 <div class="sp-dark au-result" role="status" aria-atomic="true">
 <span class="au-eyebrow">{tr('Outstanding recovery|المتبقي للتحصيل')}</span>
-<strong id="au-balance"></strong>
-<dl>{''.join(f'<div><dt>{tr(label)}</dt><dd id="au-{key}"></dd></div>' for key,label in [('paid','Settled|المسدّد فعليًا'),('owed','Obligation|المستحق الأصلي'),('excess','Overpayment|المبلغ الزائد'),('returned','Verified refund|المسترد المثبت')])}</dl>
-<div id="au-recovery"><div class="au-rail" aria-hidden="true"><span id="au-fill"></span></div><div id="au-percent"></div></div>
-<p id="au-lesson"></p>
+<strong id="au-balance">{money(balance)}</strong>
+<dl>{''.join(f'<div><dt>{tr(label)}</dt><dd id="au-{key}">{money(amounts[key])}</dd></div>' for key,label in [('paid','Settled|المسدّد فعليًا'),('owed','Obligation|المستحق الأصلي'),('excess','Overpayment|المبلغ الزائد'),('returned','Verified refund|المسترد المثبت')])}</dl>
+<div id="au-recovery"><div class="au-rail" aria-hidden="true"><span id="au-fill" class="au-partial"></span></div><div id="au-percent">{shares}</div></div>
+<p id="au-lesson">{tr('The percentages use the excess payment. The open balance is exposure. Establish any loss separately.|أساس النسب هو المبلغ الزائد. الرصيد المتبقي تعرّض مالي، وإثبات الخسارة يتطلب تقييمًا مستقلًا.')}</p>
 </div></section>
 <details class="au-actions sp-card"><summary>{tr('Draft the finding and assign follow-up|صُغ الملاحظة وحدّد مسؤوليات المتابعة')}</summary>
 <p class="sp-note">{tr('Exercise only. Use role names. Recovery and control retesting can finish on different dates. Changes to the evidence update the draft.|للتدريب فقط. استخدم مسميات الأدوار. قد يختلف تاريخ التحصيل عن تاريخ إعادة الاختبار. تتغير المسودة عند تعديل الأدلة.')}</p>
 <div class="sp-grid">
-{field('finance','Recovery owner|مسؤول الاسترداد', 'value="'+tr('Finance|المالية')+'" dir="auto"')}
+{field('finance','Recovery owner|مسؤول الاسترداد', role='Finance|المالية')}
 {field('due','Recovery due date|موعد الاسترداد','type="date"')}
-{field('owner','Control owner|مسؤول الضابط', 'value="'+tr('Accounts payable|الحسابات الدائنة')+'" dir="auto"')}
+{field('owner','Control owner|مسؤول الضابط', role='Accounts payable|الحسابات الدائنة')}
 {field('retest','Retest date|تاريخ إعادة الاختبار','type="date"')}</div>
 <label for="au-finding">{tr('Finding for review|مسودة الملاحظة للمراجعة')}</label>
 <textarea id="au-finding" rows="6" readonly></textarea>
@@ -185,17 +206,21 @@ def render(ar):
 <details class="au-restore"><summary>{tr('Resume from a working copy|استئناف العمل من نسخة محفوظة')}</summary>
 <label for="au-file">{tr('Choose a JSON working copy to open on this device. This replaces the current register.|اختر نسخة عمل بصيغة JSON لفتحها على هذا الجهاز واستبدال السجل الحالي بها.')}</label>
 <input type="file" accept=".json,application/json" id="au-file">
+<div class="au-pick" id="au-picker" hidden>
+<button type="button" class="sp-ghost" id="au-choose" aria-describedby="au-name">{tr('Choose JSON file|اختر ملف JSON')}</button>
+<bdi id="au-name" role="status" dir="auto">{tr('No file selected|لم تختر ملفًا')}</bdi>
+</div>
 <button class="sp-ghost" id="au-load">{tr('Load copy|فتح النسخة')}</button>
 <span id="au-loaded" role="status"></span>
 </details>
-<div class="au-progress"><strong id="au-summary"></strong>
+<div class="au-progress"><strong id="au-summary">{opening}</strong>
 <progress id="au-progress" value="0" max="72" aria-label="{tr('Documented checks|البنود الموثقة')}"></progress></div>
 <div class="au-filters">
 <div><label for="au-stage">{tr('Stage|المرحلة')}</label><select id="au-stage">{options(headings)}<option value="all">{tr('All stages|كل المراحل')}</option></select></div>
 <div><label for="au-filter">{tr('Result|النتيجة')}</label><select id="au-filter"><option value="all">{tr('All results|جميع النتائج')}</option>{options(outcomes)}<option value="todo">{tr('Incomplete|غير مكتمل')}</option></select></div>
 <div><label for="au-query">{tr('Search checks|البحث في البنود')}</label><input type="search" id="au-query" placeholder="{tr('All stages, e.g. B09|كل المراحل، مثل ب٠٩')}" maxlength="70"></div>
 </div>
-<div class="au-tools"><span id="au-count" role="status"></span>
+<div class="au-tools"><span id="au-count" role="status">{tr('All stages · |كل المراحل · ')}{formatted(len(CHECKS))}{tr(' checks| بندًا')}</span>
 <button id="au-all" class="sp-ghost">{tr('Show all|عرض الكل')}</button></div>
 <div id="au-rows">{''.join(rows)}</div>
 <div id="au-editor" hidden>

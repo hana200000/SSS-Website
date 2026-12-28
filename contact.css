@@ -1,0 +1,49 @@
+/* Form guidance is local to the two contact pages. */
+#inquiry :is(input, select, textarea), #inquiry-errors {scroll-margin-block:7rem 3rem}
+#inquiry #notice {font-size:.95rem;line-height:1.65;margin:1.25rem 0 1rem}
+#message-count {display:block;text-align:end;color:#305269;font-size:.9rem;line-height:1.65;margin-top:.35rem;font-variant-numeric:tabular-nums}
+#message-count[data-low] {color:#85290e;font-weight:700}
+#inquiry-errors {padding:1rem 1.25rem;margin-bottom:1.65rem;background:#fff6f1;border-inline-start:4px solid #943511;color:#79250b}
+#inquiry-errors h2 {margin:0;font:inherit;font-size:1.12rem;font-weight:700}
+#inquiry-errors ul {margin:.4rem 0 0;padding-inline-start:1.2rem}
+#inquiry-errors a, #feedback a {display:inline-block;min-height:32px;line-height:1.6;padding-block:.25rem;color:inherit;text-decoration:underline;text-underline-offset:.18em}
+#inquiry :is(input, select, textarea)[aria-invalid=true] {border-color:#943511}
+#feedback a {font-weight:700;overflow-wrap:anywhere;color:#00584b}
+#feedback .copy-inquiry {display:block;max-width:100%;padding:.5rem 1rem;margin-top:.65rem;background:white;border:1px solid #006055;border-radius:.4rem;font:inherit;font-weight:700;min-height:44px;line-height:1.6;color:#00584b;cursor:pointer}
+#feedback .copy-inquiry:hover {text-decoration:underline;text-underline-offset:.2em}
+#feedback {scroll-margin-block:6rem 2rem}
+#inquiry #send-inquiry {min-height:48px}
+.contact .inquiry-terms{border-block-start:1px solid #b7cfd9;padding-block-start:1.35rem;margin-block-start:1.5rem}
+.contact .inquiry-terms h3{margin:0;font:inherit;font-size:1.15rem;font-weight:700;color:#09294d;line-height:1.5}
+.contact .inquiry-terms p{margin-block:.6rem 1rem}
+.contact .inquiry-direct {display:none}
+#feedback[data-state="sending"] {border-color:#007161;background:#eff9f6}
+@media(max-width:60em){
+ .contact .inquiry-direct {display:flex;width:fit-content;align-items:center;min-height:44px}
+ .contact h1+p:has(.inquiry-direct) {margin-bottom:.9rem}
+}
+@media(max-width:36em){#inquiry #send-inquiry {width:100%}}
+
+/* Keep direct contact available if the form cannot start. */
+.email-guide{display:none}
+@media screen and (scripting:enabled){
+ html:not(.ready) main .contact {min-block-size:100svh;align-content:start}
+ html:not(.ready) main .contact>div:first-child {display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+ html:not(.ready) main .contact #inquiry.js{
+   grid-area:3 / 1;visibility:hidden;overflow:hidden;max-block-size:clamp(1px,100svh - 17.5rem,42rem);
+ }
+ html:not(.ready) main .contact .email-guide{
+   grid-area:3 / 1;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;background:#f1f8f6;color:#123648;border-block-start:3px solid #007161;
+   margin:0;padding:clamp(1rem,3.7vw,1.5rem);line-height:1.65;border-radius:.2rem .2rem .65rem .65rem;
+ }
+ .contact .email-guide h2,.contact .email-guide h3{margin:0;font:inherit;font-size:1.25rem;font-weight:700;line-height:1.45;color:#09294d}
+ .contact .email-guide h3{font-size:1rem;color:#005247}
+ .contact .email-example{padding:.9rem 1rem;background:white;border-inline-start:3px solid #007161}
+ .contact .email-example p{margin:.25rem 0 0}
+ .contact .email-guide ul{margin:0;padding-inline-start:1.2rem}
+ .contact .email-guide li+li{margin-block-start:.65rem}
+ .contact .email-guide li::marker{color:#006355}
+ .contact .email-guide p{font-size:1rem;line-height:1.7;margin:.45rem 0 0}
+ .contact .email-guide:lang(ar) :is(h2,h3,p,li){line-height:2.1}
+ .contact .email-guide .email-privacy{margin-block-start:0;color:#234857}
+}

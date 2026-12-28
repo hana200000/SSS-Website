@@ -1,0 +1,216 @@
+[
+  {
+    "code": "SA",
+    "en": {
+      "name": "Saudi Arabia",
+      "scope": "Etimad lists government tenders. The Local Content and Government Procurement Authority publishes local content guidance.",
+      "step": "Search Etimad by buyer and activity. Save the reference and the deadlines for questions and bids.",
+      "caution": "Check which local content requirements apply to each item in the tender documents before pricing.",
+      "watch": "Record any changes to the mandatory list referenced in the tender, the items affected and the evidence required.",
+      "links": [
+        {
+          "label": "Etimad tenders",
+          "url": "https://tenders.etimad.sa/Tender/AllTendersForVisitor"
+        },
+        {
+          "label": "Local Content and Government Procurement Authority",
+          "url": "https://lcgpa.gov.sa/"
+        }
+      ]
+    },
+    "ar": {
+      "name": "السعودية",
+      "scope": "تعرض منصة اعتماد المنافسات الحكومية، وتنشر هيئة المحتوى المحلي والمشتريات الحكومية إرشادات المحتوى المحلي.",
+      "step": "ابحث في اعتماد باسم الجهة والنشاط. سجّل الرقم المرجعي وآخر موعد للاستفسارات وآخر موعد لتقديم العروض.",
+      "caution": "راجع متطلبات المحتوى المحلي لكل بند في كراسة الشروط قبل التسعير.",
+      "watch": "تتبّع أي تعديل على القائمة الإلزامية المشار إليها في الكراسة، وسجّل البنود المتأثرة ومستندات الإثبات المطلوبة.",
+      "links": [
+        {
+          "label": "منافسات اعتماد",
+          "url": "https://tenders.etimad.sa/Tender/AllTendersForVisitor"
+        },
+        {
+          "label": "هيئة المحتوى المحلي والمشتريات الحكومية",
+          "url": "https://lcgpa.gov.sa/"
+        }
+      ]
+    }
+  },
+  {
+    "code": "AE",
+    "en": {
+      "name": "United Arab Emirates",
+      "scope": "The Ministry of Finance lists federal tenders. Dubai’s eSupply portal serves participating Dubai government entities.",
+      "step": "Identify the buyer first. For a federal ministry, filter by ministry and save the RFQ number. For a Dubai entity, check its procurement page.",
+      "caution": "Other emirates and individual entities may use different portals. Confirm the submission channel with the buyer.",
+      "watch": "Track changes to the closing time against the buyer, portal and reference number.",
+      "links": [
+        {
+          "label": "Federal tenders",
+          "url": "https://mof.gov.ae/en/public-finance/government-procurement/current-business-opportunities/"
+        },
+        {
+          "label": "Dubai eSupply",
+          "url": "https://esupply.dubai.gov.ae/"
+        }
+      ]
+    },
+    "ar": {
+      "name": "الإمارات العربية المتحدة",
+      "scope": "تعرض وزارة المالية المناقصات الاتحادية، وتخدم بوابة التوريد الإلكتروني الجهات المشاركة من حكومة دبي.",
+      "step": "حدّد الجهة المشترية أولًا. للوزارات الاتحادية، ابحث باسم الوزارة وسجّل رقم طلب عرض السعر. ولجهات دبي، راجع صفحة مشتريات الجهة.",
+      "caution": "قد تختلف المنصة باختلاف الإمارة والجهة. تحقّق من قناة تقديم العروض لدى الجهة المشترية.",
+      "watch": "تابع أي تغيير في موعد الإقفال، وسجّله مع اسم الجهة والمنصة والرقم المرجعي.",
+      "links": [
+        {
+          "label": "المناقصات الاتحادية",
+          "url": "https://mof.gov.ae/ar/public-finance/government-procurement/current-business-opportunities/"
+        },
+        {
+          "label": "بوابة التوريد الإلكتروني لحكومة دبي",
+          "url": "https://esupply.dubai.gov.ae/"
+        }
+      ]
+    }
+  },
+  {
+    "code": "BH",
+    "en": {
+      "name": "Bahrain",
+      "scope": "Bahrain’s Tender Board lists published tenders and issues monthly award reports.",
+      "step": "Search by subject or tender number. Record the buyer, closing date and whether the notice is for prequalification or a tender.",
+      "caution": "Bid opening results alone cannot establish who won. Check the award report.",
+      "watch": "Match the tender number to an award report and record the supplier, reported value and report month when available.",
+      "links": [
+        {
+          "label": "Published tenders",
+          "url": "https://www.tenderboard.gov.bh/Tenders/PublicTenders/"
+        },
+        {
+          "label": "Monthly award reports",
+          "url": "https://www.tenderboard.gov.bh/Tenders/AwardedTenders/"
+        }
+      ]
+    },
+    "ar": {
+      "name": "البحرين",
+      "scope": "ينشر مجلس المناقصات والمزايدات إعلانات المناقصات وتقارير الترسية الشهرية.",
+      "step": "ابحث بالموضوع أو برقم المناقصة. سجّل الجهة وموعد الإقفال وحدّد ما إذا كان الإعلان للتأهيل المسبق أو لطرح مناقصة.",
+      "caution": "نتائج فتح المظاريف وحدها لا تثبت فوز أي مورد. تحقّق من تقرير الترسية.",
+      "watch": "طابق رقم المناقصة مع تقرير الترسية، وسجّل اسم المورد وقيمة الترسية وشهر التقرير متى توفرت البيانات.",
+      "links": [
+        {
+          "label": "المناقصات المنشورة",
+          "url": "https://www.tenderboard.gov.bh/Tenders/PublicTenders/"
+        },
+        {
+          "label": "تقارير الترسية الشهرية",
+          "url": "https://www.tenderboard.gov.bh/Tenders/AwardedTenders/"
+        }
+      ]
+    }
+  },
+  {
+    "code": "KW",
+    "en": {
+      "name": "Kuwait",
+      "scope": "The Central Agency for Public Tenders (CAPT) publishes tender notices and postponements in separate sections.",
+      "step": "Copy the agency name and tender number from the notice. Check the same reference in the postponements section.",
+      "caution": "A revised closing date may leave other deadlines unchanged. Check each milestone in the notice.",
+      "watch": "Keep the original and revised dates, the notice link and the date you checked it.",
+      "links": [
+        {
+          "label": "CAPT tender notices",
+          "url": "https://capt.gov.kw/en/tenders/opening-tenders/"
+        },
+        {
+          "label": "Postponements",
+          "url": "https://capt.gov.kw/en/tenders/postponement/"
+        }
+      ]
+    },
+    "ar": {
+      "name": "الكويت",
+      "scope": "يعرض الجهاز المركزي للمناقصات العامة المناقصات المطروحة وإعلانات التأجيل في قسمين منفصلين.",
+      "step": "انسخ اسم الجهة ورقم المناقصة من الإعلان، ثم ابحث بالرقم نفسه في قسم تأجيل المناقصات.",
+      "caution": "قد يتغيّر موعد الإقفال وتبقى المواعيد الأخرى كما هي. راجع كل موعد في الإعلان.",
+      "watch": "احتفظ بالموعد الأصلي والموعد المعدّل ورابط إعلان التأجيل وتاريخ مراجعتك له.",
+      "links": [
+        {
+          "label": "المناقصات المطروحة",
+          "url": "https://capt.gov.kw/ar/tenders/opening-tenders/"
+        },
+        {
+          "label": "تأجيل المناقصات",
+          "url": "https://capt.gov.kw/ar/tenders/postponement/"
+        }
+      ]
+    }
+  },
+  {
+    "code": "OM",
+    "en": {
+      "name": "Oman",
+      "scope": "Oman’s Esnad dashboard groups tenders by stage and distinguishes local, international and SME opportunities.",
+      "step": "Choose a category and check whether the notice concerns a main contract or a subcontract. Record the buyer and tender number.",
+      "caution": "Check eligibility in the individual notice before counting the opportunity in your pipeline.",
+      "watch": "Track which tenders in your category move from publication to bid opening and award. Record each stage separately.",
+      "links": [
+        {
+          "label": "Esnad dashboard",
+          "url": "https://etendering.tenderboard.gov.om/product/publicDash?CTRL_STRDIRECTION=LTR"
+        }
+      ]
+    },
+    "ar": {
+      "name": "سلطنة عُمان",
+      "scope": "تعرض لوحة إسناد المناقصات بحسب المرحلة، وتُميّز بين المناقصات المحلية والدولية ومناقصات المؤسسات الصغيرة والمتوسطة.",
+      "step": "اختر فئة المشتريات، وتحقّق مما إذا كان الطرح لعقد رئيسي أو عقد من الباطن. سجّل الجهة ورقم المناقصة.",
+      "caution": "تحقّق من شروط المشاركة في الإعلان قبل إدراج المناقصة ضمن الفرص المستهدفة.",
+      "watch": "تابع مناقصات فئتك من الطرح إلى فتح العروض ثم الترسية، وسجّل كل مرحلة على حدة.",
+      "links": [
+        {
+          "label": "لوحة إسناد للمناقصات",
+          "url": "https://etendering.tenderboard.gov.om/product/publicDash"
+        }
+      ]
+    }
+  },
+  {
+    "code": "QA",
+    "en": {
+      "name": "Qatar",
+      "scope": "Monaqasat, the Ministry of Finance’s unified procurement portal, lists tenders from ministries and government entities.",
+      "step": "Search by tender number and record the buyer and stage. Check the classification required for your activity.",
+      "caution": "A future listing signals a planned purchase. Confirm publication and the submission deadline before preparing a bid.",
+      "watch": "Record the dates of technical opening, financial opening and award separately as they appear.",
+      "links": [
+        {
+          "label": "Monaqasat tender services",
+          "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices"
+        },
+        {
+          "label": "Hukoomi search guide",
+          "url": "https://hukoomi.gov.qa/en/categories/workforce-management/search-tenders-on-government-procurement-portal"
+        }
+      ]
+    },
+    "ar": {
+      "name": "قطر",
+      "scope": "تعرض وزارة المالية مناقصات الوزارات والجهات الحكومية على الموقع الإلكتروني الموحد لمشتريات الدولة «مناقصات».",
+      "step": "ابحث برقم المناقصة، وسجّل الجهة والمرحلة الحالية. تحقّق من التصنيف المطلوب لنشاطك.",
+      "caution": "إدراج المناقصة ضمن الخطط المستقبلية يشير إلى نية الشراء. تأكّد من طرحها وموعد الإقفال قبل إعداد العرض.",
+      "watch": "سجّل تاريخ فتح العروض الفنية وتاريخ فتح العروض المالية وتاريخ الترسية كلًّا على حدة عند نشرها.",
+      "links": [
+        {
+          "label": "خدمات المناقصات",
+          "url": "https://monaqasat.mof.gov.qa/TendersOnlineServices"
+        },
+        {
+          "label": "دليل البحث على منصة حكومي",
+          "url": "https://hukoomi.gov.qa/ar/categories/workforce-management/search-tenders-on-government-procurement-portal"
+        }
+      ]
+    }
+  }
+]

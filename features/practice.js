@@ -2,6 +2,7 @@
   'use strict';
   const root = document.querySelector('.sp-practice');
   if (!root) return;
+  window.Sphere.activate(root);
   const q = s => root.querySelector(s);
   const all = s => Array.from(root.querySelectorAll(s));
   const ar = document.documentElement.lang === 'ar';
@@ -36,14 +37,11 @@
       const save = card.querySelector('.pr-save');
       const sample = card.querySelector('.pr-sample');
       btn.hidden = copy.hidden = save.hidden = false;
-      btn.onclick = () => {
-        if (sample.tagName === 'TABLE') {
-          const rows = Array.from(sample.rows, row => Array.from(row.cells, c => c.textContent));
-          Sphere.csv(btn.dataset.fn, rows);
-        } else {
-          Sphere.download(btn.dataset.fn, '\ufeff' + sample.textContent, 'text/plain;charset=utf-8');
-        }
-      };
+      if (sample.tagName === 'TABLE') {
+        Sphere.pair(btn,write=>write(btn.dataset.fn,Array.from(sample.rows, row => Array.from(row.cells, c => c.textContent))));
+      } else {
+        btn.onclick = () => Sphere.download(btn.dataset.fn, '\ufeff' + sample.textContent, 'text/plain;charset=utf-8');
+      }
       copy.onclick = () => Sphere.copy(card.querySelector('.pr-prompt').textContent, copy);
       save.onclick = () => Sphere.save(card.id, card.querySelector('h3').textContent);
     }

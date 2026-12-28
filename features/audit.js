@@ -2,6 +2,7 @@
   'use strict';
   const scope = document.querySelector('.sp-audit');
   if (!scope) return;
+  window.Sphere.activate(scope);
   const $ = key => document.getElementById('au-' + key);
   const ar = document.documentElement.lang === 'ar';
   const text = (english, arabic) => ar ? arabic : english;
@@ -12,6 +13,7 @@
   const txt = (file,content) => window.Sphere.download(file + '-' + (ar?'AR':'EN') + '.txt','\uFEFF'+content,'text/plain;charset=utf-8');
 
   // Payments are a fixed fictional case. Keep its evidence separate from the working register.
+  const dates = Object.fromEntries(['due','retest','when','later'].map(k=>[k,CalendarDay.optional($(k),ar)]));
   let factSheet = '';
   function updatePayment() {
     const bank = $('bank').value, refund = $('refund').value;
@@ -49,7 +51,8 @@
       ...Array.from(scope.querySelectorAll('.au-result dl div'), div => div.firstElementChild.textContent+' · '+div.lastElementChild.textContent),
       text('Outstanding recovery','المتبقي للتحصيل')+' · '+money(balance)
     ].join('\n');
-    const read = key => $(key).value.trim() || text('To assign','لم يُحدّد');
+    const calendar = {due:dates.due(),retest:dates.retest()};
+    const read = key => (calendar[key]??$(key).value.trim()) || text('To assign','لم يُحدّد');
     $('finding').value = [
       factSheet, conclusion, '',
       ...(both && balance>0 ? [text('Verify recovery','التحقق من الاسترداد')+' · '+read('finance')+' · '+read('due')] : []),
@@ -62,7 +65,10 @@
     $(k).addEventListener('change',updatePayment);
   }
   updatePayment();
-  $('note').onclick = () => txt('SS-Sphere-B21',$('finding').value);
+  $('note').onclick = () => {
+    updatePayment();
+    txt('SS-Sphere-B21',$('finding').value);
+  };
   $('prompt').onclick = () => window.Sphere.copy(text(
     'Review this fictional payment case. Reconcile amounts using only the evidence below. Separate instructions from settlements, promised refunds from verified receipts, exposure from loss, and recovery from control repair. Show the calculation, missing facts and a proposed retest in a short table. Cite each supporting line. Do not infer intent, close a finding or authorize a payment.',
     'راجع حالة السداد الافتراضية التالية وفق الأدلة الواردة فقط. فرّق بين أمر الدفع والتسوية، والوعد بالرد والاسترداد المثبت، والتعرّض والخسارة، والتحصيل وإصلاح الضابط. اعرض الحساب والحقائق الناقصة وإعادة الاختبار المقترحة في جدول موجز مع الإحالة إلى السطر الداعم. لا تفترض القصد أو تغلق ملاحظة أو تعتمد دفعة.'
@@ -79,7 +85,10 @@
   const statuses = Array.from($('result').options, option=>option.textContent);
   const empty = () => Object.fromEntries(records.map(({code})=>[code, ['0','','','','','','']]));
   let data = empty(), open = null, revision = 0;
-  const complete = ([result,ref,note]) => result !== '0' && Boolean(note.trim()) && (result === '4' || Boolean(ref.trim()));
+  // Keep the original bidi text for the reviewer. Direction and joining
+  // marks on their own are not evidence or an exclusion explanation.
+  const present = s => /[^\s\p{Default_Ignorable_Code_Point}\p{M}\p{Cc}\u0640]/u.test(s);
+  const complete = ([result,ref,note]) => result !== '0' && present(note) && (result === '4' || present(ref));
   const partial = text('Incomplete','غير مكتمل');
   const yes = text('Documented','موثّق');
   function updateCount() {
@@ -117,6 +126,7 @@
     close();
     open = record;
     keys.forEach((key,i)=>{ $(key).value = data[record.code][i]; });
+    dates.when();dates.later();
     $('follow').open = data[record.code].slice(3).some(Boolean);
     record.row.appendChild($('editor'));
     $('editor').hidden = false;
@@ -126,7 +136,9 @@
   const normalize = s => s.trim().toLowerCase().replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)))
     .replace(/[إأآ]/g,'ا').replace(/[\u064b-\u065f\u0670]/g,'');
   function filter() {
-    const stage = $('stage').value, outcome = $('filter').value, term = normalize($('query').value);
+    const stage = $('stage').value, outcome = $('filter').value;
+    const term = normalize($('query').value).replace(/^([abcابج])\s*(\d{1,2})$/,(_,stage,num)=>
+      ({ا:'a',ب:'b',ج:'c'}[stage]||stage)+num.padStart(2,'0'));
     let shown = 0;
     for (const record of records) {
       const item = data[record.code];
@@ -149,8 +161,12 @@
       if (open === record) {
         close();
         filter();
+        if (record.row.hidden) $('filter').focus();
       } else {
         const reposition = open && open.code < record.code;
+        // Keep the current editor stable during entry. Apply any changes to
+        // the previous check when moving straight to a different check.
+        if (open) filter();
         edit(record);
         if (reposition) record.toggle.scrollIntoView({block:'nearest'});
       }
@@ -159,7 +175,7 @@
   function changed() {
     if (!open) return;
     revision++;
-    data[open.code] = keys.map(key=>$(key).value);
+    data[open.code] = keys.map(key=>dates[key]?dates[key]():$(key).value);
     refresh(open);
     updateCount();
     $('loaded').textContent = '';
@@ -193,6 +209,12 @@
   updateCount();
   filter();
   reveal(location.hash);
+  // A history traversal can restore fields after load without an input event.
+  // Reconcile the visible exercise and filters without storing any evidence.
+  window.addEventListener('pageshow',()=>{
+    updatePayment();
+    filter();
+  });
 
   function exportRows() {
     return records.map(({code,title})=>{
@@ -200,10 +222,10 @@
       return [code,title,complete(item)?yes:partial,statuses[item[0]],...item.slice(1)];
     });
   }
-  $('csv').onclick = () => window.Sphere.csv('SS-Sphere-Audit-'+(ar?'AR':'EN')+'.csv',[
+  window.Sphere.pair($('csv'), write => write('SS-Sphere-Audit-'+(ar?'AR':'EN')+'.csv',[
     [text('ID','الرمز'),text('Check','البند'),text('Documentation','التوثيق'),...labels],
     ...exportRows()
-  ]);
+  ]));
   $('report').onclick = () => {
     const output = [
       text('SS Sphere · Audit review draft','SS Sphere · مسودة مراجعة التدقيق'),
@@ -228,27 +250,40 @@
   }));
   const version = 'ss-sphere-audit-v1';
   $('json').onclick = () => {window.Sphere.download('SS-Sphere-Audit.json',JSON.stringify({version,data},null,2),'application/json');lastExport=revision;};
+  // Retain a native local file chooser. Show the full, isolated filename even on narrow screens.
+  const picker=$('file');
+  $('choose').onclick=()=>picker.click();
+  picker.addEventListener('change',()=>{
+    $('name').textContent=picker.files[0]?.name||text('No file selected','لم تختر ملفًا');
+    $('loaded').textContent='';
+  });
+  picker.hidden=true;
+  $('picker').hidden=false;
   $('load').onclick = async () => {
     const file = $('file').files[0];
     const snapshot = revision;
     try {
       if (!file || file.size>1000000) throw Error();
-      const saved = JSON.parse(await file.text());
+      const raw = await file.arrayBuffer();
+      if (picker.files[0] !== file) return;
+      const saved = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
       if (saved.version!==version || !saved.data || Object.keys(saved.data).length!==records.length) throw Error();
       const restored = empty();
       for (const {code} of records) {
         const item = saved.data[code];
         if (!Array.isArray(item) || item.length!==keys.length || !item.every((s,i)=>typeof s==='string' && (i===0 || s.length<=$(keys[i]).maxLength))) throw Error();
         if (!/^[0-4]$/.test(item[0])) throw Error();
+        if (item.some(s=>s.includes('\0')) || [1,4].some(i=>/[\r\n]/.test(item[i]))) throw Error();
         for (const idx of [5,6]) {
           if (!item[idx]) continue;
-          const test = document.createElement('input');
-          test.type='date'; test.value=item[idx];
-          if (test.value!==item[idx]) throw Error();
+          if (CalendarDay.iso(item[idx])!==item[idx]) throw Error();
         }
         restored[code]=item;
       }
-      if (snapshot!==revision) throw Error();
+      if (snapshot!==revision) {
+        $('loaded').textContent = text('The register changed while the file was opening. Your edits were kept.','تغيّر السجل أثناء فتح الملف. احتُفظ بتعديلاتك.');
+        return;
+      }
       if (Object.values(data).some(item=>item[0]!=='0'||item.slice(1).some(Boolean)) &&
         !window.confirm(text('Replace your current entries with this copy?','هل تريد استبدال المدخلات الحالية بهذه النسخة؟'))) return;
       close();
@@ -259,6 +294,7 @@
       reset();
       $('loaded').textContent = text('Working copy loaded.','فُتحت نسخة العمل.');
     } catch {
+      if (picker.files[0] !== file) return;
       $('loaded').textContent = text('Select an intact SS Sphere audit JSON copy. Current entries were kept.',
         'اختر نسخة عمل سليمة من سجل التدقيق بصيغة JSON. بقيت المدخلات الحالية كما هي.');
     }

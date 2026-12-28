@@ -1,23 +1,11 @@
 """Task navigation, connected teaching materials and reusable calls to action."""
 import re
 from studio_site import icon
+from features import examples
 
 def frontpage(s,root,ar):
     def t(en,arabic):
         return arabic if ar else en
-    # Free up the empty brand position while the hero's own logo is visible.
-    cue=t('AI Studio','الذكاء الاصطناعي')
-    rail=f'<a class="sp-entry" href="{root}ai/">{icon("ai")}<span>{cue}</span></a>'
-    s=s.replace('<div class="wrap navrow">','<div class="wrap navrow">'+rail,1)
-    tasks=(
-      ('decision/','desk','Compare offers','قارن العروض'),
-      ('hub/#guide','audit','Find a tool or template','اختر أداة أو نموذجًا'),
-      ('ai/','ai','Write an AI prompt','صمّم أمرًا للذكاء الاصطناعي'),
-      ('roadmap/','roadmap','Improve team performance','طوّر أداء الفريق')
-    )
-    items=''.join(f'<a href="{root}{url}">{icon(k)}<span>{t(en,arabic)}</span></a>' for url,k,en,arabic in tasks)
-    ribbon=f'<nav id="quick-start" aria-label="{t("Choose a task","اختر مهمة")}"><div class="wrap">{items}</div></nav>'
-    s=re.sub('<div class="v3-ribbon">.*?</div>',ribbon,s,count=1)
     headline=t('Do the two clauses promise the same thing?','هل ينصّ البندان على الالتزام نفسه؟')
     left='<p lang="en" dir="ltr">The supplier <mark>must deliver</mark> 300 kits <mark>by day 10</mark>.</p>'
     right='<p lang="ar" dir="rtl"><mark>يجوز</mark> للمورّد <mark>إرسال</mark> ٣٠٠ طقم <mark>في اليوم الثاني عشر</mark>.</p>'
@@ -59,11 +47,12 @@ def connect(s,prefix,route,ar):
     t=lambda en,arabic:arabic if ar else en
     local=route[len(prefix):].strip('/')
     if not local:s=frontpage(s,prefix,ar)
+    s=examples.add(s,local,prefix,ar)
     if local=='privacy':
         title=t('<h2>Procurement assistant</h2>','<h2>مساعد المشتريات</h2>')
         intro=t('AI practice and worksheets','تمارين الذكاء الاصطناعي وأوراق العمل')
-        disclosure=t('The prompt builder uses examples stored on this site. It does not send material to an AI service. Anything you paste into another service is subject to its own terms. The team roadmap can retain drafts in this tab. Clear the plan on a shared device. Audit work stays in memory until you leave the page or export it. Downloads are unencrypted. Keep sensitive data out of practice exercises and protect your files.',
-        'يستخدم منشئ الأوامر أمثلة من هذا الموقع ولا يرسل أي محتوى إلى خدمات الذكاء الاصطناعي. يخضع ما تلصقه في خدمة أخرى لشروطها. قد تُحفظ مسودة خطة الفريق في هذه التبويبة، لذا امسح الخطة عند استخدام جهاز مشترك. تبقى بيانات التدقيق في ذاكرة الصفحة حتى تغادرها ويمكنك تصديرها. الملفات التي تنزّلها غير مشفّرة. تجنّب البيانات الحساسة في التمارين واحمِ ملفاتك.')
+        disclosure=t('The prompt builder uses examples stored on this site. It does not send material to an AI service. Anything you paste into another service is subject to its own terms. The team roadmap can retain drafts in this tab. Clear the plan on a shared device. The sourcing brief, split order, quote checks, invoice matching, spend analysis, renewal planner and audit register run in this tab. When you select a worksheet or working copy, your browser reads it locally. These tools do not upload your file or send your entries. Downloads are unencrypted. Keep sensitive data out of practice exercises and protect your files.',
+        'يستخدم منشئ الأوامر أمثلة من هذا الموقع ولا يرسل أي محتوى إلى خدمات الذكاء الاصطناعي. يخضع ما تلصقه في خدمة أخرى لشروطها. قد تُحفظ مسودة خطة الفريق في هذه التبويبة، لذا امسح الخطة عند استخدام جهاز مشترك. تعمل أدوات موجز التوريد وتوزيع الطلب ومراجعة العروض ومطابقة الفواتير وتحليل الإنفاق وتخطيط التجديد وسجل التدقيق في علامة التبويب هذه. يقرأ متصفّحك جدول البيانات أو نسخة العمل التي تختارها على جهازك. لا ترفع هذه الأدوات الملف ولا ترسل مدخلاتك. الملفات التي تنزّلها غير مشفّرة. تجنّب البيانات الحساسة في التمارين واحمِ ملفاتك.')
         s=s.replace(title,f'<h2>{intro}</h2><p>{disclosure}</p>'+title)
     if local=='learn':
         for n,slug in enumerate(['scope','rfi','weights','rfq','compare','negotiation','mobilize','audit'],1):
@@ -74,7 +63,7 @@ def connect(s,prefix,route,ar):
      'hub':('ai','audit','roadmap','desk'),
      'books':('audit','insights#posters','roadmap'),
      'assessment':('roadmap','audit','desk#kpi'),
-     'templates':('ai','audit#register','insights#posters'),
+     'templates':('brief','ai','audit#register'),
      'workbooks':('desk','roadmap','audit#register'),
      'library':('ai','audit','insights#posters','desk#saudi'),
      'toolkit':('ai','audit','roadmap','insights'),

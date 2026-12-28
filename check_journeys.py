@@ -9,7 +9,18 @@ from urllib.parse import unquote, urlparse
 from playwright.sync_api import sync_playwright, expect
 
 
+class TestServer(ThreadingHTTPServer):
+    request_queue_size = 128
+
+
 class Site(SimpleHTTPRequestHandler):
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # A quick page change can cancel a lazy image in flight.
+            pass
+
     def log_message(self, *_):
         pass
 
@@ -56,7 +67,33 @@ def check(browser, origin, ar, mobile):
     page.goto(base)
     expect(loc("html")).to_have_attribute("lang", "ar" if ar else "en")
     assert page.evaluate("getComputedStyle(document.body).direction") == ("rtl" if ar else "ltr")
-    expect(loc("#nav details a")).to_have_count(27)
+    # Keep the guided exercise and distinguish it from the two-excerpt tool.
+    legacy_menu = ['decision/', 'lab/', 'templates/', 'audit/', 'desk/', 'toolkit/', 'ai/',
+                   'practice/', 'practice/#clauses', 'desk/#buying', 'hub/#guide', 'academy/',
+                   'learn/#lifecycle', 'roadmap/', 'roadmap/#careers', 'insights/', 'library/',
+                   'dictionary/', 'books/', 'insights/#posters', 'journal/', 'desk/#saudi',
+                   'about/', 'services/consulting/', 'services/training/', 'cases/', 'services/']
+    links = loc("#nav details a").evaluate_all("nodes=>nodes.map(a=>a.getAttribute('href'))")
+    assert len(legacy_menu)==27
+    assert sorted(links)==sorted(root+dest for dest in legacy_menu+['brief/','allocation/','verify/','wording/','lines/','dashboard/','excellence/','sourcing-studio/']),links
+    expect(loc("#nav details a")).to_have_count(35)
+    open_nav()
+    for index,group in enumerate([
+            [('decision/','Compare two offers','قارن عرضين'),
+             ('lines/','Compare multiple items','قارن عروضًا متعددة البنود'),
+             ('allocation/','Split one item across suppliers','وزّع كمية صنف بين المورّدين')],
+            [('wording/','Compare bilingual clauses','قارن بندًا باللغتين'),
+             ('practice/#clauses','Practise on a sample clause','تدرّب على بند تجريبي')]]):
+        details=loc('#nav details').nth(index)
+        details.locator('summary').press('Enter')
+        for dest,en,arabic in group:
+            link=details.locator(f'a[href="{root}{dest}"]')
+            expect(link).to_have_count(1)
+            expect(link).to_be_visible()
+            expect(link).to_have_accessible_name(arabic if ar else en)
+        details.locator('summary').press('Enter')
+    if loc("header .menu").is_visible() and loc("#nav").is_visible():
+        loc("header .menu").click()
     expect(loc(".launch13 a").first).to_have_attribute("href", root+"decision/")
     loc(".pilot9 a").click()
     # Wait for the animated anchor transition to settle before selecting a quantity.
@@ -83,6 +120,8 @@ def check(browser, origin, ar, mobile):
     loc('#nav a[href="'+root+'decision/"]').click()
     expect(page).to_have_url(base+"decision/")
     expect(loc('#footer-nav6 a[href="'+root+'decision/"]')).to_have_count(1)
+    # Check readiness independently of the mobile menu's collapsed state.
+    expect(loc("#saved-open")).to_have_js_property("hidden", False)
     if not loc("#saved-open").is_visible():
         open_nav()
     loc("#saved-open").click()
@@ -113,7 +152,16 @@ def check(browser, origin, ar, mobile):
     expect(loc("#guide-help")).to_be_visible()
     page.goto(base)
     # Confirm that both the immediate hero and the deferred illustrations work under CSP.
-    assert loc('img[src="/assets/pavilion.webp"]').evaluate("img => img.complete && img.naturalWidth > 0")
+    hero=loc('#harbor .sf-stage')
+    expect(hero).to_be_visible()
+    expect(loc("header .brand")).to_be_visible()
+    expect(loc("#quick-start a")).to_have_count(4)
+    image=loc('#harbor picture img')
+    assert image.evaluate("img=>img.complete && img.naturalWidth>0")
+    assert image.evaluate("img=>img.currentSrc").endswith('/assets/vessel-sm.webp' if mobile else '/assets/vessel.webp')
+    assert loc('#quick-start a').evaluate_all('a=>a.map(e=>e.getAttribute("href"))')==[root+path+'/' for path in ('brief','dashboard','excellence','toolkit')]
+    for k in ('allocation','templates'):
+        expect(loc('#tools a[href="'+root+k+'/"]')).to_have_count(1)
     loc("[data-harbor-glass]").scroll_into_view_if_needed()
     expect(loc("[data-harbor-glass] canvas.glass10")).to_have_count(1)
     loc("#academy .wrap > figure").scroll_into_view_if_needed()
@@ -121,6 +169,11 @@ def check(browser, origin, ar, mobile):
         expect(loc("#academy .voyage10")).to_have_count(0)
     else:
         expect(loc("#academy .voyage10")).to_have_count(1)
+    for lesson_image in loc('#academy figure img').all():
+        expect(lesson_image).to_have_js_property('complete',True)
+        assert lesson_image.evaluate('e=>e.naturalWidth>0')
+    targets=loc('#academy figure img').evaluate_all('a=>a.map(e=>e.currentSrc)')
+    assert targets and set(targets)=={image.evaluate('e=>e.currentSrc')},targets
     loc(".bookcase10").scroll_into_view_if_needed()
     expect(loc(".turn10 button")).to_have_count(2)
     loc(".turn10 button").last.click()
@@ -157,18 +210,22 @@ def journeys(browser, origin):
 def run(args, suite=journeys):
     Site.policy = next(s.split(": ", 1)[1] for s in (args.root / "_headers").read_text().splitlines()
                        if s.strip().startswith("Content-Security-Policy:"))
-    with ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Site, directory=args.root)) as http:
+    with TestServer(("127.0.0.1", 0), functools.partial(Site, directory=args.root)) as http:
         threading.Thread(target=http.serve_forever, daemon=True).start()
         origin = f"http://127.0.0.1:{http.server_port}"
-        with sync_playwright() as pw:
-            for name in args.engines:
-                engine = getattr(pw, name)
-                executable = args.chromium if name == "chromium" and args.chromium else engine.executable_path
-                browser = engine.launch(executable_path=executable)
-                print(name, browser.version, flush=True)
-                suite(browser, origin)
-                browser.close()
-        http.shutdown()
+        try:
+            with sync_playwright() as pw:
+                for name in args.engines:
+                    engine = getattr(pw, name)
+                    executable = args.chromium if name == "chromium" and args.chromium else None
+                    browser = engine.launch(executable_path=executable)
+                    try:
+                        print(name, browser.version, flush=True)
+                        suite(browser, origin)
+                    finally:
+                        browser.close()
+        finally:
+            http.shutdown()
 
 
 def main(suite):

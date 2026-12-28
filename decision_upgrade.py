@@ -46,21 +46,9 @@ def apply(root: Path):
       const threshold=numerator/divisor;
       pivot=T('Holding other costs fixed, ','بثبات التكاليف الأخرى، تتعادل تكلفة ')+labels[1]+(annual?T(' breaks even at an annual operating cost of ',' عند تكلفة تشغيل سنوية قدرها '):T(' breaks even at a unit price of ',' عند سعر وحدة قدره '))+amount(threshold)+(threshold>0?T('. Below that, it costs less. Above it, the first offer costs less.','. دون ذلك يكون أقل تكلفة، وفوقه يكون العرض الأول أقل تكلفة.'):T('. Any increase favors the first offer.','. أي زيادة ترجّح العرض الأول من حيث التكلفة.'));
     }
-    const unitGap=values[0].price-values[1].price;
-    if(unitGap){
-      const fixedGap=q*unitGap-delta,cross=fixedGap/unitGap;
-      if(cross>=s&&cross<=10000000){
-        const higher=labels[unitGap<0?0:1],lower=labels[unitGap<0?1:0];
-        if(fixedGap%unitGap){
-          const low=count(Math.floor(cross)),high=count(Math.ceil(cross));
-          pivot+=ar?' إذا ثبتت التكاليف الأخرى، فإن الكمية '+low+' ترجّح '+lower+' والكمية '+high+' ترجّح '+higher+' من حيث التكلفة.'
-            :' With other costs fixed, '+lower+' costs less at quantity '+low+' and '+higher+' at quantity '+high+'.';
-        }else{
-          const quantity=ar?(cross===1?'وحدة واحدة':cross===2?'وحدتين':count(cross)+(cross<=10?' وحدات':' وحدة')):count(cross)+(cross===1?' unit':' units');
-          pivot+=T(' With other costs fixed, costs match at ',' بثبات التكاليف الأخرى تتعادل التكلفة عند ')+quantity+T('. Higher volume favors ','. زيادة الكمية ترجّح ')+higher+'.';
-        }
-      }
-    }
+    const volumeGrid=volumes(values,t,q,s);
+    const crossingNote=volumeSummary(volumeGrid,labels);
+    if(crossingNote)pivot+=' '+crossingNote;
 """)
         region('      if(!problems.length)scores=', '    // Derive a cost-weight', r"""      if(!problems.length)scores=t.map((cost,j)=>{
         // Decision precision v4. Integral cents, weights and ratings keep the
@@ -80,6 +68,31 @@ def apply(root: Path):
 """)
         region('    const rubric=scores?', '    const check=T', r"""    const rubric=scores?T('Weights for cost, quality and resilience are ','أوزان التكلفة والجودة والمرونة على الترتيب ')+weights.map(v=>format(v/100)+T('%','٪')).join(T(', ','، '))+T('. Cost score = 100 × lower cost ÷ offer cost. Round the final score half up to two decimals.','. درجة التكلفة = ١٠٠ × أقل تكلفة ÷ تكلفة العرض. تُقرّب الدرجة النهائية إلى منزلتين مع تقريب النصف إلى الأعلى.'):T('Quality and supply risk require a separate review.','تتطلب الجودة ومخاطر التوريد مراجعة مستقلة.');
 """)
+    compare=(Path(__file__).parent/'models/quantity.js').read_text(encoding='utf-8')
+    replace('  function compute(d){', compare+'\n  function compute(d){')
+    replace('return {errors,problems,lead,pivot,driver,decision,table,',
+            'return {errors,problems,lead,pivot,driver,volumes:volumeGrid,decision,table,')
+    replace("const splitOpen=!!$('split')?.open;", "const splitOpen=!!$('split')?.open,volumeOpen=!!$('volume')?.open;")
+    replace("line(m.driver)+line(m.pivot)+'<details", "line(m.driver)+line(m.pivot)+volumeTable(m)+'<details")
+    replace("if(splitOpen)$('split').open=true;", "if(splitOpen)$('split').open=true;\n    if(volumeOpen)$('volume').open=true;")
+    replace("T('Hold the decision.','أجّل القرار.'):winner<0?", """T('Hold the decision.','أجّل القرار.'):
+      Math.min(...t)<=0?T('Check zero or negative totals before choosing a supplier. Verify credits, residual value and missing costs.','راجع أي مجموع صفري أو سالب قبل اختيار المورّد. تحقّق من الأرصدة الدائنة والقيمة المتبقية والتكاليف الناقصة.'):winner<0?""")
+    # Exact ratio of the opposing price and non-price deltas. Derive in
+    # hundredths of a percent, then round just once to match the lab.
+    region('      const costDiff=','    // Keep a factual cost difference',r"""      const moneyGap=BigInt(t[1]-t[0]);
+      const merit=BigInt((ratings[0][0]-ratings[1][0])*weights[1]+(ratings[0][1]-ratings[1][1])*weights[2]);
+      if(moneyGap*merit<0n){
+        const abs=v=>v<0n?-v:v;
+        const a=abs(merit)*BigInt(Math.max(...t));
+        const b=abs(moneyGap)*10000n*BigInt(weights[1]+weights[2]);
+        const top=10000n*a, bottom=a+b;
+        if(top>=bottom&&top<=9999n*bottom){
+          const crossing=Number((top+bottom/2n)/bottom)/100;
+          pivot+=T(' Keeping the quality and resilience weight ratio fixed, the unrounded scores tie near a cost weight of ',' عند تثبيت نسبة وزني الجودة والمرونة، تتعادل الدرجات قبل التقريب عند وزن للتكلفة يقارب ')+format(crossing)+T('%. A higher cost weight favors ','٪. وزيادة هذا الوزن ترجّح ')+labels[moneyGap>0n?0:1]+'.';
+        }
+      }
+    }
+""")
     # Help buyers compare delivered costs immediately. All recurring inputs
     # remain available and are disclosed automatically in the multi-year case.
     replace("T('Per shipment','تكلفة الشحنة')", "T('Delivery per shipment','توصيل الشحنة الواحدة')")
@@ -98,6 +111,14 @@ def apply(root: Path):
     replace("const d={same:true", "const d={private:true,same:true")
     replace("activeExample='';render()", "activeExample='';render({private:true})")
     replace("T('/contact/','/ar/contact/')", "T('/contact/?topic=advisory','/ar/contact/?topic=advisory')")
+    # The field may be anonymous, but entered labels must be distinguishable.
+    region("    const normalizeName=", "    const values=sides.map", r"""    const normalizeName=x=>x.normalize('NFKC').replace(/[\p{Default_Ignorable_Code_Point}\p{M}\p{Cc}\u0640]/gu,'').replace(/\s+/g,' ').trim().toLowerCase();
+    const normalized=labels.map(normalizeName);
+    for(const [i,side] of sides.entries()){
+      if(!normalized[i])fail(side+'name',T('Enter a visible label or leave it blank.','أدخل اسمًا ظاهرًا أو اترك الحقل فارغًا.'));
+    }
+    if(normalized[0]&&normalized[0]===normalized[1])fail('Bname',T('Use distinct names or leave both blank.','أدخل اسمين مختلفين أو اترك الحقلين فارغين.'));
+""")
     # Incomplete decisions must never leak through the printed page.
     replace('<div id="ssd-download"', '<details id="ssd-preview" hidden><summary>\'+T(\'Preview the Word memo\',\'معاينة مذكرة وورد\')+\'</summary><div id="ssd-memo"></div></details><div id="ssd-download"')
     replace("    $('download').textContent='';", """    $('download').textContent='';
@@ -118,7 +139,47 @@ def apply(root: Path):
     history.replaceState(null,'',location.pathname);
   } else reset();
 })();""")
-    js.write_text(code, encoding="utf-8")
+    # Preserve a usable cost preview when mandatory checks are outstanding.
+    # A price or quantity error has no result to focus. Reveal its input.
+    replace("""'aria-describedby="ssd-alert"'""", "''")
+    replace("    $('results').onclick=()=>{$('live').focus();$('live').scrollIntoView({block:'center'})};", """    $('results').onclick=()=>{
+      if(compute(raw()).errors.length){update(true);return}
+      $('live').focus({preventScroll:true});
+      $('live').scrollIntoView({block:'center'});
+    };""")
+    replace("      if(x!==null)return x;", """      if(x!==null)return x;
+      if(!d[key].trim() && (key==='Aprice'||key==='Bprice')){
+        return fail(key,T('Enter a unit price for ','أدخل سعر الوحدة في ')+offer(key[0])+'.');
+      }""")
+    region("    all('[aria-invalid]')", "    if(validate&&issues.length)", """    const issues=[...m.errors,...m.problems], incomplete=issues.length>0;
+    $('export').disabled=$('print').disabled=incomplete;
+    const show=dirty||validate||!m.errors.length;
+    instructions(issues,!!m.errors.length,show);
+""")
+    region('  function jump(id)', '  const line=',
+           Path(__file__).with_name("decision_feedback.js").read_text(encoding="utf-8")+"\n")
+    # Offer inputs stay in the existing memory-only language component.
+    files=Path(__file__).with_name('features')
+    quote_parts=[(files/f).read_text(encoding='utf8') for f in
+                 ('verify-model.js','quote-pair.js','decision-pair.js')]
+    replace("'<legend>'+offer(i)+'</legend>'",
+            """'<legend>'+offer(i)+'<bdi class="ss-supplier-id" dir="auto" data-label="'+i+'"></bdi></legend>'""")
+    replace("    const d=raw(), m=compute(d);","""    const d=raw(), m=compute(d);
+    for(const tag of all('.ss-supplier-id')){
+      const label=d[tag.dataset.label+'name'].trim();
+      const value=label?' · '+label:'';
+      if(tag.textContent!==value)tag.textContent=value;
+    }""")
+    marker="  function render(data={},open=[]){"
+    replace(marker,'\n;\n'.join(quote_parts)+'\n'+marker)
+    replace("""'<div class="ss-layout"><div class="ss-inputs"><div class="ss-period ss-pair">'""",
+            """pairBadge()+'<div class="ss-layout"><div class="ss-inputs">'+
+      summary('pair',importedPair?T('Original quotes and import','العرضان الأصليان والاستيراد'):T('Load two quotes','تحميل عرضين'),pairIntro())+
+      '<div class="ss-period ss-pair">'""")
+    replace("    $('clear').onclick=()=>replace(reset);","    initPair(replace);\n    $('clear').onclick=()=>replace(reset);")
+    replace('dirty=false;activeExample=mode;', "importedPair=null;pairDraft='';dirty=false;activeExample=mode;")
+    replace("function reset(){dirty=false;", "function reset(){importedPair=null;pairDraft='';dirty=false;")
+    js.write_text(code, encoding="utf-8", newline="\n")
     styles = css.read_text(encoding="utf-8")
     styles += """
 #decision .ss-period.ss-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -128,8 +189,23 @@ def apply(root: Path):
 #decision #ssd-memo h2 {font:inherit;font-weight:bold;font-size:1.18rem;letter-spacing:normal}
 #decision #ssd-memo p {color:#1d384a}
 #decision :is(input, select, button, summary, #ssd-live) {scroll-margin-block:7rem}
+#decision #ssd-volume table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:start}
+#decision #ssd-volume :is(th,td){padding:.65rem .44rem;font-size:.94rem;vertical-align:top;text-align:start;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;border-bottom:1px solid #cededc}
+#decision #ssd-volume th:first-child{width:26%}
+#decision #ssd-volume caption{text-align:start;font-size:1rem;font-weight:700;margin-bottom:.4rem}
+#decision #ssd-volume .ss-reference{background:#def2ed}
+#decision #ssd-volume small{display:block;color:#00624e;font-size:.8rem;font-weight:bold;margin-top:.2rem}
+#decision #ssd-volume table+ p{font-size:.9rem;line-height:1.6}
 #decision .ss-check input {width:24px;height:24px}
 #decision input:not([type=checkbox]), #decision select, #decision .ss-action {border-color:#526f79}
+#decision :is(input,select)[aria-invalid=true] {border:2px solid #99381f}
+#decision #ssd-alert a {display:inline-block;color:#62340a;text-decoration:underline;text-underline-offset:.2em;min-height:32px;line-height:1.55;padding-block:.28rem}
+#decision #ssd-alert a:focus-visible {outline:3px solid #005b97;outline-offset:2px}
+#decision #ssd-reason {display:block;font-weight:600;font-size:.9rem;line-height:1.55;color:#8c2f14;overflow-wrap:anywhere}
+#decision .ss-field:has(#ssd-reason) {justify-content:flex-start}
+@container (max-width:24rem) {
+  #decision #ssd-judgment .ss-cols {grid-template-columns:minmax(0,1fr)}
+}
 @container (max-width:21rem) {
   #decision .ss-head {grid-template-columns:1fr}
   #decision #ssd-lang {justify-self:start}
@@ -144,7 +220,8 @@ def apply(root: Path):
   #decision:lang(ar):has(#ssd-paper:empty)::before {content:"أكمل المقارنة قبل الطباعة."}
 }
 """
-    css.write_text(styles, encoding="utf-8")
+    styles+=(files/'decision-pair.css').read_text(encoding='utf8')
+    css.write_text(styles, encoding="utf-8", newline='\n')
     for route, previous, title in (("decision", "Compare my offers", "Compare offers"), ("ar/decision", "قارن عروضي", "قارن العروض")):
         path = root / route / "index.html"
         page = path.read_text(encoding="utf-8")
@@ -152,4 +229,4 @@ def apply(root: Path):
         page = page.replace("Discounted cost &amp; three bids", "Life-cycle cost &amp; scoring")
         page = page.replace("Discounted cost & three bids", "Life-cycle cost &amp; scoring")
         page = page.replace("التكلفة المخصومة وثلاثة عروض", "تكلفة دورة الحياة وتقييم العروض")
-        path.write_text(page, encoding="utf-8")
+        path.write_text(page, encoding="utf-8", newline='\n')

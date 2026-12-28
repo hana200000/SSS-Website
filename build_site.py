@@ -12,6 +12,15 @@ from tempfile import TemporaryDirectory
 import shutil
 from experience import apply
 from contact import apply as apply_contact
+import resources
+import metadata
+import sharing
+import static_assets
+import pathways
+import spreadsheets
+import excellence
+import design
+import leadership
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'ss-public'
@@ -52,8 +61,17 @@ if __name__ == '__main__':
     with TemporaryDirectory(dir=ROOT) as temp:
         stage = Path(temp) / 'site'
         assemble(stage)
+        spreadsheets.apply(stage)
         apply(stage)
         apply_contact(stage)
+        resources.apply(stage)
+        metadata.apply(stage)
+        pathways.apply(stage)
+        sharing.apply(stage)
+        static_assets.apply(stage)
+        excellence.apply(stage)
+        design.apply(stage)
+        leadership.apply(stage)
         if OUTPUT.exists():
             if OUTPUT.is_symlink() or not (OUTPUT / 'assets' / 'pavilion.css').exists():
                 raise ValueError('Unexpected build output folder')

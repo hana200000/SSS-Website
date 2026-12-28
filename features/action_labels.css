@@ -1,0 +1,49 @@
+/* A phone's viewport alone does not predict how many words fit.
+   Use the existing page container to match the reader's chosen text size. */
+@media screen {
+ /* Isolate the address as one selection, including at a paragraph end in WebKit. */
+ #main a.textlink.email-address{display:inline-block;max-width:100%;unicode-bidi:isolate;text-align:left;overflow-wrap:anywhere}
+ @container ss-page (max-width:18rem) {
+  #main .wrap :is(.service6>div,.term5>div,.shorts7 li,.cp-summary){padding-inline:.23rem}
+  #main .service6>div a,#main .grid13>a{padding-inline:.28rem;gap:.35rem;flex-direction:column;align-items:start}
+  #main .service6 summary{flex-wrap:wrap;gap:.25rem}
+  #main .review-actions a{padding-inline:.4rem}
+  #main .grid13>a span{width:100%}
+  #main .term5 summary{padding-inline:0;gap:.3rem;flex-wrap:wrap}
+  #main .term5 summary>span{flex:1 0 100%;min-width:0}
+  #main .term5 summary .ic{margin-inline-start:auto}
+  #main .term-task{gap:.18rem;flex-wrap:wrap}
+  #main .wrap.range.two.prose aside{padding-inline:.25rem}
+  #main .strip7{grid-template-columns:minmax(0,1fr)}
+  #main .shorts7 li{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  #main #sk-directory .sk-width{width:calc(100% - 20px)}
+  #main #sk-directory #sk-cards .qcard,#main #sk-directory #sk-show{padding-inline:.35rem}
+  #main #sk-directory #sk-cards .sk-type{gap:.35rem;flex-wrap:wrap}
+  #main .journey .taskgo{gap:.25rem;flex-wrap:wrap}
+  #main #roles .cr-role summary{grid-template-columns:minmax(0,1fr) auto;gap:.2rem;padding-inline:0}
+  #main #roles .cr-role summary>span{grid-area:1/1/2/-1}
+  #main #roles .cr-role summary>small{grid-area:2/1}
+  #main #supply-check,#main #supply-check :is(.cp-summary,.btn,#cp-quick){padding-inline:.32rem}
+  #main #supply-check :is(.btn,.cp-actions){gap:.3rem}
+  #main #ac-practice .ac-path{flex-direction:column;gap:.25rem;align-items:flex-start}
+  #main #learning13 :is(.lpanels,.lpanels article){padding-inline:.3rem}
+  #main #learning13 :is(.lgoto,.lfold summary){gap:.25rem;flex-wrap:wrap}
+  #main .guide13topic li a{flex-direction:column;align-items:flex-start;gap:.1rem}
+  #main .pre-service{flex-wrap:wrap;gap:.6rem}
+  #main .hub13 details ol{padding-inline-start:1.08rem}
+  #main .hub13 details li>a{padding-inline:0}
+  #main .wrap.termset,#main .wrap.guide13{max-width:none;width:calc(100% - 14px)}
+  #main .termset .term5>div{padding-inline:0}
+  #main .journey{padding-inline:.14rem}
+  #main .pb13-copy summary{flex-wrap:wrap;gap:.25rem}
+  #main .sv13 .sv13-directory summary{grid-template-columns:minmax(0,1fr) auto}
+  #main .sv13 .sv13-directory summary .sv13-order{grid-column:1}
+  #main .sv13 .sv13-directory summary .sv13-sign{grid-area:1/2}
+  #main .sv13 .sv13-directory summary .sv13-order+span{grid-column:1/-1}
+  #main .sv13 :is(.sv13-prose,.sv13-reading,.sv13-action){padding-inline:0;gap:.3rem}
+  #main .sv13 .sv13-action{flex-wrap:wrap}
+  #main :is(.c13-result,.c13-result button,.sp-cross){padding-inline:.25rem}
+  #main .sp-cross a{gap:.25rem;flex-wrap:wrap}
+  #main .v3-ribbon a{flex-wrap:wrap}
+ }
+}

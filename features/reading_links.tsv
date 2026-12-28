@@ -1,0 +1,81 @@
+brief|brief/|Check a purchase request|راجع طلب شراء
+compare|decision/#decision|Compare two offers|قارن عرضين
+life|lab/#cost|Test life-cycle costs|اختبر تكلفة دورة الحياة
+score|lab/#evaluation|Change the evaluation weights|جرّب تغيير أوزان التقييم
+split|allocation/|Try a split award|جرّب توزيع الترسية
+verify|verify/|Check a quote summary|طابق ملخّص العروض
+spend|spend/|Analyze a sample ledger|حلّل عيّنة من الإنفاق
+invoice|invoice/|Check an invoice line|طابق بندًا من فاتورة
+terms|calculators/#terms|Compare payment terms|قارن شروط السداد
+local|calculators/#local-content|Test an illustrative local share|جرّب تقديرًا توضيحيًا للمحتوى المحلي
+cost|calculators/#should-cost|Build a cost estimate|كوّن تقديرًا للتكلفة
+savings|calculators/#savings|Check a savings calculation|راجع حساب الوفورات
+make|calculators/#make-buy|Compare making and buying|قارن بين التصنيع والشراء
+exposure|calculators/#risk|Estimate the cost of risk|قدّر تكلفة المخاطر
+holding|calculators/#carrying|Estimate inventory holding cost|قدّر تكلفة الاحتفاظ بالمخزون
+index|calculators/#escalation|Test a price adjustment|اختبر أثر تعديل السعر
+capacity|staffing/|Estimate team capacity|قدّر طاقة الفريق
+roles|careers/|Explore procurement roles|استكشف أدوار المشتريات
+job|templates/#jobs|Review a job description|راجع وصفًا وظيفيًا
+skills|roadmap/#careers|Build a development plan|أعدّ خطة لتطوير مهاراتك
+portfolio|learn/#career|Create a work sample|أنشئ نموذجًا من عملك
+study|learn/#credentials|Review qualification routes|راجع مسارات التأهيل المهني
+learn|learn/#lifecycle|Follow a purchase|تتبّع مراحل عملية شراء
+method|learn/#methods|Compare sourcing methods|قارن أساليب التوريد
+academy|academy/|Try a decision exercise|جرّب تمرينًا لاتخاذ القرار
+maturity|assessment/|Assess procurement maturity|قيّم نضج المشتريات
+plan|roadmap/#assessment|Build a 90-day plan|أعدّ خطة لتسعين يومًا
+kpi|desk/#kpi|Check the indicator formula|راجع معادلة المؤشر
+otif|desk/#otif|Test on-time, in-full delivery|اختبر اكتمال التسليم في الموعد
+stock|desk/#reorder|Check the reorder point|راجع نقطة إعادة الطلب
+share|desk/#calculate|Measure supplier concentration|قِس تركز الإنفاق على المورّدين
+buyai|desk/#buying|Review an AI pilot|راجع تجربة لخدمة ذكاء اصطناعي
+software|desk/#technology|Compare technology options|قارن خيارات التقنية
+official|desk/#saudi|Find official Saudi sources|راجع المصادر السعودية الرسمية
+charts|insights/#charts|Select a chart|اختر رسمًا بيانيًا
+payment|audit/#payment|Trace a possible duplicate|تتبّع احتمال تكرار السداد
+audit|audit/#register|Review the evidence register|راجع سجل الأدلة
+controls|audit/#cases|Try a control exercise|جرّب فحص أحد الضوابط
+renew|renewal-memo/#renewal|Compare renewal and switching|قارن التجديد بتغيير المورّد
+case|cases/#worksheet|Test the closure rate|اختبر نسبة الإغلاق
+clause|practice/#clauses|Compare the two clauses|قارن البندين
+talk|practice/#negotiate|Practice a supplier conversation|تدرّب على الحوار مع المورّد
+flow|practice/#guide-flow|Review an automation example|راجع مثالًا للأتمتة
+bi|practice/#guide-bi|Review a dashboard exercise|راجع تمرين لوحة المؤشرات
+team|practice/#guide-teams|Turn a meeting into actions|حوّل الاجتماع إلى مهام
+email|practice/#guide-outlook|Prepare a supplier email|جهّز رسالة للمورّد
+slides|practice/#guide-powerpoint|Plan a decision presentation|خطّط لعرض القرار
+demand|ai/#job-demand|Review a demand forecast|راجع توقعات الطلب
+weights|ai/#job-weights|Draft evaluation criteria|صُغ معايير للتقييم
+award|templates/#award|Review an award memo|راجع نموذج الترسية
+rfp|templates/#rfp|Review a request for proposals|راجع طلب تقديم عروض
+technical|playbooks/#play-technical|Review technical evidence|راجع الأدلة الفنية
+commercial|playbooks/#play-commercial|Review a commercial evaluation|راجع التقييم التجاري
+market|workbooks/#market-intelligence|Plan a market review|خطّط لدراسة السوق
+analysis|workbooks/#business-case|Write the business case|دوّن مبررات القرار
+need|workbooks/#pr|Review a requisition example|راجع مثالًا لطلب شراء
+qualify|workbooks/#pqq|Check supplier qualifications|راجع تأهيل المورّد
+diligence|workbooks/#due-diligence|Plan supplier checks|خطّط للتحقّق من المورّد
+negotiation|workbooks/#negotiation|Plan your concessions|خطّط لتنازلات التفاوض
+scope|workbooks/#scope|Draft a scope of work|اكتب نطاق العمل
+category|workbooks/#category-plan|Build a category plan|أعدّ خطة للفئة
+annual|workbooks/#annual-plan|Build a purchasing plan|أعدّ خطة للمشتريات
+strategy|workbooks/#sourcing-plan|Plan a sourcing exercise|خطّط لعملية التوريد
+contract|workbooks/#contract-plan|Set up a contract plan|أعدّ خطة لإدارة العقد
+scorecard|workbooks/#scorecard|Build a supplier scorecard|أعدّ بطاقة تقييم المورّد
+risk|workbooks/#risk-register|Complete a risk register|أكمل سجل المخاطر
+stake|workbooks/#stakeholders|Map the people involved|حدّد الأطراف المعنية
+owner|workbooks/#raci|Assign responsibilities|وزّع المسؤوليات
+indicator|workbooks/#kpi|Define a performance indicator|صِغ تعريفًا لمؤشر الأداء
+record|workbooks/#savings|Document the savings|وثّق الوفورات
+policy|workbooks/#policy|Draft a procurement policy|اكتب سياسة للمشتريات
+procedure|workbooks/#procedure|Write an operating procedure|اكتب إجراء عمل
+change|playbooks/#play-change|Plan a change|خطّط لإدارة التغيير
+continuity|value/#continuity|Test continuity assumptions|اختبر افتراضات الاستمرارية
+profit|value/#profit|Assess the effect on profit|قيّم الأثر على الربح
+cash|value/#cash|Check the effect on cash|راجع الأثر على السيولة
+social|value/#sustainability|Consider sustainability impacts|قيّم آثار الاستدامة
+innovation|value/#innovation|Evaluate an innovation|قيّم أثر الابتكار
+operations|value/#operations|Review the operational impact|راجع الأثر التشغيلي
+localvalue|value/#local|Assess the local impact|قيّم الأثر المحلي
+dictionary|dictionary/|Look up a procurement term|ابحث عن مصطلح في المشتريات

@@ -1,0 +1,58 @@
+/* Keep the controls first on narrow screens and the same order for keyboard users. */
+.library .catalog-links {
+  border-block: 1px solid #ccdfe4;
+  margin-block: .75rem 1.25rem;
+  background: white;
+}
+.library .catalog-links summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: .6rem .25rem;
+  gap: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #006353;
+}
+.library .catalog-links summary::-webkit-details-marker {display: none}
+.library .catalog-links summary::after {
+  content: '';
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  width: .55rem;
+  height: .55rem;
+  transform: rotate(45deg);
+  margin-inline: .5rem;
+}
+.library .catalog-links[open] summary::after {transform: rotate(225deg)}
+.library .catalog-links summary:hover {text-decoration: underline;text-underline-offset: .2em}
+.library .catalog-links .sp-cross {width: 100%;margin: 0;padding-block: .5rem}
+.library .catalog-links .strip7 {margin-block: 0;padding-block: .5rem}
+.library .catalog-links .shortcuts {border: 0;margin: 0;padding-block: .5rem}
+.library #searchnote {margin: 0 0 1rem;font-size: .925rem;line-height: 1.6}
+.library #counter {margin-block: 1.1rem;font-size: .95rem;text-transform: none;letter-spacing: normal}
+.library #feedstatus:not([hidden]) {margin-bottom: 1rem}
+.library #feedstatus button {min-height:44px}
+@media screen {
+  .library .filters {margin-block: 1.45rem .9rem}
+  .library .filters label {min-width: 0}
+  .library .filters select {font-size: max(1rem,16px)}
+  .library .filters #clear {min-height: 44px;min-width: 44px}
+}
+@media screen and (max-width: 52em) {
+  .library .filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+  .library .filters .find {grid-column: 1/-1}
+  .library .filters #clear {grid-area:auto;justify-self:start}
+  .library .filters label:nth-of-type(2):has(+label[hidden]),
+  .library .filters label:nth-of-type(4) {grid-column:auto}
+  .library .filters :is(input,select) {height:3rem}
+  .library .filters #clear {padding-inline: .4rem}
+  .library .filters:has(label:nth-of-type(4)[hidden]) {grid-template-columns:minmax(0,1fr) auto}
+  .library .filters:has(label:nth-of-type(4)[hidden]) #clear {grid-column:2}
+  .library .filters:has(label:nth-of-type(4)[hidden]) label:nth-of-type(2) {grid-column: 1}
+}
+@media screen and (max-width: 23em) {
+  .library .filters {grid-template-columns:minmax(0,1fr)}
+}
+@media print {.catalog-links {display:none}}

@@ -1,0 +1,123 @@
+"""Exercise the planner at phone and desktop widths in both languages."""
+import csv,json,sys,re
+from pathlib import Path
+from playwright.sync_api import expect
+from check_journeys import main
+digits=str.maketrans('٠١٢٣٤٥٦٧٨٩٫٬','0123456789.,')
+def flow(browser,base):
+    for ar in (False,True):
+        root='/ar/' if ar else '/'
+        for width in (390,1440):
+            ctx=browser.new_context(locale='ar-SA' if ar else 'en-US',viewport={'width':width,'height':860},reduced_motion='reduce',service_workers='block')
+            errors=[]
+            p=ctx.new_page()
+            p.set_default_timeout(7000)
+            p.on('pageerror',lambda e:errors.append(str(e)))
+            p.on('dialog',lambda d:d.accept())
+            def guard(route):
+                req=route.request
+                if req.method!='GET' or req.post_data or not req.url.startswith(base+'/') or '783411' in req.url:
+                    errors.append(req.url);return route.abort()
+                route.continue_()
+            ctx.route('**/*',guard)
+            p.goto(base+root+'allocation/')
+            L=p.locator
+            E=lambda k:L('#al-'+k)
+            read=lambda k:E(k).inner_text().translate(digits).replace(',','')
+            def fits():
+                assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            def download(k):
+                with p.expect_download()as dl:E(k).click()
+                return dl.value.path().read_bytes()
+            expect(E('app')).to_be_visible()
+            assert '41500'in read('total') and '40900'in read('basic')and '600'in read('basic'),read('basic')
+            assert '700'in read('distribution')and '300'in read('distribution')
+            assert read('fallbacks').count('300')==2
+            fits()
+            values=list(csv.reader(download('csv').decode('utf-8-sig').splitlines()))
+            assert any('41500' in r for r in values)and any('40900'in r for r in values)
+            assert any('700'in r and '28900'in r for r in values)
+            E('match').click()
+            assert '41500'in read('review')
+            E('alt0').fill('400');E('alt1').fill('٦٠٠')
+            E('test').click()
+            assert '42100'in read('review')and '600'in read('review')
+            E('alt2').fill('300');E('alt1').fill('300');E('test').click()
+            assert len(E('review').locator('li').all())>=1
+            E('limit').fill('٤٩٫٩٩')
+            assert E('csv').is_hidden()and E('print').is_hidden()
+            assert E('review').inner_text()=='' and '41500' not in read('record')
+            E('limit').fill('70')
+            E('deadline').fill('۱۸')
+            assert '40850'in read('total'),read('total')
+            E('gate1').select_option('pending')
+            expect(E('feedback')).to_be_visible()
+            assert E('save').is_disabled() and E('csv').is_hidden()
+            E('gate1').select_option('pass')
+            E('min1').fill('720')
+            expect(E('min1')).to_have_attribute('aria-invalid','true')
+            E('calculate').click()
+            expect(E('min1')).to_be_focused()
+            E('min1').fill('100')
+            E('mode').select_option('own')
+            expect(E('demand')).to_have_value('')
+            assert E('csv').is_hidden()
+            E('demand').fill('1000');E('deadline').fill('14')
+            E('limit').fill('70');E('minSources').select_option('2')
+            E('paste-box').locator('summary').click()
+            E('paste').fill('AA\t12\t6\n700\t2\t1')
+            E('apply').click()
+            expect(E('paste-error')).to_be_visible()
+            assert E('price0').input_value()==''
+            E('paste').fill('٤٠\t٩٠٠\t١٬٠٠٠\t١٠٠\t١٠\n42\t0\t700\t100\t7\n39\t450\t500\t200\t18')
+            E('apply').click()
+            expect(E('gate0')).to_have_value('pending')
+            expect(E('basis')).to_have_value('')
+            expect(E('n')).to_have_value('3')
+            E('basis').select_option('net')
+            for i in range(3):E('gate'+str(i)).select_option('pass')
+            assert '41500'in read('total')
+            E('price0').fill('783411.25')
+            assert '783411' not in E('prompt').inner_text()
+            saved=download('save')
+            case=json.loads(saved)
+            assert case['order']['bids'][0]['price']==78341125
+            L('header .language').click()
+            expect(L('html')).to_have_attribute('lang','en' if ar else 'ar')
+            expect(E('price0')).to_have_value('783411.25')
+            expect(E('mode')).to_have_value('own')
+            assert '783411'not in p.evaluate('JSON.stringify([location.href,localStorage,sessionStorage,history.state])')
+            E('file').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"type":"ss-sphere-allocation-v1","order":{"bids":[]}}'})
+            expect(E('notice')).to_contain_text('Choose'if ar else 'اختر')
+            expect(E('price0')).to_have_value('783411.25')
+            E('price0').fill('7.03')
+            E('file').set_input_files({'name':'case.json','mimeType':'application/json','buffer':saved})
+            expect(E('price0')).to_have_value('783411.25')
+            expect(E('gate0')).to_have_value('pending')
+            expect(E('basis')).to_have_value('')
+            E('mode').select_option('sample')
+            assert '41500'in read('total')
+            E('n').select_option('4')
+            E('gate3').select_option('fail')
+            assert '41500'in read('total')
+            E('gate3').select_option('pass')
+            for k,v in [('price','40'),('fee','900'),('min','100'),('cap','1000'),('days','7')]:
+                E(k+'3').fill(v)
+            assert '41500'in read('total')
+            assert ('tie' in read('note').lower() if ar else 'تساوت' in read('note'))
+            fits()
+            if browser.browser_type.name=='chromium':
+                p.emulate_media(media='print')
+                expect(E('record')).to_be_visible()
+                assert '41500' in read('record')
+                assert E('app').is_hidden()
+            assert not errors,errors
+            ctx.close()
+            print('PASS',browser.browser_type.name,root,width,'cost split cap eligibility tie recovery file CSV privacy',flush=True)
+        p=browser.new_page(java_script_enabled=False,viewport={'width':320,'height':640})
+        p.goto(base+root+'allocation/')
+        expect(p.locator('#al-load a')).to_have_attribute('href',root+'workbooks/#commercial')
+        assert p.locator('#al-app').is_hidden()
+        p.close()
+        print('PASS',browser.browser_type.name,root,'static fallback',flush=True)
+if __name__=='__main__':main(flow)

@@ -1,0 +1,135 @@
+/* The same ordered steps carry the numbers and the running-total chart. */
+.sp-savings .sc-paper-value,.sp-savings .sc-paper-title{display:none}
+.sp-savings .sc-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1rem;margin:0 0 1.15rem}
+.sp-savings :is(.sc-controls a,.sc-link,.sc-edit){min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.22em;font-weight:700;line-height:1.5;cursor:pointer}
+.sp-savings .sc-link{color:var(--sea);border:0;border-radius:4px;background:transparent;padding:.5em .15em;text-decoration-thickness:1px}
+.sp-savings .sc-link:hover{text-decoration-thickness:2px}
+.sp-savings #sc-launch a{margin-inline-start:auto}
+.sp-savings #sc-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3.2vw,3rem);background:#092957;color:white;padding:clamp(1.15rem,2.5vw,2rem);border-radius:1.25rem}
+.sp-savings #sc-mode{color:#acedd7;font-size:.93rem;font-weight:700}
+.sp-savings #sc-headline{color:white;font-size:1.32rem;font-weight:500;margin:.45rem 0}
+.sp-savings #sc-net{display:block;color:#c6fbac;font-size:clamp(1.78rem,3.4vw,3rem);line-height:1.34;letter-spacing:-.018em;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.sp-savings #sc-net:lang(ar){line-height:1.52;letter-spacing:normal;direction:rtl}
+.sp-savings #sc-gap{font-size:1.17rem;font-weight:700;color:white}
+.sp-savings #sc-result{color:#e1edf5}
+.sp-savings[data-state=gap] #sc-result,.sp-savings[data-state=invalid] #sc-result,.sp-savings[data-rise] #sc-net{color:#ffe5ac}
+.sp-savings #sc-help{color:#344e62;max-width:94ch;margin:1.1rem 0 1.5rem}
+.sp-savings #sc-fallback{font-weight:600}
+.sp-savings .sc-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(1rem,2vw,2rem);align-items:start}
+.sp-savings .sc-inputs,.sp-savings .sc-chart,.sp-savings #sc-method{background:white;border:1px solid #c8dadd;border-radius:17px;padding:clamp(1.05rem,2vw,1.65rem)}
+.sp-savings fieldset{display:block;margin:0 0 1.65rem;padding:0 0 1.25rem;border:0;border-bottom:1px solid #cedfe1;min-width:0}
+.sp-savings legend{margin-bottom:.75rem;padding:0;color:var(--ink);font-size:1.32rem;line-height:1.4;font-weight:700;max-width:100%}
+.sp-savings legend:lang(ar){line-height:1.72}
+.sp-savings legend span{display:inline-grid;place-items:center;background:#e3f5ed;color:#00635c;margin-inline-end:.6em;width:1.78em;height:1.78em;line-height:1.25;font-size:.84em;border-radius:50%;vertical-align:middle}
+.sp-savings fieldset p,.sp-savings .sc-small,.sp-savings #sc-caption{color:#41576b}
+.sp-savings .sc-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.sp-savings .sc-field{display:flex;flex-direction:column;min-width:0;margin-block-start:.9rem}
+.sp-savings .sc-field label{font-size:1rem;color:var(--ink);font-weight:700;margin:0 0 .4rem;flex-grow:1}
+.sp-savings .sc-field>div{display:flex;align-items:center;gap:.65rem;padding-inline-end:.8rem;border:1px solid #748998;border-radius:10px;background:white}
+.sp-savings .sc-field span{color:#385468;font-size:.94em;flex:none}
+.sp-savings .sc-field input{width:100%;min-height:46px;font:inherit;font-variant-numeric:tabular-nums;border:none;background:transparent;margin:0;line-height:1.5;padding:.65em .7em}
+.sp-savings .sc-field input:lang(ar){text-align:right}
+.sp-savings .sc-field:has([aria-invalid])>div{border:2px solid #9a3a10;background:#fff8f0}
+.sp-savings .sc-field:has(:focus-visible)>div{outline:3px solid #1564ae;outline-offset:2px}
+.sp-savings .sc-field input:focus-visible{outline:none;box-shadow:none}
+.sp-savings .sc-field .sc-error{color:#902e0a;font-weight:600;margin:.45rem 0 0}
+.sp-savings :is(.sc-error,#sc-notice,#sc-covered):empty{display:none}
+.sp-savings #sc-covered{margin:.64rem 0;color:var(--sea);font-weight:600}
+.sp-savings .sc-scope{display:flex;align-items:flex-start;gap:.8rem;font-weight:600;margin:1rem 0 .6rem;cursor:pointer}
+.sp-savings .sc-scope input{margin:.21rem 0 0;min-height:0;width:1.46rem;height:1.46rem;accent-color:var(--sea);flex:none}
+.sp-savings .sc-small{font-size:.94rem}
+.sp-savings #sc-notice{margin-top:1rem}
+.sp-savings #sc-title{font-size:clamp(1.45rem,2vw,1.75rem)}
+.sp-savings :is(#sc-bars,dl){font-variant-numeric:tabular-nums}
+.sp-savings #sc-bars{margin:1.2rem 0 1.6rem;padding:0;list-style:none;border-top:1px solid #b8d3d7}
+.sp-savings #sc-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"key value" "bar bar";column-gap:.7rem;align-items:center;padding:.72rem .04rem .36rem;border-bottom:1px solid #d7e4e6}
+.sp-savings #sc-bars li span{grid-area:key;font-weight:600}
+.sp-savings #sc-bars li bdi{grid-area:value;font-weight:700;text-align:end;max-inline-size:28ch}
+.sp-savings #sc-bars [data-tone=total]{color:var(--ink);font-size:1.1rem}
+.sp-savings #sc-bars [data-tone=minus] bdi{color:#85390e}
+.sp-savings #sc-bars [data-tone=plus] bdi{color:#00625e}
+.sp-savings #sc-bars svg{display:block;grid-area:bar;width:100%;height:1.28rem;margin-block:.32rem;overflow:visible;fill:#526478;color:#526478}
+.sp-savings #sc-bars svg:dir(rtl){transform:scaleX(-1)}
+.sp-savings #sc-bars line{stroke:currentColor;vector-effect:non-scaling-stroke;stroke-width:1.6}
+.sp-savings #sc-bars .sc-axis{stroke:#586e80;stroke-width:1}
+.sp-savings #sc-bars li[data-tone=total] svg{color:#123860;fill:#123860}
+.sp-savings #sc-bars li[data-tone=plus] svg{color:#007566;fill:#007566}
+.sp-savings #sc-bars li[data-tone=minus] svg{color:#ad4c13;fill:#ad4c13}
+.sp-savings #sc-bars li:last-child{border-block:2px solid #092957}
+.sp-savings #sc-wait,.sp-savings #sc-check{padding:1rem;background:#e8f6f2;color:#144a4b;border-inline-start:4px solid var(--sea);margin-bottom:1.4rem}
+.sp-savings #sc-wait,.sp-savings:is([data-state=gap],[data-state=unmatched]) #sc-check{background:#fff2e2;color:#753411;border-color:#9b4a1c}
+.sp-savings dl{margin:1rem 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.7rem 1rem}
+.sp-savings dl :is(dt,dd){margin:0}
+.sp-savings dl dd{font-weight:700;text-align:end}
+.sp-savings .sc-chart h3{font-size:1.24rem}
+.sp-savings #sc-next{margin-bottom:1rem}
+.sp-savings #sc-checks .sc-controls{margin:1.45rem 0 .65rem}
+.sp-savings #sc-method{margin-top:1.25rem}
+.sp-savings #sc-method summary{cursor:pointer;font-weight:700;font-size:1.08rem;color:var(--sea);display:list-item;line-height:1.6;min-height:44px;padding-block:.4rem}
+.sp-savings #sc-method[open] summary{margin-block-end:.8rem}
+.sp-savings .sc-field,.sp-savings #sc-bars li,.sp-savings dl{min-width:0}
+@media screen and (max-width:67em){
+ .sp-savings .sc-pair{grid-template-columns:100%;gap:0}
+ .sp-savings #sc-launch a{margin-inline-start:0}
+}
+@media screen and (max-width:56em){
+ .sp-savings .sc-layout{grid-template-columns:100%}
+ .sp-savings .sc-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+}
+@media screen and (max-width:44em){
+ .sp-savings #sc-overview,.sp-savings .sc-pair{grid-template-columns:100%}
+ .sp-savings .sc-pair{gap:0}
+ .sp-savings #sc-overview{gap:.8rem}
+ .sp-savings #sc-gap{margin-bottom:.35rem}
+ .sp-savings #sc-launch{gap:.6rem 1rem}
+ .sp-savings .sc-controls{gap:.5rem}
+ .sp-savings #sc-launch :is(.sp-btn,.sp-ghost){flex:1 0 10rem}
+ .sp-savings .sc-controls :is(.sp-btn,.sp-ghost){padding:.6em .75em}
+ .sp-savings #sc-launch{align-items:stretch}
+ .sp-savings #sc-launch :is(.sc-link,a){align-self:center}
+}
+@media screen and (max-width:32em){
+ .sp-savings .sp-width{width:calc(100% - 26px)}
+ .sp-savings dl{grid-template-columns:100%;gap:.16rem}
+ .sp-savings dl dd{margin-bottom:.6rem;text-align:start}
+ .sp-savings #sc-bars li{grid-template-columns:100%;grid-template-areas:"key" "value" "bar"}
+ .sp-savings #sc-bars li bdi{text-align:start}
+}
+@media(forced-colors:active){
+ .sp-savings #sc-bars svg rect{fill:CanvasText}
+ .sp-savings #sc-bars svg line{stroke:CanvasText}
+ .sp-savings button{border:1px solid ButtonText}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ .sp-savings{padding:0!important;background:white;font-size:10pt!important;line-height:1.38}
+ .sp-savings :is(.sp-head,.sp-tail,.sc-controls,#sc-method,#sc-fallback,.sc-edit,#sc-review,#sc-correct,#sc-notice,.sf-methods,.sc-scope input){display:none!important}
+ .sp-savings .sp-width{width:100%}
+ .sp-savings #sc-overview{color:var(--ink);background:#fff;padding:0 0 10pt;border-radius:0;gap:10pt;border-block-end:2pt solid var(--sea)}
+ .sp-savings #sc-overview :is(#sc-mode,#sc-gap,#sc-result,#sc-headline,#sc-net){color:var(--ink);font-size:10pt;line-height:1.4}
+ .sp-savings #sc-headline{margin:3pt 0}
+ .sp-savings #sc-overview #sc-net{font-size:15pt}
+ .sp-savings #sc-help,.sp-savings .sc-field>div{display:none}
+ .sp-savings .sc-paper-title{display:block;font-weight:700;font-size:12pt;margin:0 0 8pt}
+ .sp-savings #sc-overview{margin-bottom:10pt}
+ .sp-savings .sc-field .sc-paper-value{display:block;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:9pt}
+ .sp-savings .sc-field .sc-paper-value:lang(ar){text-align:left}
+ .sp-savings .sc-layout{gap:10pt;align-items:start}
+ .sp-savings .sc-inputs,.sp-savings .sc-chart{padding:0;border:0}
+ .sp-savings fieldset{margin:0 0 9pt;padding:0 0 5pt}
+ .sp-savings fieldset :is(p,.sc-scope),.sp-savings #sc-check,.sp-savings #sc-caption{display:none!important}
+ .sp-savings fieldset #sc-covered{display:block!important}
+ .sp-savings .sc-pair{display:block}
+ .sp-savings .sc-field{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:8pt;margin:4pt 0}
+ .sp-savings .sc-field>div{border:0;padding:0}
+ .sp-savings .sc-field :is(label,input){font-size:9pt;line-height:1.46;padding:0;margin:0;border:none;min-height:0;height:auto}
+ .sp-savings .sc-field span,.sp-savings #sc-bars svg{display:none!important}
+ .sp-savings .sc-field input{text-align:end}
+ .sp-savings legend,.sp-savings #sc-title,.sp-savings .sc-chart h3{font-size:11pt;margin:0 0 4pt}
+ .sp-savings #sc-bars{margin:0 0 10pt}
+ .sp-savings #sc-bars li,.sp-savings #sc-bars li[data-tone=total]{font-size:9pt;padding:3pt 0;grid-template-areas:"key value"}
+ .sp-savings #sc-checks dl{font-size:9pt;gap:3pt 8pt;margin:2pt 0 8pt}
+ .sp-savings #sc-next,.sp-savings .sc-small{font-size:9pt;line-height:1.48}
+ .sp-savings #sc-next li{padding-block:2pt}
+ .sp-savings[data-state=invalid] .sc-field{display:none}
+}

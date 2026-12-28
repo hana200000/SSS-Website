@@ -1,0 +1,9 @@
+#library-direct{margin-block:0 .8rem;font-size:1rem;line-height:1.75;color:#14344b}
+#library-direct a{display:flex;align-items:center;min-height:44px;width:fit-content;color:#00584e;text-decoration:underline;text-underline-offset:.22em;font-weight:700}
+#archive-rest{scroll-margin-block-start:7rem}
+@media screen and (scripting:enabled) {
+  /* Keep the real filter measurements while the archive link is showing. */
+  .library:has(#library-direct){position:relative}
+  #library-direct{position:absolute;max-inline-size:90%;z-index:1}
+  #library-direct ~ .filters,#library-direct ~ #searchnote{visibility:hidden!important}
+}

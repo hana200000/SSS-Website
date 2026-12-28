@@ -1,0 +1,227 @@
+[
+  {
+    "slug": "renewal",
+    "en": {
+      "title": "Contract renewal when 98% of repairs close on time",
+      "description": "Use reopened work orders, transition costs and a decision deadline to challenge a maintenance renewal before the notice window closes.",
+      "intro": "A contractor presents a green scorecard. The site manager asks why the same lift has failed three times. Both may have the facts right. At a maintenance renewal, I want to know how often a repair held up long enough for the people using the building to notice the difference.",
+      "sections": [
+        {
+          "heading": "Start with the orders that were due",
+          "body": "Take every work order due in one month, including those still open. Give each on-time closure a full 30 days of follow-up. If that window is still open for some orders, mark the result provisional. A report run on the last day of the month gives the last repair almost no chance to fail."
+        },
+        {
+          "heading": "Read the repair notes with Operations",
+          "body": "Match the asset number and fault code against the technician’s notes. A new ticket can hide a repeat fault. A reopened ticket can reflect a duplicate call. Keep the original count visible and record the cause separately. Ask the site manager which events interrupted service and how long each interruption lasted."
+        },
+        {
+          "heading": "Put a price on the choice",
+          "body": "For the fictional case below, suppose the incumbent offers a year at SAR 1,150,000. Another contractor quotes SAR 1,080,000 plus SAR 90,000 for the handover. On equal scope before VAT, staying costs SAR 20,000 less in year one. A single repeat failure could change that judgment if its documented impact exceeds the gap and the alternative can credibly prevent it."
+        },
+        {
+          "heading": "Set a decision date while alternatives are open",
+          "body": "Ask the incumbent to name the person accountable for the recurring fault, the repair date and the test that will confirm the fix. In parallel, check whether the alternative can staff the site on day one. Bring both answers to the contract owner before the last date to give notice."
+        }
+      ],
+      "example": {
+        "heading": "What the 98% leaves out",
+        "body": "Fictional example. Of 100 orders due in July 2027, 98 closed on time. After a full 30 days of follow-up, 12 of those 98 had reopened. That leaves 86 of 100 meeting both conditions. The 12 are a review list. Only the repair records can establish what happened."
+      },
+      "checklist": [
+        "Confirm all 100 due orders are in the report.",
+        "Check each reopening and search for repeat faults filed under new tickets.",
+        "Compare first-year costs and the evidence for uninterrupted service.",
+        "Assign a decision owner and verify the notice deadline."
+      ],
+      "takeaway": "I would renew at the lower first-year cost only with a credible repair plan and a date to check whether it worked.",
+      "tool": "renewal-memo",
+      "tool_label": "Compare the renewal options"
+    },
+    "ar": {
+      "title": "هل تجدّد عقد الصيانة إذا أُغلق ٩٨٪ من الأوامر في موعدها؟",
+      "description": "راجع أوامر العمل التي أُعيد فتحها، وقارن تكلفة تغيير المقاول بأثر تكرار الأعطال قبل انقضاء مهلة الإشعار.",
+      "intro": "يعرض مقاول الصيانة تقريرًا تكتسي مؤشراته باللون الأخضر. ويسأل مدير الموقع عن سبب تعطّل المصعد نفسه ثلاث مرات. قد يكون كلاهما محقًا. عند التجديد، يهمني أن أعرف كم مرة استمر المصعد في العمل بعد إصلاحه، وما الذي تغيّر فعليًا لمستخدمي المبنى.",
+      "sections": [
+        {
+          "heading": "ابدأ بالأوامر المستحقة خلال الشهر",
+          "body": "احصر كل أمر عمل حلّ موعد إنجازه خلال الشهر، بما في ذلك الأوامر التي ما زالت مفتوحة. تابع كل أمر أُغلق في موعده لمدة ٣٠ يومًا كاملة. إذا لم تكتمل المدة لبعض الأوامر، فاعتبر النتيجة أولية. فالتقرير الصادر في آخر الشهر لن يكشف لك إن كان عطل أُصلح في ذلك اليوم سيتكرر غدًا."
+        },
+        {
+          "heading": "راجع سجلات الإصلاح مع فريق التشغيل",
+          "body": "طابق رقم الأصل ورمز العطل مع ملاحظات الفني. قد يعود العطل نفسه في بلاغ جديد، وقد يُعاد فتح أمر سابق لمجرد أن شخصًا آخر أبلغ عن المشكلة نفسها. احتفظ بالعدد الأصلي وسجّل سبب كل حالة على حدة. واسأل مدير الموقع عن الحالات التي انقطعت فيها الخدمة ومدة كل انقطاع."
+        },
+        {
+          "heading": "كم يكلّفك تغيير المقاول؟",
+          "body": "لنفترض في المثال الافتراضي أدناه أن المقاول الحالي عرض التجديد لسنة بمبلغ ١٬١٥٠٬٠٠٠ ريال. وعرض منافس تنفيذ العمل مقابل ١٬٠٨٠٬٠٠٠ ريال تضاف إليها ٩٠٬٠٠٠ ريال للانتقال. عند توحيد النطاق وقبل ضريبة القيمة المضافة، تقل تكلفة التجديد في السنة الأولى بمقدار ٢٠٬٠٠٠ ريال. وقد يرجّح عطل واحد كفة المنافس إذا تجاوزت خسائره الموثّقة هذا الفارق وقدّم المنافس ما يثبت قدرته على منع تكراره."
+        },
+        {
+          "heading": "حدّد موعد القرار قبل أن تضيق الخيارات",
+          "body": "اطلب من المقاول الحالي تسمية المسؤول عن معالجة العطل المتكرر وتحديد موعد الإصلاح واختبار نجاحه. وتحقّق بالتوازي من قدرة المنافس على توفير فريقه في الموقع من اليوم الأول. اعرض الإجابتين على صاحب صلاحية القرار قبل انتهاء مهلة الإشعار بعدم التجديد."
+        }
+      ],
+      "example": {
+        "heading": "ما الذي لا يظهر في نسبة ٩٨٪؟",
+        "body": "مثال افتراضي. حلّ موعد إنجاز ١٠٠ أمر عمل في يوليو ٢٠٢٧، وأُغلق ٩٨ منها في الموعد. وبمتابعة كل أمر لمدة ٣٠ يومًا كاملة، تبيّن أن ١٢ من الأوامر الـ٩٨ أُعيد فتحها. بذلك استوفى ٨٦ أمرًا من أصل ١٠٠ الشرطين معًا. تستحق الحالات الاثنتا عشرة المراجعة قبل نسبة أي تقصير إلى المقاول."
+      },
+      "checklist": [
+        "تحقّق من إدراج الأوامر المئة المستحقة في التقرير.",
+        "راجع سبب كل إعادة فتح، وابحث عن الأعطال المتكررة المسجّلة ببلاغات جديدة.",
+        "قارن تكلفة السنة الأولى وأدلة قدرة كل مقاول على ضمان استمرارية الخدمة.",
+        "حدّد صاحب القرار وتحقّق من آخر موعد لتوجيه الإشعار."
+      ],
+      "takeaway": "أرجّح التجديد بتكلفة أقل في السنة الأولى بشرط وجود خطة مقنعة لمعالجة الأعطال وموعد محدّد للتحقق من نجاحها.",
+      "tool": "renewal-memo",
+      "tool_label": "قارن خيارات تجديد العقد"
+    }
+  },
+  {
+    "slug": "savings",
+    "en": {
+      "title": "How to reconcile procurement savings with Finance",
+      "description": "Separate a price reduction from a fall in demand, account for setup costs and reconcile the result to invoices for one reporting period.",
+      "intro": "“Spend fell by SAR 21,000. How much of that did Procurement save?” I would take one item to the meeting with Finance and answer the question line by line. A smaller order, a better price and a one-time setup charge each tell a different story about the same purchase.",
+      "sections": [
+        {
+          "heading": "Agree what the old price would have bought",
+          "body": "Pick a period and a unit that both teams recognise. Confirm the specification, pack size, delivery terms and treatment of returns. Use the previous comparable price for this exercise. If a supplier proposed an increase that never took effect, keep that negotiation in a separate cost avoidance record."
+        },
+        {
+          "heading": "Hold actual demand constant",
+          "body": "Start with what the organisation actually bought, including orders placed outside the contract. Price those units at the old rate. That gives Finance a direct comparison with the invoices. Show the effect of buying fewer units on a separate line. If a sourcing project reduced consumption, document the intervention and agree who can claim that benefit."
+        },
+        {
+          "heading": "Follow the cost beyond the purchase order",
+          "body": "Look for setup charges, extra freight and credits in the same period. Check whether each is already in the invoices before adding it. A charge booked to an operations budget can still belong in the economics of the sourcing decision. Ask Finance to pull the ledger total independently."
+        },
+        {
+          "heading": "Decide where to spend the next hour",
+          "body": "If the price is correct and demand fell, update the volume forecast. If an invoice carries the wrong rate, quantify the discrepancy and assign someone to pursue the credit. Keep the claim open until the credit appears in the records. These two explanations for a missed forecast call for different work."
+        }
+      ],
+      "example": {
+        "heading": "From a SAR 21,000 invoice drop to SAR 6,000 net",
+        "body": "Fictional example, one period before VAT. The original plan was 1,000 units at SAR 120, or SAR 120,000. All 900 actual units came under contract at SAR 110, invoiced at SAR 99,000. Lower demand explains SAR 12,000 of the difference. The price cut explains SAR 9,000. A separate SAR 3,000 setup charge takes total cost to SAR 102,000. The same 900 units at the old rate would cost SAR 108,000, leaving SAR 6,000 in estimated net savings."
+      },
+      "checklist": [
+        "Match the unit, scope and reporting period.",
+        "Account for purchases from every supplier.",
+        "Check the ledger against SAR 102,000 in this example.",
+        "Record the agreed estimate, supporting records and reviewer."
+      ],
+      "takeaway": "The number I would take forward is the net saving on actual purchases, with a separate explanation of what happened to demand.",
+      "tool": "savings",
+      "tool_label": "Reconcile an item with Finance"
+    },
+    "ar": {
+      "title": "كيف تطابق وفورات المشتريات مع سجلات المالية؟",
+      "description": "افصل أثر خفض السعر عن أثر تراجع الطلب، واحتسب تكاليف التهيئة، ثم طابق الناتج مع الفواتير والسجلات المالية للفترة نفسها.",
+      "intro": "«انخفض الإنفاق بمقدار ٢١ ألف ريال. كم وفّرت المشتريات من هذا المبلغ؟» أفضّل أن أبدأ اجتماعي مع المالية بصنف واحد نتتبّع أرقامه بندًا بندًا. فعندما تقل الكمية وينخفض السعر وندفع رسوم تهيئة لمرة واحدة، يختلف نصيب كل عامل منها في النتيجة.",
+      "sections": [
+        {
+          "heading": "اتفق مع المالية على أساس المقارنة",
+          "body": "اختر فترة محددة ووحدة قياس معتمدة لدى الفريقين. راجع المواصفات وعدد الوحدات في العبوة وشروط التسليم وطريقة احتساب المرتجعات. سنعتمد هنا السعر السابق لنفس الصنف بالشروط ذاتها. وإذا اقترح المورد زيادة لم تُطبّق، فوثّق ما تجنّبته من تكلفة في سجل مستقل."
+        },
+        {
+          "heading": "ثبّت الكمية الفعلية عند مقارنة الأسعار",
+          "body": "احصر كل ما اشترته الجهة، بما فيه المشتريات خارج العقد. احسب تكلفة هذه الكمية بالسعر السابق لتقارنها مباشرة بالفواتير. وأظهر أثر تراجع الكمية في بند مستقل. إذا أسهم مشروع للمشتريات في خفض الاستهلاك، فوثّق ما تغيّر واتفق مع المعنيين على الجهة التي يُنسب إليها هذا الأثر."
+        },
+        {
+          "heading": "تتبّع التكاليف التي لا تظهر في أمر الشراء",
+          "body": "راجع رسوم التهيئة والشحن الإضافي والإشعارات الدائنة للفترة نفسها. تحقّق مما شملته الفواتير حتى لا تحتسب أي مبلغ مرتين. وقد تتحمل إدارة التشغيل رسومًا ينبغي إدراجها عند حساب جدوى التعاقد. اطلب من المالية استخراج الإجمالي من دفتر الأستاذ بصورة مستقلة."
+        },
+        {
+          "heading": "حدّد ما يستحق المتابعة",
+          "body": "إذا صحّ السعر وتراجع الطلب، فحدّث توقعات الكميات. أما إذا اختلف سعر الفاتورة عن السعر المتفق عليه، فاحسب الفرق وكلّف شخصًا بمتابعة إصدار الإشعار الدائن. أبقِ المطالبة مفتوحة حتى يظهر أثر التسوية في السجلات. قد يتساوى الفارق عن المستهدف في الحالتين، لكن الإجراء المطلوب يختلف."
+        }
+      ],
+      "example": {
+        "heading": "انخفضت الفواتير ٢١ ألف ريال، فكيف بلغ صافي الوفر ٦ آلاف؟",
+        "body": "مثال افتراضي لفترة واحدة قبل ضريبة القيمة المضافة. كانت الخطة شراء ١٬٠٠٠ وحدة بسعر ١٢٠ ريالًا للوحدة، بإجمالي ١٢٠ ألف ريال. اشترت الجهة فعليًا ٩٠٠ وحدة كلها بموجب العقد بسعر ١١٠ ريالات للوحدة، فبلغت الفواتير ٩٩ ألف ريال. يفسّر انخفاض الكمية ١٢ ألف ريال من الفارق ويفسّر خفض السعر ٩ آلاف. أضف ٣ آلاف ريال رسوم تهيئة مستقلة فتبلغ التكلفة ١٠٢ ألف ريال. وكانت الكمية الفعلية ستكلّف ١٠٨ آلاف ريال بالسعر السابق، ليبلغ صافي الوفر التقديري ٦ آلاف ريال."
+      },
+      "checklist": [
+        "طابق وحدة القياس ونطاق الشراء والفترة المالية.",
+        "احصر مشتريات الصنف من جميع الموردين.",
+        "طابق إجمالي دفتر الأستاذ مع مبلغ ١٠٢ ألف ريال في المثال.",
+        "وثّق التقدير المتفق عليه والمستندات المؤيدة واسم المراجع."
+      ],
+      "takeaway": "أعرض صافي الوفر على الكميات المشتراة فعليًا، وأفرد بندًا يوضّح كيف تغيّر الطلب وأثر ذلك في الإنفاق.",
+      "tool": "savings",
+      "tool_label": "طابق وفورات صنف مع سجلات المالية"
+    }
+  },
+  {
+    "slug": "supplier-risk",
+    "en": {
+      "title": "Dual sourcing and the hidden risk of shared stock",
+      "description": "Test two suppliers for shared inventory, calculate the uncovered days and compare a partial shipment with a second supply route.",
+      "intro": "Two suppliers say they have set stock aside for us. Both send a warehouse receipt. The location is identical. Before paying a premium to split the award, I would ask a simple question. If both suppliers called the warehouse this morning, how many units could leave for our site?",
+      "sections": [
+        {
+          "heading": "Follow the part that stops production",
+          "body": "Start with a component the site cannot operate without. Ask both suppliers where it is made, who holds it and who can authorise release. Two local assembly lines can rely on the same upstream plant. Even a different shipping route may offer little protection if that plant shuts down."
+        },
+        {
+          "heading": "Count each unit once",
+          "body": "With the warehouse operator, reconcile the lot references, quantities and allocation records. Two reservations against one lot can be valid if the units are distinct. Count the quantity physically available and reserved for your site after removing any overlap. Exclude quarantined units and stock already committed to other projects."
+        },
+        {
+          "heading": "Put the alternative on the production calendar",
+          "body": "Ask Operations for daily usage during the disruption. Then work backwards from the first shift that can use the replacement part. Include qualification, transport, inspection and release. A truck at the gate on day 18 offers little comfort if testing takes the rest of the week."
+        },
+        {
+          "heading": "Buy time where it changes the outcome",
+          "body": "Suppose an independent source can deliver the entire shortfall below before the first uncovered shift for an extra SAR 15 per unit. The premium is SAR 12,000. Compare that with the avoidable cost of disruption and the option of rescheduling work. If the site can safely shift production for four days, the urgent order could halve. Confirm capacity to catch up before accepting that plan."
+        }
+      ],
+      "example": {
+        "heading": "Two reservations leave eight days uncovered",
+        "body": "Fictional example. Supplier A reports 800 units and B reports 600. The warehouse confirms that both included the same 200 units. Usable stock is 1,200 units. At 100 units a day, it covers 12 days. The normal replacement becomes usable at the start of day 21. Covering the first 20 days takes 2,000 units, leaving 800 units to secure for days 13 through 20."
+      },
+      "checklist": [
+        "Trace the critical component to its production site.",
+        "Confirm distinct reservations and release rights.",
+        "Check the first shift that can use the replacement.",
+        "Price the uncovered quantity and confirm the latest acceptable arrival."
+      ],
+      "takeaway": "I would pay for a second route when it can deliver usable units during the disruption that matters to the site.",
+      "tool": "guides/supply-risk",
+      "tool_label": "Test two suppliers’ stock coverage"
+    },
+    "ar": {
+      "title": "مخاطر التوريد من موردين يعتمدان على المخزون نفسه",
+      "description": "تحقّق من تداخل حجوزات المخزون بين موردين، واحسب أيام العجز، وقارن تكلفة الشحن العاجل بخيار تعديل جدول الإنتاج.",
+      "intro": "يؤكد موردان أن كلًا منهما حجز لنا كمية من المخزون. يرسل كل منهما إيصالًا، فأجد أن المستودع واحد. قبل أن أوافق على تحمّل تكلفة إضافية لتوزيع الترسية بينهما، أسأل أمين المستودع عن عدد الوحدات التي يستطيع إرسالها إلى موقعنا لو طلب الموردان صرف الكميتين هذا الصباح.",
+      "sections": [
+        {
+          "heading": "تتبّع المكوّن الذي يتوقف عليه الإنتاج",
+          "body": "ابدأ بقطعة لا يمكن للموقع العمل من دونها. اسأل الموردين عن مكان تصنيعها والجهة التي تحتفظ بها ومن يملك صلاحية صرفها. قد يعتمد خطّا تجميع داخل المملكة على مصنع واحد لتلك القطعة. وحتى لو اختلف مسارا الشحن، فما جدوى ذلك إذا توقف المصنع؟"
+        },
+        {
+          "heading": "احسب كل وحدة مرة واحدة",
+          "body": "راجع مع أمين المستودع أرقام الدفعات والكميات وسجلات تخصيص المخزون. قد يصح حجز كميتين من الدفعة نفسها إذا خُصّصت لكل مورد وحدات مستقلة. احصر المتاح فعليًا والمحجوز لموقعك، واطرح أي كمية احتُسبت مرتين. واستبعد الوحدات الموقوفة للفحص أو المخصّصة لمشاريع أخرى."
+        },
+        {
+          "heading": "متى يستطيع فريق الإنتاج استخدام البديل؟",
+          "body": "اطلب من فريق التشغيل تحديد الاستهلاك اليومي خلال فترة التعطل. ثم حدّد أول وردية يمكنها استخدام القطعة البديلة، واحسب الوقت اللازم للتأهيل والنقل والفحص واعتماد الاستخدام. قد تصل الشاحنة إلى البوابة في اليوم الثامن عشر، بينما يستغرق الاختبار بقية الأسبوع."
+        },
+        {
+          "heading": "متى تستحق الشحنة العاجلة تكلفتها؟",
+          "body": "لنفترض أن مصدرًا مستقلًا يستطيع تغطية كامل العجز في المثال أدناه قبل أول وردية متأثرة مقابل ١٥ ريالًا إضافية للوحدة. تبلغ التكلفة الإضافية ١٢ ألف ريال. قارنها بخسائر التوقف التي يمكن تفاديها، وادرس خيار تعديل الجدول. إذا أمكن تأجيل الإنتاج أربعة أيام بأمان، فقد تنخفض الكمية العاجلة إلى النصف. تحقّق أولًا من قدرة الموقع على تعويض الإنتاج المؤجل."
+        }
+      ],
+      "example": {
+        "heading": "حجزان للمخزون وعجز يمتد ثمانية أيام",
+        "body": "مثال افتراضي. أفاد المورد الأول بحجز ٨٠٠ وحدة والثاني بحجز ٦٠٠. وأكد المستودع أن الموردين احتسبا ٢٠٠ وحدة بعينها ضمن الحجزين. المتاح فعليًا ١٬٢٠٠ وحدة تكفي ١٢ يومًا باستهلاك ١٠٠ وحدة يوميًا. تصبح الشحنة الاعتيادية جاهزة للاستخدام في بداية اليوم الحادي والعشرين. ولتغطية أول ٢٠ يومًا نحتاج إلى ٢٬٠٠٠ وحدة، فيتبقى تأمين ٨٠٠ وحدة للأيام من الثالث عشر حتى العشرين."
+      },
+      "checklist": [
+        "تتبّع المكوّن الحرج حتى موقع التصنيع.",
+        "تحقّق من عدم تداخل الحجوزات ومن صلاحية صرف المخزون.",
+        "حدّد أول وردية يمكنها استخدام البديل.",
+        "احسب تكلفة تغطية العجز وحدّد آخر موعد مقبول لوصول الشحنة."
+      ],
+      "takeaway": "أدفع تكلفة إضافية لمصدر ثانٍ حين يثبت أنه يستطيع إيصال وحدات صالحة للاستخدام خلال فترة التعطل التي تهدد استمرار العمل في الموقع.",
+      "tool": "guides/supply-risk",
+      "tool_label": "احسب مدة كفاية مخزون الموردين"
+    }
+  }
+]

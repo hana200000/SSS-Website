@@ -1,0 +1,51 @@
+/* The original source remains first. Its companion exercise is a separate landmark. */
+main .mast.read-mast{padding-block:clamp(2rem,3.4vw,3.2rem)}
+.read-mast h1{font-size:clamp(1.95rem,3.6vw,3.4rem);text-wrap:balance;max-width:28ch}
+.read-mast h1:lang(ar){font-size:clamp(1.72rem,3.1vw,2.9rem);line-height:1.6;max-width:29ch}
+.read-mast .lead{margin-block-start:1.1rem;font-size:1.1rem}
+main .reading-layout{display:grid;align-items:start;gap:clamp(1.5rem,4.4vw,4.2rem);padding-block:clamp(1.8rem,4vw,3.8rem)}
+.reading-layout .entry,.reading-layout .entry:has(.thumb7){min-width:0;max-width:none;min-height:0;display:grid;align-items:start;gap:clamp(1rem,2vw,1.65rem)}
+.reading-layout .entry .thumb7{width:min(100%,10.5rem);height:auto;float:none;margin:0;max-height:none;padding:.32rem;border:1px solid var(--line)}
+.reading-source{min-width:0}
+.reading-source p bdi[lang=en]{display:inline-block;vertical-align:top;max-inline-size:100%;overflow-wrap:anywhere;line-height:inherit}
+.reading-source .abstract{margin-block:0;font-size:clamp(1.12rem,1.5vw,1.3rem)}
+.reading-source .buttons{justify-content:flex-start;gap:.5rem 1.3rem;align-items:center;margin-block-start:1.45rem}
+.reading-source .buttons .textlink,.reading-action .textlink{min-height:2.75rem;display:inline-flex;align-items:center;line-height:1.55}
+.reading-source .buttons .btn{max-width:100%;white-space:normal;text-align:center}
+.reading-source .related-reading{padding-block-start:1rem;margin-block-start:1.25rem;border-block-start:1px solid var(--line);font-size:1rem}
+.related-reading a{text-decoration:underline;text-underline-offset:.19em}
+.reading-action{color:#0c3347;background:#edf6f3;padding:1.5rem clamp(1.25rem,2.2vw,2rem);border-block-start:3px solid #087262;border-radius:0 0 .6rem .6rem}
+.reading-action h2{font:700 1rem/1.55 Arial,sans-serif;color:#005e53;margin:0}
+.reading-action h2:lang(ar){font-family:inherit;font-size:1.09rem}
+.reading-action p{font-size:clamp(1.1rem,1.4vw,1.28rem);line-height:1.6;margin-block:.78rem;color:#0b3047;text-wrap:pretty}
+.reading-action p:lang(ar){line-height:1.95}
+.reading-action .textlink{gap:.7rem;color:#064aa1;font-size:1rem;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.reading-action .textlink:hover{color:#004c43;text-decoration-thickness:2px}
+.reading-action .textlink svg{flex:none}
+@media screen and (min-width:40em){
+ .reading-layout .entry:has(.thumb7){grid-template-columns:minmax(0,26%) minmax(0,1fr)}
+ .reading-layout .entry .thumb7{width:100%}
+}
+@media screen and (max-width:39.99em){
+ .reading-layout .entry .thumb7{width:auto;max-height:8.25rem;max-width:100%;justify-self:start}
+ .reading-layout .entry .abstract{font-size:1.08rem}
+ .reading-source .buttons .btn{flex:1 0 100%}
+ .read-mast h1{font-size:clamp(1.74rem,7.8vw,2rem)}
+ .read-mast .lead{font-size:1rem}
+}
+@media screen and (min-width:64em){
+ .reading-layout{grid-template-columns:minmax(0,1fr) minmax(18rem,31%)}
+ .reading-layout .entry:not(:has(img)){max-width:42rem}
+}
+@media screen and (max-width:63.99em){
+ main .reading-layout{max-width:43rem}
+}
+@media print{
+ main .read-mast,main .reading-layout{padding-block:5mm}
+ main .read-mast h1,main .read-mast h1:lang(ar){font-size:18pt;max-width:none}
+ main .reading-layout{display:block}
+ .reading-layout .entry .thumb7{display:none}
+ .reading-source .buttons{display:none}
+ .reading-layout .entry .abstract,.reading-action p{font-size:11pt}
+ .reading-action{margin-block-start:6mm;padding:3mm;break-inside:avoid}
+}

@@ -1,0 +1,80 @@
+<div id="lx-index">
+<noscript>Enable JavaScript for live scoring and the report.</noscript>
+<section class="ix-box">
+<div class="ix-line"><h2>Monthly review</h2>
+<div class="ix-row"><button id="ix-example" type="button">Try an example</button>
+<button id="ix-reset" type="button">Clear review</button></div></div>
+<p id="ix-demo" role="status" hidden>Example data, including any edits. Clear the review to start your own.</p>
+<p>Choose one team or category. Use records available at month end. This page saves nothing. Download the report before leaving.</p>
+<div class="ix-top"><div><label for="ix-month">Review month</label><input id="ix-month" type="month" dir="ltr" placeholder="YYYY-MM" min="2000-01" max="2099-12" required></div>
+<div><label for="ix-base">Prior report code (optional)</label><input type="text" id="ix-base" autocapitalize="characters" autocomplete="off" spellcheck="false" dir="ltr" placeholder="SS1-YYYYMM-######" aria-describedby="ix-message"></div>
+<label class="ix-agree"><input id="ix-agree" type="checkbox">Same scope and evidence rules in both months</label></div>
+<p role="status" id="ix-message"></p>
+<details><summary>How the index works</summary>
+<p id="ix-method">SS Sphere v1 is an internal self-assessment. All six areas carry equal weight. Divide total points by 24 and multiply by 100. All six ratings are required. Change is the difference in unrounded scores, shown to one decimal point. A score of 75 means 18 evidenced points out of 24. It has no market ranking.</p>
+<p id="ix-rules">The report recommends up to three improvements, starting with the lowest rating. Ties follow the order below. Escalate urgent risks immediately. The code stores the version, month and six ratings in order. Keep it private and enter it next month to compare.</p></details>
+</section>
+<div class="ix-head"><h2>Evidence check</h2>
+<p>Choose the highest step you can document, including all earlier steps from 1. Use 0 only for a confirmed gap. Leave unknown areas blank.</p></div>
+<div class="ix-grid"><fieldset data-owner="Procurement governance lead" data-link="/excellence/#policy">
+<legend><span aria-hidden="true">01</span> <b>Decision rights</b></legend>
+<label><input type="radio" name="ix0" value="0"><strong>0</strong><span>No approval rules apply.</span></label>
+<label><input type="radio" name="ix0" value="1"><strong>1</strong><span>List approval limits by role.</span></label>
+<label><input type="radio" name="ix0" value="2"><strong>2</strong><span>Approve a delegation matrix and record exceptions.</span></label>
+<label><input type="radio" name="ix0" value="3"><strong>3</strong><span>Sample five awards and trace approvals to the matrix.</span></label>
+<label><input type="radio" name="ix0" value="4"><strong>4</strong><span>Retest exceptions after corrective action and record closure.</span></label>
+</fieldset>
+<fieldset data-owner="Spend analyst" data-link="/excellence/#market">
+<legend><span aria-hidden="true">02</span> <b>Spend visibility</b></legend>
+<label><input type="radio" name="ix1" value="0"><strong>0</strong><span>No consolidated spend file exists.</span></label>
+<label><input type="radio" name="ix1" value="1"><strong>1</strong><span>Collect the period’s invoice lines in one file.</span></label>
+<label><input type="radio" name="ix1" value="2"><strong>2</strong><span>Assign a supplier and category to each line or flag it for review.</span></label>
+<label><input type="radio" name="ix1" value="3"><strong>3</strong><span>Reconcile the total to the ledger and document differences.</span></label>
+<label><input type="radio" name="ix1" value="4"><strong>4</strong><span>Have Finance sign off the reconciliation and resolve unmatched lines.</span></label>
+</fieldset>
+<fieldset data-owner="Category manager" data-link="/excellence/#market">
+<legend><span aria-hidden="true">03</span> <b>Sourcing decisions</b></legend>
+<label><input type="radio" name="ix2" value="0"><strong>0</strong><span>Awards have no documented rationale.</span></label>
+<label><input type="radio" name="ix2" value="1"><strong>1</strong><span>Record the business need and supplier options.</span></label>
+<label><input type="radio" name="ix2" value="2"><strong>2</strong><span>Agree on evaluation criteria before opening bids.</span></label>
+<label><input type="radio" name="ix2" value="3"><strong>3</strong><span>Trace scores and total cost to the winning offer.</span></label>
+<label><input type="radio" name="ix2" value="4"><strong>4</strong><span>Review actual cost and performance against the award decision.</span></label>
+</fieldset>
+<fieldset data-owner="Finance partner" data-link="/excellence/#value">
+<legend><span aria-hidden="true">04</span> <b>Savings validation</b></legend>
+<label><input type="radio" name="ix3" value="0"><strong>0</strong><span>There is no savings baseline.</span></label>
+<label><input type="radio" name="ix3" value="1"><strong>1</strong><span>Record baseline price, volume and period.</span></label>
+<label><input type="radio" name="ix3" value="2"><strong>2</strong><span>Agree on the baseline with Finance and separate cost avoidance.</span></label>
+<label><input type="radio" name="ix3" value="3"><strong>3</strong><span>Match invoiced savings to like-for-like volumes and terms.</span></label>
+<label><input type="radio" name="ix3" value="4"><strong>4</strong><span>Reconcile realized savings with Finance and remove duplicate claims.</span></label>
+</fieldset>
+<fieldset data-owner="Supplier risk lead" data-link="/excellence/#resilience">
+<legend><span aria-hidden="true">05</span> <b>Supply continuity</b></legend>
+<label><input type="radio" name="ix4" value="0"><strong>0</strong><span>Critical supply dependencies are unknown.</span></label>
+<label><input type="radio" name="ix4" value="1"><strong>1</strong><span>Identify critical suppliers and single sources.</span></label>
+<label><input type="radio" name="ix4" value="2"><strong>2</strong><span>Assign a risk owner and define escalation triggers.</span></label>
+<label><input type="radio" name="ix4" value="3"><strong>3</strong><span>Test a fallback for the highest-risk dependency.</span></label>
+<label><input type="radio" name="ix4" value="4"><strong>4</strong><span>Close gaps from the test and verify recovery time in a second exercise.</span></label>
+</fieldset>
+<fieldset data-owner="Contract manager" data-link="/excellence/#delivery">
+<legend><span aria-hidden="true">06</span> <b>Delivery performance</b></legend>
+<label><input type="radio" name="ix5" value="0"><strong>0</strong><span>Deliveries are not tracked.</span></label>
+<label><input type="radio" name="ix5" value="1"><strong>1</strong><span>Record due dates and quantities for each order.</span></label>
+<label><input type="radio" name="ix5" value="2"><strong>2</strong><span>Match receipts to promised dates and quantities.</span></label>
+<label><input type="radio" name="ix5" value="3"><strong>3</strong><span>Review late or incomplete orders with suppliers monthly.</span></label>
+<label><input type="radio" name="ix5" value="4"><strong>4</strong><span>Verify corrective actions against the next delivery cycle.</span></label>
+</fieldset></div>
+<section class="ix-box">
+<div class="ix-line"><h2>Your monthly report</h2><button id="ix-save" type="button" disabled>Download report (.txt)</button></div>
+<div class="ix-results" aria-live="polite" aria-atomic="true">
+<div>Areas assessed<bdi dir="ltr" id="ix-count">0 / 6</bdi></div>
+<div>Index out of 100<bdi dir="ltr" id="ix-score">—</bdi></div>
+<div>Previous month<bdi dir="ltr" id="ix-prior">—</bdi></div>
+<div>Change in points<bdi dir="ltr" id="ix-delta">—</bdi></div>
+</div>
+<p id="ix-note" role="status"></p>
+<div id="ix-full" hidden>
+<p>Code for next month <bdi id="ix-code" dir="ltr"></bdi></p>
+<h3>90-day action plan</h3>
+<div id="ix-plan"></div></div></section>
+</div>

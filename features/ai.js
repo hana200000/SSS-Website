@@ -2,6 +2,7 @@
   'use strict';
   const root = document.querySelector('.sp-ai');
   if (!root) return;
+  window.Sphere.activate(root);
   const $ = id => document.getElementById('ai-' + id);
   const ar = document.documentElement.lang === 'ar';
   const t = (en, arabic) => ar ? arabic : en;
@@ -79,7 +80,9 @@
       link.hash = suffix ? id + '?' + suffix : id;
     });
   }
+  const fitJob=fitChoice(select),fitTool=fitChoice($('tool'));
   function refresh() {
+    fitJob();fitTool();
     const task = jobs.get(select.value);
     if (!task) return;
     const practice = $('input').value === 'case';
@@ -109,7 +112,35 @@
     }
     if (scroll) scrollToBuilder(true);
   }
+  // A job URL identifies a readable example when scripts are unavailable.
+  // Once active it opens the editor. A late native fragment jump must land
+  // in the same place even if the original card is also on the screen.
+  let arriving = null, frame = 0, userStarted = false;
+  function alignArrival() {
+    if (!arriving || !arriving.getClientRects().length) return;
+    const delta = arriving.getBoundingClientRect().top - editor.getBoundingClientRect().top;
+    const inset = parseFloat(getComputedStyle(editor).scrollMarginTop) || 0;
+    arriving.style.scrollMarginBlockStart = Math.max(0,delta+inset) + 'px';
+  }
+  // Web fonts and wrapping can change the distance before a slow image loads.
+  // Recalculate only the fragment margin. Never scroll in response to a resize.
+  const arrivalBoxes = typeof ResizeObserver === 'function' ? new ResizeObserver(alignArrival) : null;
+  function stopArrival() {
+    arrivalBoxes?.disconnect();
+    if (frame) cancelAnimationFrame(frame);
+    if (arriving) arriving.style.removeProperty('scroll-margin-block-start');
+    arriving = null;
+    frame = 0;
+  }
+  const manual = () => {
+    userStarted = true;
+    if (arriving) stopArrival();
+  };
+  for (const event of ['pointerdown','wheel','keydown','touchstart']) {
+    window.addEventListener(event, manual, {capture:true,passive:true});
+  }
   function route() {
+    stopArrival();
     const [id, settings] = location.hash.slice(1).split('?', 2);
     if (jobs.has(id)) {
       if (settings) {
@@ -127,7 +158,17 @@
       }
       select.value = id;
       refresh();
-      requestAnimationFrame(() => scrollToBuilder());
+      arriving = jobs.get(id);
+      if (arrivalBoxes && arriving.getClientRects().length) {
+        for (const box of [editor,document.getElementById('prompts'),arriving]) arrivalBoxes.observe(box);
+      }
+      alignArrival();
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!arriving || arriving !== jobs.get(select.value)) return;
+        alignArrival();
+        scrollToBuilder();
+      });
     }
   }
   editor.addEventListener('change', event => {
@@ -144,14 +185,14 @@
     window.Sphere.save(select.value, $('output').textContent);
   });
   $('workbook').hidden = false;
-  $('workbook').addEventListener('click', () => {
+  window.Sphere.pair($('workbook'),write=>{
     const heading = ar ? ['المرحلة','المهمة','الإطار','الحالة الافتراضية','المطلوب','الإجابة المرجعية','ملاحظات المراجع'] :
       ['Stage','Task','Framework','Fictional record','Action','Answer check','Reviewer notes'];
     const rows = cards.map(task => [
       get(task,'.ai-brow span'),get(task,'h3'),task.dataset.frame,get(task,'.ai-case'),
       get(task,'.ai-action'),get(task,'.ai-check'),''
     ]);
-    window.Sphere.csv('SS-Sphere-Practice-' + (ar ? 'AR' : 'EN') + '.csv',[heading,...rows]);
+    write('SS-Sphere-Practice-' + (ar ? 'AR' : 'EN') + '.csv',[heading,...rows]);
   });
   const fold = text => text.toLowerCase().normalize('NFKD').replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/ى/g,'ي').replace(/ة/g,'ه');
   const corpus = cards.map(task => fold(task.id + ' ' + task.textContent));
@@ -206,7 +247,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (jobs.has(location.hash.slice(1))) linkSettings(select.value);
   });
-  window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+  window.addEventListener('pageshow', () => { refresh(); search(); });
   window.addEventListener('hashchange', route);
-  window.addEventListener('load', route, {once:true});
+  window.addEventListener('load', () => { if (!userStarted) route(); }, {once:true});
 })();

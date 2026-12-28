@@ -1,0 +1,26 @@
+.fit-choice{position:relative;display:block;min-width:0;width:100%;isolation:isolate}
+.sel5:has(.fit-choice)::after{display:none}
+.fit-choice .fit-label{
+ display:flex;align-items:center;position:relative;min-height:48px;padding:.65rem 2.12rem .65rem .88rem;
+ background:#fff;color:#082d4a;font-family:inherit;
+ font-size:max(16px,1rem);font-weight:400;line-height:1.55;letter-spacing:normal;
+ border:1px solid #64808d;border-radius:10px;white-space:normal;overflow-wrap:anywhere;
+ pointer-events:none;text-align:start
+}
+.fit-choice .fit-label:dir(rtl){padding-inline:.88rem 2.12rem;line-height:1.75}
+.fit-choice .fit-label::after{
+ content:"";position:absolute;inset-inline-end:.9rem;top:calc(50% - 6px);
+ width:8px;height:8px;transform:rotate(45deg);border:solid #086561;border-width:0 2px 2px 0
+}
+#main .fit-choice>select{
+ display:block;position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:100%;
+ margin:0;min-height:0;padding:0;opacity:0;cursor:pointer;border-radius:10px
+}
+.fit-choice:focus-within .fit-label{outline:3px solid #1369ab;outline-offset:3px;box-shadow:0 0 0 3px white}
+.fit-choice:has(select:disabled) .fit-label{background:#e5edf1;color:#3d5361}
+.fit-choice:has(select[aria-invalid=true]) .fit-label{border:2px solid #942935}
+@media(forced-colors:active){
+ .fit-choice .fit-label,.fit-choice .fit-label::after{border-color:ButtonText}
+ .fit-choice:focus-within .fit-label{outline-color:Highlight}
+}
+@media print{.fit-choice .fit-label{min-height:0;padding:2pt;font-size:10pt}.fit-choice .fit-label::after{display:none}}

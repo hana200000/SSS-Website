@@ -41,6 +41,14 @@ def read_memo(path, ar, qty):
         assert expected[qty // 100 - 2] in text
 
 
+def assert_clean_decision_url(current, origin, ar):
+    """A random local server port can contain the sample quantity 351."""
+    target = origin.rstrip("/") + ("/decision/" if ar else "/ar/decision/")
+    assert current == target
+    assert "351" not in current[len(origin.rstrip("/")):]
+    assert "RedactionTest" not in current
+
+
 def run(url, executable, out):
     errors, traffic, samples = [], [], 0
     with sync_playwright() as pw:
@@ -75,7 +83,7 @@ def run(url, executable, out):
             page.wait_for_function("lang => document.documentElement.lang === lang", arg="en" if ar else "ar")
             assert normalize(page.input_value("#ssd-units")) == "351"
             assert page.input_value("#ssd-Aname") == "RedactionTest"
-            assert "351" not in page.url and "RedactionTest" not in page.url
+            assert_clean_decision_url(page.url, url, ar)
             assert page.evaluate('!JSON.stringify([localStorage, sessionStorage]).includes("RedactionTest")')
             page.locator("#ssd-judgment summary").click()
             page.select_option("#ssd-Apass", "no")

@@ -12,12 +12,11 @@ import io
 import json
 import re
 import threading
-from http.server import ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote
 
 from playwright.sync_api import expect, sync_playwright
-from check_journeys import Site
+from check_journeys import Site, TestServer
 
 
 def check(browser, origin, ar, mobile):
@@ -67,6 +66,9 @@ def check(browser, origin, ar, mobile):
         expect(loc('main.sp-' + slug)).to_be_visible()
         expect(loc('html')).to_have_attribute('lang', lang)
         assert page.evaluate('getComputedStyle(document.body).direction') == direction
+        # The initial worked examples are independently checked with the final
+        # script held back in check_startup. This journey also needs activation.
+        expect(loc('main [data-sp-pending]')).to_have_count(0)
 
     def switch(target, url, settings=''):
         verify()
@@ -75,6 +77,7 @@ def check(browser, origin, ar, mobile):
         link.click()
         expect(page).to_have_url(origin + url)
         expect(loc('html')).to_have_attribute('lang', target)
+        expect(loc('main [data-sp-pending]')).to_have_count(0)
 
     def download(selector, extension='csv'):
         with page.expect_download() as result:
@@ -249,6 +252,9 @@ def check(browser, origin, ar, mobile):
     switch(other, alternate + 'insights/#viz-coverage')
     expect(loc('#viz-coverage')).to_be_visible()
     switch(lang, prefix + 'insights/#viz-coverage')
+    # The translated HTML can be visible before its deferred script runs.
+    # Establish that the saved list is ready before choosing a menu layout.
+    expect(loc('#saved-open')).to_have_js_property('hidden', False)
     if not loc('#saved-open').is_visible():
         loc('header .menu').click()
     loc('#saved-open').click()
@@ -260,21 +266,113 @@ def check(browser, origin, ar, mobile):
     print('PASS', browser.browser_type.name, lang, width, flush=True)
 
 
+def linked_chart(browser, origin, ar, mobile):
+    """Check the section in the viewport before clicks scroll it into view."""
+    lang = 'ar' if ar else 'en'
+    prefix = '/ar/' if ar else '/'
+    width = 390 if mobile else 1440
+    ctx = browser.new_context(viewport={'width': width, 'height': 860},
+                              locale='ar-SA' if ar else 'en-US', has_touch=mobile,
+                              accept_downloads=True, service_workers='block',
+                              reduced_motion='reduce' if mobile else 'no-preference')
+    pending, blocked, unexpected = [], [], []
+    stage = 'pause'
+    slug = '#viz-coverage'
+    ids = ['viz-' + x for x in ('spend', 'cycle', 'stages', 'pareto', 'coverage', 'risk', 'savings', 'performance')]
+
+    def respond(route):
+        req = route.request
+        if not req.url.startswith(origin + '/') or req.method != 'GET' or req.post_data:
+            unexpected.append(req.method)
+            return route.abort()
+        if req.url.startswith(origin + '/assets/v/sp-') and req.url.endswith('.js'):
+            if stage == 'pause':
+                pending.append(route)
+                return
+            if stage == 'drop':
+                blocked.append(req.url)
+                return route.abort('failed')
+        route.continue_()
+
+    ctx.route('**/*', respond)
+    page = ctx.new_page()
+    loc = page.locator
+    page.on('pageerror', lambda e: unexpected.append(str(e)))
+    page.set_default_timeout(15000)
+
+    def seen(selector):
+        return loc(selector).evaluate("""node => {
+            const r = node.getBoundingClientRect();
+            const header = document.querySelector('header').getBoundingClientRect();
+            return r.height > 0 && r.y >= Math.max(0, header.bottom) - 1 &&
+                r.bottom <= innerHeight + 1 && r.left >= -1 && r.right <= innerWidth + 1;
+        }""")
+
+    def waiting():
+        expect(loc('#sp-on-hold')).to_be_visible(timeout=18000)
+        page.wait_for_timeout(350)
+        assert page.url.endswith(slug)
+        shown = loc('.is-show:visible').evaluate_all('nodes => nodes.map(n => n.id)')
+        assert shown[0] == 'viz-coverage' and sorted(shown) == sorted(ids)
+        assert seen('#viz-coverage h3.is-question') and seen('#sp-on-hold')
+        assert loc('#is-pick').is_disabled() and loc('#viz-coverage [data-ix=csv]').is_disabled()
+        assert not unexpected
+
+    def ready():
+        page.wait_for_load_state('load')
+        expect(loc('#sp-on-hold')).to_have_count(0)
+        expect(loc('#is-pick')).to_have_value('viz-coverage')
+        page.wait_for_timeout(520)
+        assert seen('#viz-coverage h3.is-question') and page.url.endswith(slug)
+        expect(loc('.is-show:visible')).to_have_count(1)
+        assert loc('#is-pick option').evaluate_all('items => items.map(x => x.value)') == ids
+        assert loc('#viz-coverage [data-ix=csv]').is_enabled()
+        assert not unexpected
+
+    try:
+        page.goto(origin + prefix + 'insights/' + slug, wait_until='commit')
+        waiting()
+        assert len(pending) == 1
+        stage = 'resume'
+        pending.pop().continue_()
+        ready()
+        stage = 'drop'
+        page.reload(wait_until='commit')
+        waiting()
+        assert len(blocked) == 1
+        stage = 'reload'
+        page.reload(wait_until='commit')
+        ready()
+        for direction in ['next', 'back']:
+            delta = 1 if direction == 'next' else -1
+            for n in range(1, 9):
+                name = ids[(4 + n * delta) % len(ids)]
+                loc('#is-' + direction).click()
+                expect(loc('#is-pick')).to_have_value(name)
+                expect(loc('#' + name)).to_be_visible()
+                assert page.url.endswith('#' + name)
+        assert not pending and not unexpected
+        print('PASS linked chart', browser.browser_type.name, lang, width, flush=True)
+    finally:
+        ctx.close()
+
+
 def run(args):
     Site.policy = next(line.split(': ',1)[1] for line in (args.root/'_headers').read_text().splitlines()
                        if line.strip().startswith('Content-Security-Policy:'))
-    with ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Site, directory=args.root)) as http:
+    with TestServer(('127.0.0.1', 0), functools.partial(Site, directory=args.root)) as http:
         threading.Thread(target=http.serve_forever, daemon=True).start()
         origin = f'http://127.0.0.1:{http.server_port}'
         with sync_playwright() as pw:
             for name in args.engines:
                 engine = getattr(pw, name)
-                executable = args.chromium if name == 'chromium' and args.chromium else engine.executable_path
+                executable = args.chromium if name == 'chromium' and args.chromium else None
                 browser = engine.launch(executable_path=executable)
                 print(name, browser.version, flush=True)
                 for ar in (False, True):
                     for mobile in (True, False):
                         check(browser, origin, ar, mobile)
+                        linked_chart(browser, origin, ar, mobile)
                 browser.close()
         http.shutdown()
 

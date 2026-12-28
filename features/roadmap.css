@@ -57,3 +57,5 @@
  .sp-roadmap .rm-head .sp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
  .sp-roadmap .rm-head .sp-actions button{padding-inline:.28rem}
 }
+
+.sp-roadmap #plan #rm-owner{min-height:3.45rem;field-sizing:content;height:auto;line-height:1.8;padding-block:.57rem;overflow-wrap:anywhere;resize:vertical}

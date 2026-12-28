@@ -1,0 +1,102 @@
+task	en	ar
+lines	Compare line items across suppliers	قارن بنود عروض الموردين
+lines	How do I award multiple items with delivery fees?	كيف أوزع ترسية البنود بعد إضافة رسوم التوصيل؟
+lines	Bid matrix	جدول الكميات
+lines	Can I buy different items from different suppliers?	شراء عدة أصناف من موردين مختلفين
+compare	Which of two offers costs less after freight?	أي عرض أرخص بعد إضافة الشحن؟
+compare	Compare supplier quotes	كيف أقارن أسعار الموردين؟
+compare	Can I get a Word memo comparing two bids?	أحتاج مذكرة ترسية لوورد لمقارنة عرضين
+score	How should I weight price against quality?	كيف أحدد وزن السعر والجودة؟
+score	Score technical and commercial bids	تقييم العروض الفنية والتجارية
+score	I need a weighted supplier evaluation	أبي أقيّم الموردين بنقاط مرجحة
+life	Is it cheaper over five years with maintenance?	هل التكلفة أقل خلال خمس سنوات مع الصيانة؟
+life	Total cost of ownership	التكلفة الإجمالية للملكية
+life	T.C.O. and resale value	تكلفة دورة الحياة وقيمة إعادة البيع
+scope	Draft an RFQ	نموذج طلب عروض أسعار
+scope	How do I write the scope of work?	كيف أكتب نطاق العمل؟
+scope	Request for proposals template	أبي نموذج كراسة المنافسة
+renew	When must I give notice to avoid automatic renewal?	متى آخر موعد للإشعار قبل التجديد التلقائي؟
+renew	Should we renew the contract?	هل نجدّد العقد؟
+renew	Cost to switch suppliers at expiry	كم يكلف تغيير المورّد عند انتهاء العقد؟
+negotiate	Practice a negotiation	أبي أتدرّب على التفاوض
+negotiate	How do I plan concessions?	كيف أخطط للتنازلات؟
+negotiate	Prepare a counteroffer	تجهيز عرض مضاد للتفاوض
+local	Saudi local content calculation	كيف أحسب نسبة المحتوى المحلي؟
+local	Localisation of purchases	توطين المشتريات
+local	Domestic contribution	المساهمة المحلية في التوريد
+return	Calculate ROI from savings	حساب العائد على الاستثمار
+return	How do I set a baseline for savings?	كيف أحدد خط أساس للوفورات؟
+return	Justify an investment in a business case	أريد مبررات الاستثمار والعائد المتوقع
+risk	Measure disruption risk	تقييم مخاطر الانقطاع
+risk	How likely is a supply interruption?	كم احتمال تعطل الإمداد؟
+risk	Plan for a shortage	كيف أدير خطر نقص التوريد؟
+terms	Payment terms of 30 vs 90 days	شروط الدفع ٣٠ أو ٩٠ يوم
+terms	What does a longer payment period cost?	تكلفة تمديد مهلة السداد
+terms	Impact on working capital	الأثر على رأس المال العامل
+qualify	Should we bid on this opportunity?	هل نشارك في المنافسة؟
+qualify	Supplier eligibility requirements	شروط تأهيل المورد
+qualify	How do I respond to a PQQ?	كيف أقدّم طلب التأهيل المسبق؟
+staff	How many staff do we need?	كم موظفًا نحتاج؟
+staff	Estimate my team's workload	قياس عبء العمل على فريقي
+staff	Plan hiring against available hours	احتياج الفريق من الموظفين والساعات
+improve	Assess procurement maturity	قياس نضج المشتريات
+improve	Improve our governance	تطوير الحوكمة
+improve	Where do I start improving procurement processes?	كيف أحسّن إجراءات المشتريات؟
+begin	Learn purchasing basics	تعلّم أساسيات الشراء
+begin	Procurement glossary	قاموس مصطلحات المشتريات
+begin	I am new to procurement	أنا مبتدئ في المشتريات
+prompt	Build a procurement prompt	صمّم أمرًا للذكاء الاصطناعي في المشتريات
+prompt	Try Copilot for buyers	كيف أستخدم كوبايلوت؟
+prompt	AI examples for sourcing	أمثلة على استخدام الذكاء الاصطناعي في التوريد
+trace	Did we pay this invoice twice?	هل دفعنا الفاتورة مرتين؟
+trace	Duplicate payments and refunds	تكرار السداد ومبالغ الاسترداد
+trace	Audit payment evidence	تدقيق أدلة الدفع
+charts	Choose a KPI chart	رسم بياني لمؤشرات الأداء
+charts	Explain a dashboard	شرح لوحة مؤشرات
+charts	Power BI report for procurement	أحتاج تقرير أداء بياني للمشتريات
+skills	Develop a career in procurement	تطوير مساري المهني في المشتريات
+skills	Which professional skills should I build?	ما المهارات المهنية المطلوبة؟
+skills	Train for a promotion	تدريب للترقية الوظيفية
+brief	How do I start a purchase request?	كيف أبدأ طلب شراء؟
+brief	Prepare a requisition	تجهيز طلب شراء داخلي
+brief	Do I have enough detail for a sourcing brief?	هل اكتملت بيانات طلب الشراء؟
+allocation	Split the award between suppliers	وزّع الترسية بين موردين
+allocation	How do I allocate orders if a supplier has limited capacity?	كيف أوزّع الكميات حسب الطاقة المتاحة للمورد؟
+allocation	Two sources with minimum order quantities	تقسيم الطلب مع حد أدنى للكمية
+verify	Check an AI summary against the quotes	تحقّق من ملخص الذكاء الاصطناعي مقابل العروض
+verify	Verify freight and totals in the draft	طابق الشحن والإجماليات في مسودة العرض
+verify	Did the summary misread the supplier deadline?	هل أخطأ الملخص في موعد التوريد؟
+spend	What share of spend is under contract?	ما نسبة الإنفاق المغطى بعقود؟
+spend	Measure supplier concentration by parent company	قياس تركّز الموردين حسب الشركة الأم
+spend	Analyse category spend	تحليل الإنفاق حسب الفئة
+invoice	Match the invoice to the PO and receipt	مطابقة الفاتورة مع أمر الشراء والاستلام
+invoice	We were billed for more than we received	الكمية المفوترة أكبر من المستلم
+invoice	Three-way match	المطابقة الثلاثية
+packs	Compare box sizes and prices	قارن أحجام العبوات وأسعارها
+packs	How many full packs should I buy?	كم عبوة كاملة أحتاج؟
+packs	Which carton leaves fewer extra units?	أي كرتون يترك وحدات زائدة أقل؟
+reorder	Reorder point including safety stock	حساب نقطة إعادة الطلب مع مخزون الأمان
+reorder	When should I replenish inventory?	متى أطلب لتجديد المخزون؟
+reorder	Stock on hand versus demand during lead time	كمية المخزون المتاح مقابل الاستهلاك خلال مهلة التوريد
+wording	Compare the Arabic and English clauses	قارن نصين بالعربية والإنجليزية
+wording	Check translation of a contract clause	تدقيق ترجمة بند في العقد
+wording	Has this translated deadline changed?	هل تغيّر موعد التسليم في الترجمة؟
+wording	Bilingual clause comparison	مقارنة بند باللغتين
+wording	Review the wording of this payment term	راجع صياغة شرط الدفع في النصين
+reconcile	Reconcile savings against the invoices	مطابقة الوفورات مع الفواتير
+reconcile	What are the actual savings this quarter?	كم الوفر الفعلي خلال هذا الربع؟
+reconcile	Compare forecast vs actual	ما الفرق بين الوفر المتوقع والوفر المحقق؟
+reconcile	Track realized savings	تتبّع الوفورات المحققة
+reconcile	Net savings after extra freight	حساب صافي الوفر بعد تكلفة الشحن
+expedite	How much of a delayed shipment should we expedite?	ما الكمية التي نحتاج لتعجيلها بسبب تأخر الشحنة؟
+expedite	Compare express freight premiums	قارن تكلفة الشحن العاجل
+expedite	Test a partial shipment	اختبر شحنة جزئية
+reserve	Two suppliers share the same factory	موردان يعتمدان على مصنع واحد
+reserve	Estimate days of supply using reserved stock	كم يوم يكفي المخزون المحجوز؟
+reserve	Test our backup supplier	كيف أختبر المورد البديل؟
+-	zzxyw	غغغزخ
+-	I need help	أريد مساعدة
+-	12345?!	١٢٣٤٥؟!
+-	Payment	دفع
+-	Tender	منافسة
+-	Contract or invoice?	عقد أم فاتورة؟

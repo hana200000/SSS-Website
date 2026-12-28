@@ -383,6 +383,7 @@ def render(ar):
     <p class="sp-note is-source">{t('Chart selection informed by Mike Yi’s','استُلهمت طريقة اختيار المخطط من دليل مايك يي')}
     <cite lang="en" dir="ltr">How to Choose the Right Data Visualization</cite> (Chartio).
     {t('SS Sphere created the examples.','الأمثلة من إعداد SS Sphere.')}
+    <a href="{prefix}spend/">{t('Analyze your spend rows','حلّل صفوف الإنفاق')}</a> ·
     <a href="{prefix}playbooks/#play-dashboard">{t('Build a dashboard','أنشئ لوحة مؤشرات')}</a></p>
     <section id="posters" class="sp-gap">
     <h2>{t('Procurement at a glance','المشتريات في لمحة')}</h2>

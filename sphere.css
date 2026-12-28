@@ -46,7 +46,7 @@
 .sp .sp-card{background:white;border:1px solid var(--line);color:var(--ink)}
 .sp .sp-dark{background:#082849;color:white;--muted:#d9e7f2;--line:#4e687a}
 .sp .sp-dark :where(a:not(.sp-btn,.sp-ghost),.sp-tag){color:#b7f1dd}
-.sp :is(.sp-btn,.sp-ghost){padding:.68rem 1.08rem;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:1rem;font-weight:700;line-height:1.4;text-align:center;text-decoration:none;min-height:46px;border:1px solid transparent;cursor:pointer;white-space:normal}
+.sp :is(.sp-btn,.sp-ghost){padding:.68rem clamp(.25rem,25vw - 3.5rem,1.08rem);border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:1rem;font-weight:700;line-height:1.4;text-align:center;text-decoration:none;min-height:46px;border:1px solid transparent;cursor:pointer;white-space:normal}
 .sp .sp-btn{background:var(--sea);color:#fff}
 .sp .sp-ghost{background:#fff;color:var(--ink);border-color:#8da4b0}
 .sp :is(.sp-btn,.sp-ghost):hover{background:#094e54;color:white}
@@ -68,8 +68,10 @@
 .sp-tail a{display:flex;align-items:center;gap:12px;text-decoration:none}
 .sp-tail svg{width:28px;height:28px;color:#006863;flex:none}
 .sp-tail a:hover{border-color:var(--sea);text-decoration:underline}
-.sp #sp-status:not(:empty){position:fixed;inset-inline-start:50%;translate:-50%;bottom:2rem;z-index:60;width:max-content;max-width:90vw;background:#062c4a;color:white;padding:12px 18px;border-radius:10px;box-shadow:0 4px 16px #0125301b}
-.sp #sp-status:not(:empty):dir(rtl){translate:50%}
+.sp #sp-status{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sp .sp-copy-note{display:block;flex:1 0 100%;grid-column:1/-1;width:100%;min-width:0;margin-block:.35rem;color:#005c53;line-height:1.55;font-weight:700;overflow-wrap:anywhere}
+.sp .sp-copy-note .sp-manual{display:block;width:100%;min-height:7rem;max-height:65vh;margin-top:.6rem;font-weight:400;line-height:1.5;white-space:pre;overflow:auto;tab-size:6}
+@media print{.sp .sp-copy-note{display:none}}
 .sp :focus-visible{outline:3px solid #1369ab;outline-offset:3px;box-shadow:0 0 0 3px white}
 @media(max-width:700px){
  .sp .sp-grid,.sp .sp-grid.sp-three{grid-template-columns:minmax(0,1fr)}
@@ -82,4 +84,39 @@
  .sp-tail,.sp .sp-breadcrumb,.sp-stamp,.sp #sp-status{display:none}
  .sp .sp-dark{background:white;color:#092957;--muted:#475e72}
  .sp :where(h2,h3){break-after:avoid}
+}
+@media screen and (scripting: enabled) {
+ .sp [data-sp-pending] {cursor:progress;opacity:.72}
+ .sp-insights .is-pick[hidden] {display:flex!important;visibility:hidden}
+}
+
+/* Give the action and its status separate lines when larger text
+   leaves less than a short phrase of space. Preserve the user's font size. */
+@media screen {
+ @container ss-page (max-width:18rem) {
+  main#main.sp .sp-width{width:calc(100% - 20px)}
+  main#main.sp :is(.sp-card,.sa-panel,.sc-inputs,.wd-panel,.vr-panel){padding-inline:.4rem}
+  main#main.sp .sp-tail a{flex-direction:column;align-items:flex-start;gap:.25rem}
+  #main.sp .sp-actions{gap:.55rem}
+  #main.sp :is(.sp-btn,.sp-ghost){padding-inline:.25rem}
+  #main.sp .pr-ctas>a{max-width:100%}
+  #main.sp .rm-head .sp-actions,#main.sp .rm-jumps{grid-template-columns:minmax(0,1fr)}
+  #main.sp .rm-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main.sp .rm-row a{grid-column:1/-1;justify-content:start}
+  #main.sp .rm-scale span{width:1.18rem;height:1.18rem;line-height:1}
+  #main.sp .rm-path{padding-inline:.25rem}
+  #main.sp .au-toggle{grid-template-columns:minmax(0,1fr) auto;gap:.3rem;padding-inline:.1rem}
+  #main.sp .au-code{grid-column:1;grid-row:1}
+  #main.sp .au-symbol{grid-column:2;grid-row:1}
+  #main.sp .au-label{grid-column:1/-1;grid-row:2}
+  #main.sp .au-pill{grid-area:3/1/4/-1;justify-self:start;max-width:100%;padding-inline:.32rem}
+  #main.sp .br-fields summary{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-inline:.35rem;gap:.35rem}
+  #main.sp .br-fields summary strong{grid-column:1/-1;grid-row:2}
+  #main.sp .br-fields .br-step{width:1.6rem}
+  #main.sp .br-fields .br-icon{grid-column:2;grid-row:1}
+  #main.sp .br-inside{margin-inline:.35rem}
+  #main.sp #br-route a,#main.sp .vr-fold summary{padding-inline:.35rem}
+  #main.sp .vr-reference{padding-inline:.3rem}
+  #main.sp .dk-links a{gap:.28rem;flex-wrap:wrap}
+ }
 }

@@ -1,0 +1,28 @@
+#decision #ssd-pair{margin:0;min-width:0;border:1px solid #c5d7dc;background:#f6fbfb;border-radius:.7rem}
+#decision #ssd-pair>summary{padding:.74rem .92rem;line-height:1.55;min-height:46px;font-size:.95rem;color:#075d59}
+#decision .ss-pair-file{padding:.35rem 1rem 1rem}
+#decision .ss-pair-file :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+#decision .ss-pair-file a{color:#005e58;text-underline-offset:.23em;font-weight:700}
+#decision .ss-pair-file p,#decision #ssd-pair-intro{font-size:.96rem;line-height:1.66;margin-bottom:.68rem;overflow-wrap:anywhere}
+#decision #ssd-pair-intro{margin:.55rem 0;padding:.56rem .85rem;background:#eef6f5;border-inline-start:3px solid #00796d}
+#decision :is(#ssd-pair-preview,#ssd-pair-file)[hidden],#decision .ss-pair-notice:empty{display:none!important}
+#decision .ss-pair-file label{display:block;line-height:1.6;margin-block:.7rem .35rem;color:#14314a;font-weight:700}
+#decision #ssd-pair-paste{box-sizing:border-box;display:block;width:100%;max-width:100%;min-height:6.5rem;padding:.55rem;line-height:1.5;font:inherit;color:#0b324c;background:#fff;border:1px solid #547387;border-radius:.42rem;margin-block-end:.55rem;resize:vertical}
+#decision #ssd-pair-paste[aria-invalid=true]{border:2px solid #912035}
+#decision .ss-pair-notice{margin-top:.75rem;font-weight:700}
+#decision .ss-pair-notice[data-issue]{color:#912035}
+#decision .ss-file-offer{padding-block:.55rem .2rem;border-top:1px solid #bbd3d9;line-height:1.6;overflow-wrap:anywhere}
+#decision .ss-file-offer bdi{white-space:normal;overflow-wrap:anywhere}
+#decision .ss-file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.8rem),1fr));gap:10px 20px;margin:10px 0}
+#decision .ss-file-offer dl{margin-top:8px;margin-bottom:0;display:block}
+#decision .ss-file-offer :is(dt,dd){margin:0;padding:0;font-size:.94rem;line-height:1.62}
+#decision .ss-file-offer dd{font-weight:700;font-variant-numeric:tabular-nums}
+#decision .ss-file-offer dl>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 .8rem;padding:2px 0}
+#decision .ss-file-offer dl>div:nth-child(3){padding-top:5px;margin-top:3px;border-top:1px solid #ccdddd}
+#decision #ssd-apply-pair {background:#00675e;color:white;border-color:#00675e}
+#decision #ssd-apply-pair:is(:hover,:focus-visible){background:#102f50}
+#decision #ssd-live .ss-lead{text-wrap:balance}
+#decision legend .ss-supplier-id{font-weight:500;color:#174359;white-space:normal;overflow-wrap:anywhere;max-width:100%;font-size:.93rem}
+#decision .ss-cols fieldset legend{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#decision .ss-pair-original{margin-bottom:1rem;border-bottom:1px solid #bbd3d9}
+@media print{#decision :is(#ssd-pair,#ssd-pair-intro){display:none!important}}

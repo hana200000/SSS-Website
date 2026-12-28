@@ -1,0 +1,55 @@
+/* Leave room for the first task, including on a short phone or at 200% text size. */
+@media screen{
+ html:root{--head6:5rem}
+ /* Root scroll padding already covers the real header and a reading gap.
+    Keep a small margin for field focus, including when the header scrolls away. */
+ html body #main :is(#guide,#compare,#tools,#quick-start,#explore,#archive-rest,.c13-picker,.c13-case,.sv13-case,.pb13,.pb13-entry,.pathways13 details),
+ html body #main.sp :is(section,article,details,div,h2,h3,form,fieldset)[id],
+ html body #main .sp-main [id][tabindex],
+ html body #main #tools .st-output{scroll-margin-block-start:0}
+ html body #main.sp :is(input,select,textarea,button,summary,a),
+ html body #main :is(.c13-field,.sp-main,.library,#inquiry) :is(input,select,textarea,button,summary,a){scroll-margin-block-start:.65rem}
+ html body > header .navrow{min-height:var(--head6)}
+ html body > header .navrow .brand{max-width:11.5rem}
+ /* A pending picture swap may still expose the previous SVG's natural size. */
+ html body .mark8 img{aspect-ratio:1516/472;object-fit:contain}
+ html body > header .navrow .actions .btn.small{border-radius:.56rem}
+ /* Leave room to read a whole wrapped link when a browser scrolls just
+    enough to reveal the middle of the next keyboard target. */
+ html body #nav .drop6 a{scroll-margin-block:min(19svh,5.5rem)}
+ html body > header .navrow :is(a,button,summary):focus-visible,html body :is(a,button,input,select,textarea,summary):focus-visible{outline-offset:3px}
+ html body #decision:lang(ar) input:not([type=checkbox]):not([type=radio]):not([type=range]),html body #tools input.st-control:lang(ar):not([type=checkbox]):not([type=range]){min-height:3.5rem;line-height:1.8;padding-block:.45rem}
+}
+@media screen and (max-width:66em){
+ html:root{--head6:4.45rem}
+ html body > header .navrow .brand{max-width:9.35rem}
+}
+/* Size the row using the current text size before the JS menu reorders
+   controls. A media query alone only sees the default font size. */
+@media screen{
+ html.nav-ready body>header>.navrow{container:sphere-header / inline-size}
+}
+@container sphere-header (width < 56rem){
+ html.nav-ready body header>.navrow:not(.fit13) #nav:not(.show):not(:focus-within){display:none}
+ html.nav-ready body header>.navrow .actions .menu{display:grid!important;place-items:center;border-radius:50%}
+}
+@container sphere-header (width < 35rem){
+ html.nav-ready body header>.navrow .actions{gap:0;margin:0}
+ html.nav-ready body header>.navrow .actions .btn.small{display:none}
+ html.nav-ready body header>.navrow .actions .language{padding-inline:4px;margin:0}
+ html.nav-ready body header>.navrow .actions .language:before{display:none}
+ html.nav-ready body header>.navrow .actions :is(#find-open,#saved-open,.menu){width:44px;height:48px;min-height:44px;margin:0}
+ html.nav-ready body header>.navrow .actions :is(#find-open,#saved-open,.menu) .ic{width:min(1.62rem,26px);height:min(1.62rem,26px)}
+}
+@media screen and (max-width:28em){
+ html.nav-ready body header>.navrow.wrap{width:calc(100% - 28px);gap:6px}
+}
+@media screen and (max-width:359px){
+ html body .mark8 img{aspect-ratio:1}
+}
+@media screen and (max-width:340px){
+ html.nav-ready body header>.navrow.wrap{width:calc(100% - 12px)}
+}
+@media screen and (max-height:29em){
+ html:root{--head6:4.1rem}
+}

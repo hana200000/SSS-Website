@@ -1,0 +1,64 @@
+/* Let the task come before routes to adjacent resources. */
+@media screen{
+html body[data-page="toolkit"] .sk-head{background:linear-gradient(112deg,#eef7f5,#f6fafb);padding-block:clamp(1.4rem,2.35vw,2.6rem)}
+html body #sk-directory .sk-lead h1,html body[data-page="library"] .mast h1{font-size:clamp(2.25rem,4vw,4rem);letter-spacing:-.037em}
+html body #sk-directory .sk-lead h1:lang(ar),html body[data-page="library"] .mast h1:lang(ar){font-size:clamp(1.9rem,3.45vw,3.35rem);letter-spacing:0;line-height:1.55}
+html body #sk-directory .sk-lead{margin-block:.94rem .5rem}
+html body #sk-directory #sk-controls{margin-top:.55rem}
+html body #sk-directory .ux-launch,html body .library .ux-launch{justify-content:flex-start;gap:.45rem 1.35rem;padding:.1rem 0 .45rem;background:none;align-items:center}
+html body .library .ux-launch{padding-block:0 .15rem}
+html body .library .filters.js{margin-top:1rem}
+html body #sk-directory .ux-launch a,html body .library .ux-launch a{color:#075f59;gap:.48rem;font-size:.94rem;line-height:1.55}
+html body #sk-directory .ux-launch a svg,html body .library .ux-launch a svg{height:1.12rem;width:1.12rem;flex:0 0 auto}
+html body #sk-directory .ux-launch .ux-next,html body .library .ux-launch .ux-next{width:1rem;height:1rem}
+html body #sk-directory .sk-box{background:#fff;border:1px solid #6b918e;border-radius:.75rem;box-shadow:0 3px 12px #013c4708}
+html body #sk-directory .sk-row button{border-radius:2rem;padding-inline:1rem}
+html body #sk-directory .sk-row button[aria-pressed=true]{background:#075f59;color:white;box-shadow:none}
+html body #sk-directory .sk-option a.qcard{border-radius:14px;box-shadow:none;border:1px solid #cbdcdd;padding:1.4rem}
+html body #sk-directory .sk-option a.qcard:is(:focus-visible,:hover){border-color:#067466;background:#f6fcf9}
+html body #sk-directory .sk-option .sk-type{color:#09675c}
+html body .library.wrap{padding-block-start:1.25rem}
+html body[data-page="library"] .mast,html body[data-page="playbooks"] .mast,html body[data-page="academy"] .mast{padding-block:clamp(2.25rem,3.4vw,3.5rem)}
+html body .library .filters label{line-height:1.5}
+html body .library .filters :is(input,select){border-radius:.65rem;border-color:#7c989e;min-height:50px;background-color:white}
+html body[data-page="contact"] .contact{padding-block-start:clamp(2rem,4vw,4rem);gap:clamp(1.25rem,4vw,4rem)}
+html body[data-page="contact"] .contact :is(input,select,textarea){border-radius:9px}
+html body[data-page="contact"] .contact aside{border-radius:16px;border:1px solid #d2e3e2;background:#f1f8f6}
+html body[data-page="contact"] .contact aside h2{color:#0a3845}
+html body[data-page="services"] .atlas5{padding-block:clamp(2rem,4vw,4rem)}
+html body[data-page="services"] .svc-section{padding-block:clamp(2rem,4vw,4.5rem)}
+html body[data-page="services"] .svc-section .s-card5{border-radius:1rem}
+html body[data-page="about"] .cv-mast{background:linear-gradient(110deg,#f5f9f9,#e4f2ee)}
+html body[data-page="about"] .cv .cv-index{background:#f1f8f6;border-block-end:1px solid #ccdfde}
+html body[data-page="about"] .cv .cv-index a{color:#005f56;font-weight:bold}
+html body[data-page="about"] .cv .cv-section{padding-block:clamp(2.6rem,5.1vw,5rem)}
+html body[data-page="about"] .cv .cv-position{line-height:1.55}
+html body[data-page="about"] .cv .cv-position:lang(ar){line-height:1.85}
+html body[data-page="about"] .cv .cv-portrait{isolation:isolate}
+html body[data-page="about"] .cv .cv-btn{border-radius:.6rem}
+html body[data-page="decision"] .v3-section,html body[data-page="ai"] .sp-width{padding-block-start:clamp(1.5rem,2.5vw,2.6rem)}
+html body[data-page="ai"] .ai-work .ai-editor,html body[data-page="ai"] .ai-work .ai-result{border-radius:1.1rem}
+html body[data-page="dashboard"] #ux .ux-kpi h2{font-size:1rem}
+html body[data-page="dashboard"] #ux .ux-kpi small{font-size:.8rem}
+html body[data-page="excellence"] #ux .ux-dark{padding:clamp(1.6rem,3vw,2.7rem);border-radius:1.2rem}
+html body[data-page="excellence"] #ux .ux-orbit{width:30%}
+html body[data-page="excellence"] #ux .ux-card{min-height:17.6rem}
+@media(max-width:44rem){
+html body #sk-directory .ux-launch,html body .library .ux-launch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+html body #sk-directory .ux-launch a,html body .library .ux-launch a{border:1px solid #ccdfdf;background:#fff;padding:.52rem;border-radius:.65rem;font-size:.86rem;justify-content:flex-start}
+html body #sk-directory .ux-launch .ux-next,html body .library .ux-launch .ux-next{display:none}
+html body #sk-directory .sk-row button{padding-inline:.76rem}
+html body #sk-directory .sk-option a.qcard{padding:1.25rem}
+html body[data-page="about"] .cv .cv-top{padding-block:1.65rem}
+html body[data-page="about"] .cv .cv-position{margin-top:.75rem}
+html body[data-page="about"] .cv .cv-action{gap:.65rem}
+html body[data-page="about"] .cv .cv-index .cv-wrap{gap:.3rem .85rem;flex-wrap:wrap;padding-block:.5rem}
+html body[data-page="excellence"] #ux .ux-orbit{width:85%}
+html body[data-page="excellence"] #ux .ux-card{min-height:0}
+html body[data-page="excellence"] #ux .ux-dark{padding:1.35rem}
+html body[data-page="excellence"] #ux .ux-cap{letter-spacing:.04em}
+html body[data-page="excellence"] #ux .ux-cap:lang(ar){letter-spacing:0}
+html body[data-page="excellence"] #ux .ux-dark h1{font-size:clamp(1.8rem,8vw,2.6rem)}
+html body[data-page="dashboard"] #ux .ux-kpi h2{font-size:.91rem}
+}
+}

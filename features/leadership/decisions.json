@@ -1,0 +1,146 @@
+[
+  {
+    "url": "fieldnotes/renewal",
+    "terms": "renew renewal extend expiry notice repairs maintenance SLA reopening reopened تجديد تمديد إشعار انتهاء صيانة إصلاح نجدد",
+    "en": [
+      "Contract renewal",
+      "Count repeat faults after closure and check the notice deadline before comparing prices.",
+      "How long did repairs last, and what would switching cost?",
+      "Review the renewal case"
+    ],
+    "ar": [
+      "تجديد العقد",
+      "احسب الأعطال المتكررة بعد الإغلاق وتحقق من مهلة الإشعار قبل مقارنة الأسعار.",
+      "كم صمد الإصلاح؟ وكم سيكلّف تغيير المتعهد؟",
+      "راجع حالة التجديد"
+    ]
+  },
+  {
+    "url": "fieldnotes/savings",
+    "terms": "saved savings save finance benefit baseline reduction avoidance discount وفر وفورات توفير وفرنا خصم ميزانية تجنب مالية خفض",
+    "en": [
+      "Savings review",
+      "Compare the same volumes and scope. Take implementation costs out of the price effect before claiming a net benefit.",
+      "Can Finance trace the difference to approved records?",
+      "Reconcile the savings"
+    ],
+    "ar": [
+      "مراجعة الوفورات",
+      "قارن الكميات والنطاق نفسيهما. اخصم تكاليف التنفيذ من أثر السعر قبل الإبلاغ عن صافي الوفر.",
+      "هل تستطيع المالية تتبّع الفرق في السجلات المعتمدة؟",
+      "طابق الوفورات"
+    ]
+  },
+  {
+    "url": "fieldnotes/supplier-risk",
+    "terms": "disruption risk outage stock inventory backup alternative shortage resilience fail supply chain مخاطر مخزون بديل تعطل انقطاع استمرارية سلسلة إمداد نقص",
+    "en": [
+      "Supplier continuity",
+      "Map the warehouses, factories and transport routes that both suppliers depend on.",
+      "How many usable units can each reserve independently?",
+      "Test the backup supply"
+    ],
+    "ar": [
+      "استمرارية التوريد",
+      "حدّد المستودعات والمصانع ومسارات النقل المشتركة بين المورّدَين.",
+      "كم وحدة صالحة يمكن لكل مورد حجزها بشكل مستقل؟",
+      "اختبر التوريد البديل"
+    ]
+  },
+  {
+    "url": "gcc",
+    "terms": "tender tenders public gcc gulf government etimad saudi oman dubai qatar kuwait bahrain uae منافسة مناقصة حكومة حكومية اعتماد خليج قطر بحرين كويت عمان إمارات دبي سعودية",
+    "en": [
+      "Public tenders",
+      "Choose the buyer’s jurisdiction and check procurement portal coverage.",
+      "What does the current notice require for this bid?",
+      "Find official portals"
+    ],
+    "ar": [
+      "المنافسات الحكومية",
+      "حدّد دولة الجهة ونطاق البوابة التي تستخدمها.",
+      "ما متطلبات الإعلان الحالي لهذه المنافسة؟",
+      "اعثر على البوابات الرسمية"
+    ]
+  },
+  {
+    "url": "invoice",
+    "terms": "invoice invoiced invoices payable billed receipt overcharge payment فاتورة فواتير دفع سداد استلام",
+    "en": [
+      "Invoice review",
+      "Match one line to the purchase order, accepted receipts and prior invoices.",
+      "Are the units and remaining quantities consistent?",
+      "Check invoice lines"
+    ],
+    "ar": [
+      "مراجعة الفاتورة",
+      "طابق بندًا مع أمر الشراء والاستلام المقبول والفواتير السابقة.",
+      "هل تتسق الوحدات والكميات المتبقية؟",
+      "راجع بنود الفاتورة"
+    ]
+  },
+  {
+    "url": "decision",
+    "terms": "compare comparison quote quotes offers offer bid bids price pricing evaluation evaluate select choose tendering cost بين مقارنة قارن أسعار سعر عروض عرض تقييم اختيار ترسية مفاضلة",
+    "en": [
+      "Offer comparison",
+      "First confirm mandatory requirements. Compare like-for-like delivered cost on the same tax basis.",
+      "Which assumption could reverse the order of the offers?",
+      "Compare offers"
+    ],
+    "ar": [
+      "مقارنة العروض",
+      "تحقق أولًا من المتطلبات الإلزامية وقارن التكلفة حتى التسليم على أساس ضريبي موحّد.",
+      "أي افتراض قد يغيّر ترتيب العروض؟",
+      "قارن العروض"
+    ]
+  },
+  {
+    "url": "dashboard",
+    "terms": "spend performance kpi otif dashboard coverage late delivery metrics إنفاق مصروفات أداء مؤشر مؤشرات تغطية تأخير تسليم لوحة",
+    "en": [
+      "Performance review",
+      "Choose the reporting period and check missing orders before reading rates.",
+      "Do all measures use the right population and denominator?",
+      "Explore the dashboard"
+    ],
+    "ar": [
+      "مراجعة الأداء",
+      "حدّد فترة التقرير وراجع الأوامر الناقصة قبل تفسير النسب.",
+      "هل يستند كل مقياس إلى المجتمع والمقام المناسبين؟",
+      "استكشف لوحة الأداء"
+    ]
+  },
+  {
+    "url": "procurement-index",
+    "terms": "maturity capability monthly team excellence improve practice practices نضج فريق تميز تحسين تطوير شهري",
+    "en": [
+      "Monthly team review",
+      "Bring a recent record for each practice. Keep the same team and scope next month.",
+      "Which gap can the team close with evidence in 90 days?",
+      "Score six practices"
+    ],
+    "ar": [
+      "المراجعة الشهرية",
+      "جهّز سجلًا حديثًا لكل ممارسة وثبّت الفريق والنطاق للشهر المقبل.",
+      "أي فجوة يمكن سدّها وتوثيقها خلال ٩٠ يومًا؟",
+      "قيّم ست ممارسات"
+    ]
+  },
+  {
+    "url": "ai",
+    "terms": "ai prompt prompts copilot chatgpt artificial intelligence llm summarize تلخيص لخص ذكاء اصطناعي برومبت أوامر",
+    "en": [
+      "AI assistance",
+      "Use a fictional example and specify the evidence needed for each output.",
+      "Who will verify the draft and approve the decision?",
+      "Prepare a prompt"
+    ],
+    "ar": [
+      "الاستعانة بالذكاء الاصطناعي",
+      "استخدم مثالًا افتراضيًا وحدّد الأدلة اللازمة لكل مخرج.",
+      "من يراجع المسودة ويعتمد القرار؟",
+      "جهّز أمرًا"
+    ]
+  }
+]

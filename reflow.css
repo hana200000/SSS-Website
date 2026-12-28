@@ -1,0 +1,104 @@
+/* A large preferred text size leaves less space than a viewport breakpoint
+   suggests. Match the available line length, including text-only zoom. */
+@media screen {
+  main#main{container:ss-page / inline-size}
+  @container ss-page (max-width:62rem) {
+    #pa .pa-layout{grid-template-columns:minmax(0,1fr)}
+    #pa .pa-panel{position:static}
+    .sp-plan #sp-form{grid-template-columns:minmax(0,1fr)}
+  }
+  @container ss-page (max-width:42rem) {
+    #pa .pa-check{grid-template-columns:minmax(0,1fr);gap:.65rem}
+    #pa .pa-check select{max-width:100%}
+    #dl .dl-unit .dl-suppliers,#dl .dl-unit .dl-breakdown,#dl .dl-shared{grid-template-columns:minmax(0,1fr)}
+    #dl .dl-unit .dl-field{display:flex;flex-direction:column;align-items:stretch;gap:.35rem}
+    #dl .dl-field :is(input,select){max-inline-size:100%}
+    #learning13 .lprocess{grid-template-columns:minmax(0,1fr)}
+  }
+  /* Mirror the compact salary table when larger text leaves as little width
+     as a phone. Keep the original column headers for assistive technology. */
+  @container ss-page (max-width:37rem) {
+    .cr-table,.cr-table tbody,.cr-table caption{display:block;width:100%}
+    .cr-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .cr-table tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.85rem;border:1px solid var(--cr-bound);border-radius:.6rem;background:white}
+    .cr-table tbody th:first-child{width:auto;padding-block:.85rem;grid-column:1/-1}
+    .cr-table tbody tr td{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.4rem;white-space:normal;border:0;font-size:1rem;padding:.85rem .25rem;text-align:center;min-width:0}
+    .cr-table td>span{display:block;font-size:.84rem;font-weight:500;color:var(--copy)}
+    .cr-table td>bdi{font-weight:700;white-space:nowrap}
+  }
+  @container ss-page (max-width:27rem) {
+    #sp-form .sp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #sp-form .sp-head{display:none}
+    #sp-form .sp-row>:first-child{grid-column:1/-1}
+    #sp-form .sp-row .sp-field label{position:static;clip-path:none;width:auto;height:auto;overflow:visible;line-height:1.6}
+    #worksheet #calc label{grid-template-columns:minmax(0,1fr);gap:.35rem}
+    #worksheet #calc input{width:100%;min-width:0}
+    .wrap .cr-table tbody tr td{white-space:normal}
+  }
+  @container ss-page (max-width:18rem) {
+    #main .wrap{width:92%;max-width:92%}
+    .wrap .btn{max-width:100%;padding-inline:.45rem}
+    #main #quick-start .wrap{grid-template-columns:minmax(0,1fr)}
+    #main #quick-start .wrap a{border-inline-start:0}
+    .control .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+    #main .credit6{flex-direction:column;align-items:start;padding:.6rem;gap:.7rem}
+    #main .credit6 .medal{width:2.4rem;height:2.4rem}
+    #main .svc-grid .s-card5{grid-template-columns:minmax(0,1fr)}
+    #main :is(.term5>div,.service6>div,.contact>aside,.shorts7 li,.cr-job,.lpanels article){padding-inline:.5rem}
+    .toolnav .wrap{grid-template-columns:minmax(0,1fr)}
+    .toolnav .wrap a{grid-column:1;grid-row:auto;justify-self:start;text-align:start}
+    .wrap .qc{grid-template-columns:minmax(0,1fr)}
+    .kit-shell .qcard{display:flex;flex-direction:column;gap:.5rem}
+    .kit-shell .qcard .qc-img{display:none}
+    .kit-shell .drill5{grid-template-columns:minmax(0,1fr)}
+    .kit-shell .file-mark{flex-wrap:wrap;gap:.4rem}
+    .kit-shell .kit-foot{gap:.75rem}
+    .kit-shell .kit-foot a.btn{display:block;text-align:center}
+    .kit-shell .kit-foot a.btn svg{display:none}
+    .wrap :is(.qcard,.tpl,.drill5,.kit-foot,.journey,.svc-start,.ac-case,.cr-box,.sample.calc,.sp-scenario,.sp-card){padding-inline:.55rem}
+    .wrap .svc-start .btn{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem}
+    .wrap .cr-table tbody tr{grid-template-columns:minmax(0,1fr)}
+    .wrap .cr-table tbody tr td{flex-flow:row wrap;text-align:start;align-items:baseline;padding:.5rem;gap:.3rem}
+    .wrap .cr-table td>bdi{white-space:nowrap}
+    #sp-form .sp-row{grid-template-columns:minmax(0,1fr)}
+    #sp-form .sp-glance{position:static;flex-wrap:wrap;gap:.4rem 1rem;padding-inline:.55rem}
+    #sp-method{padding-inline:.4rem}
+    #sp-method ol{padding-inline-start:1.2rem}
+    #sp-method li{padding-inline:0}
+    #sp-result dl>div{flex-wrap:wrap;gap:.2rem .5rem}
+    #sp-result dl dd{margin:0}
+    #pa .pa-group summary{flex-wrap:wrap;gap:.4rem;padding-inline:.5rem}
+    #pa .pa-group summary .pa-name{flex:1 0 100%;min-width:0}
+    #pa :is(.pa-items,.pa-panel,.pa-check){padding-inline:.4rem}
+    #ac-practice :is(.ac-scene,.ac-path){padding-inline:.4rem}
+    #ac-practice .ac-case fieldset label{padding-inline:.4rem;gap:.35rem;flex-wrap:wrap}
+    #ac-practice .ac-case fieldset label span{min-width:min(100%,6rem)}
+    .sv13 .sv13-directory summary{grid-template-columns:minmax(0,1fr) auto;gap:.3rem}
+    .sv13 .sv13-directory summary .sv13-order{grid-column:1/-1}
+    .wrap .termline,.wrap .pb13-controls{grid-template-columns:minmax(0,1fr);gap:.6rem;padding-inline:.45rem}
+    .wrap .termline label,.wrap .pb13-controls label{grid-column:1}
+    #learning13 .lprocess nav ol{grid-template-columns:minmax(0,1fr)}
+    #learning13 .lprocess nav a{flex-wrap:wrap}
+    #learning13 :is(.lfoldbody,#lfreight,.lplay){padding-inline:.35rem}
+    #learning13 .lpresets{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+    #learning13 .lpresets button{padding-inline:.45rem}
+    #tools :is(.st-panel,.st-summary,.st-contact,.st-shell,.st-control),#tools .st-summary button{padding-inline:.4rem}
+    #tools .st-summary :is(a,button){max-width:100%;flex-wrap:wrap}
+    main.sp .ai-frames>div{grid-template-columns:minmax(0,1fr)}
+    main.sp .au-tools{flex-wrap:wrap;gap:.5rem}
+  }
+}
+
+/* In every locale reserve enough space for both text and the native arrow. */
+@media screen and (max-width:35rem){
+  #main .library .filters:not(:has(label:nth-of-type(4)[hidden])){grid-template-columns:minmax(0,1fr)}
+  #main .library .filters:not(:has(label:nth-of-type(4)[hidden])) .find{grid-column:1/-1}
+  #main .filter7 label:has(#lang7){flex-basis:12.5rem}
+}
+@media screen and (min-width:63.01rem){
+  #main .rr-fields{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+  #main .rr-fields>label:first-child{grid-column:1/-1}
+}
+@media screen and (min-width:73.01rem){
+  #main .pb13-controls{grid-template-columns:minmax(0,1.15fr) minmax(0,1.45fr) minmax(0,.84fr) minmax(0,1.25fr) minmax(0,1fr);align-items:end}
+}

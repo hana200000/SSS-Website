@@ -1,0 +1,32 @@
+html body .sp-plan #sp-form[hidden]{display:none!important}
+#staffing-direct{margin-block:0 1rem}
+#staffing-direct a{display:inline-flex;align-items:center;min-block-size:44px;line-height:1.75;color:#00584e;text-decoration:underline;text-underline-offset:.22em;font-weight:700}
+@media screen and (scripting:enabled){#staffing-direct{min-block-size:65vh}}
+/* Keep the staffing summary clear of the navigation when both are sticky.
+   The existing small container and short screen rules can still unpin it. */
+@media screen and (max-width:53em) and (min-height:36em){
+  #sp-form .sp-glance{top:calc(var(--head6, 4.45rem) + .45rem)}
+}
+/* Keep keyboard focus clear of both edges of the screen.
+   Express the clearance in the reader's text size on the scroll root. */
+@media screen{
+  html:root:has(#sp-form:focus-within){
+    scroll-padding-block-end:min(3.5em, 13svh)
+  }
+}
+@media screen and (height > 29em){
+  html:root:has(#sp-form:focus-within){
+    scroll-padding-block-start:6em
+  }
+}
+@media screen and (max-width:53em) and (min-height:36em){
+  html:root:has(#sp-form .sp-main :focus:not(#sp-preview-action)){
+    scroll-padding-block-start:calc(4.45em + min(7.4em, 30svh))
+  }
+}
+/* The result actions can receive focus just below the top of the page. */
+@media screen and (height > 29em){
+  html:root:has(#sp-result :focus){
+    scroll-padding-block-start:calc(4.45em + min(3.55em, 18svh))
+  }
+}

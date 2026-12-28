@@ -1,0 +1,94 @@
+/* Keep the native lists usable when text grows before the script has run.
+   Use the space available to the labels at the reader's own text size. */
+@media screen and (width > 66em) {
+  html:root:not(.nav-ready) body[data-page] > header { position: relative; inset: auto }
+  html:not(.nav-ready) body > header > .navrow {
+    container: sphere-start / inline-size; flex-wrap: wrap; row-gap: 0
+  }
+}
+@container sphere-start (width < 64rem) {
+  html:not(.nav-ready) body > header > .navrow #nav { gap: .55rem }
+  html:not(.nav-ready) body > header > .navrow .brand { max-width: 8.4rem }
+}
+@container sphere-start (width < 56rem) {
+  html:not(.nav-ready) body > header > .navrow .actions .btn.small { display: none }
+  html:not(.nav-ready) body > header > .navrow #nav {
+    order: 3; flex-basis: 100%; display: grid; align-items: start; position: static;
+    grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 1rem; padding-bottom: .55rem
+  }
+  html:not(.nav-ready) body > header #nav :is(.drop6 summary,a.compact) {
+    display: flex!important; justify-content: space-between; min-height: 2.65rem; line-height: 1.5;
+    border-bottom: 1px solid var(--line); font-size: .96rem; overflow-wrap: normal
+  }
+  html:not(.nav-ready) body > header #nav .drop6 > div {
+    position: static; min-width: 0; max-height: none; overflow: visible;
+    padding: .16rem; margin: .3rem 0; box-shadow: none; border-radius: .45rem
+  }
+  html:not(.nav-ready) body > header #nav .drop6 a {
+    padding: .45rem; gap: .4rem; overflow-wrap: anywhere
+  }
+  html:not(.nav-ready) body > header #nav .drop6 a .ic { flex: none }
+}
+@container sphere-start (width < 46rem) {
+  html:not(.nav-ready) body > header #nav .drop6 a .ic { display: none }
+}
+@container sphere-start (width < 32rem) {
+  html:not(.nav-ready) body > header > .navrow #nav { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+/* At very large browser text settings the reserved controls must fit the row. */
+@media screen and (max-width: 23em) and (scripting: enabled) {
+  html:not(.nav-ready) body > header > .navrow.wrap {
+    width: calc(100% - 20px); gap: 4px; container: sphere-small / inline-size
+  }
+}
+@container sphere-small (width < 13.5rem) {
+  html:not(.nav-ready) body > header .navrow .actions { gap: 0 }
+  html:not(.nav-ready) body > header .navrow .actions :is(#find-open,.fallback6) {
+    width: 44px; height: 48px; min-height: 44px
+  }
+  html:not(.nav-ready) body > header .navrow .actions .language { padding-inline: 4px; margin: 0 }
+  html:not(.nav-ready) body > header .navrow .actions .language:before { display: none }
+  html:not(.nav-ready) body > header .navrow .actions .fallback6 .ic { width: 26px; height: 26px }
+}
+/* Keep full-size navigation labels and controls when there is just enough
+   room for the desktop row. Use compact spacing before reducing the mark. */
+@media screen and (width > 66em) {
+ @container sphere-header (56rem <= width < 69rem) {
+  html.nav-ready body > header .navrow .brand { max-width: clamp(8.25rem,calc(25cqi - 5.75rem),11.5rem) }
+  html.nav-ready body > header .navrow #nav:not(.show) { gap: .55rem }
+  html.nav-ready body > header .navrow #nav:not(.show) .drop6 summary {
+    white-space: nowrap; overflow-wrap: normal; gap: .24rem
+  }
+  html.nav-ready body > header .navrow .actions .btn.small { padding-inline: .8rem; margin-inline-start: .45rem }
+  html.nav-ready body > header .navrow .actions .language { padding-inline: .65rem .35rem; margin-inline-start: .25rem }
+ }
+}
+/* Use the width of the phone menu when scripting is off. */
+@media screen and (max-width: 66em) and (scripting: none) {
+  html:root:not(.nav-ready) body[data-page] > header { position: relative; inset: auto }
+  html:not(.nav-ready) body > header #nav :is(summary,a) { scroll-margin-block: min(32svh,6.5rem) }
+  html:not(.nav-ready) body > header .navrow { container: sphere-native / inline-size }
+  html:not(.nav-ready) body > header #nav { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; overflow: visible; box-shadow: none; gap: 0 .65rem }
+  html:not(.nav-ready) body > header #nav .drop6 > div { min-width: 0; max-height: none; overflow: visible }
+}
+@container sphere-native (width < 24rem) {
+  html:not(.nav-ready) body > header #nav .drop6 a { padding-inline: .22rem; gap: .28rem; overflow-wrap: anywhere }
+  html:not(.nav-ready) body > header #nav .drop6 a .ic { display: none }
+}
+@container sphere-native (width < 15.25rem) {
+  html:not(.nav-ready) body > header #nav { grid-template-columns: minmax(0, 1fr); padding-block: .16rem .4rem }
+  html:not(.nav-ready) body > header #nav :is(.drop6 summary,a.compact) {
+    min-height: max(44px,2.05rem); line-height: 1.4; padding-block: .2rem; overflow-wrap: anywhere
+  }
+}
+
+/* The sticky header follows the reader's font setting. Use em on the
+   scroll root so a text increase also enlarges the space above a target.
+   Match the 5rem and 4.45rem header sizes in frame.css plus one line gap.
+   The short-screen and pre-menu headers scroll with the page. */
+@media screen and (height > 29em) {
+  html:root.nav-ready { scroll-padding-block-start: 6em }
+}
+@media screen and (height > 29em) and (max-width: 66em) {
+  html:root.nav-ready { scroll-padding-block-start: 5.45em }
+}

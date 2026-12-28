@@ -1,0 +1,92 @@
+/* Before deferred controls are wired, keep their natural space and keep them
+   out of the tab order. Leave the static alternatives alone without scripting. */
+@media screen and (scripting: enabled) {
+  html:not(.ready) main :is(.filters, .phase, .filter7, .byline .print, .dl-strip button).js {
+    display: flex !important;
+    visibility: hidden;
+  }
+  html:not(.ready) main :is(#inquiry, #searchnote, #tpl-count, .dl-start > div).js {
+    display: block !important;
+    visibility: hidden;
+  }
+  html:not(.ready) main .termline.js {
+    display: grid !important;
+    visibility: hidden;
+  }
+  .termset #term-count:empty {min-block-size: 1lh}
+  #cr-controls[hidden], .pb13-tools[hidden] {
+    display: block !important;
+    visibility: hidden;
+  }
+  #cr-compare-link[hidden], .c13-picker[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+  .rr-fields[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+  .sv13:not(.sv13-ready) .sv13-directory > .sv13-enhance {
+    display: block;
+    visibility: hidden;
+  }
+  #ac-practice:not(.ac-ready) .ac-grid {display: grid}
+  #ac-practice:not(.ac-ready) .ac-paths {display: grid; visibility: hidden}
+  #ac-practice:not(.ac-ready) .ac-sidebar {display: block; visibility: hidden}
+  #ac-practice:not(.ac-ready) .ac-sidebar .ac-action {display: flex; visibility: hidden}
+  /* Do not let the manual or footer flash before a full-height tool. */
+  #tools:empty {min-block-size: 100vh; min-block-size: 100svh}
+  #sp-form[hidden]::before {content: ""; display: block; block-size: 65vh}
+  #sp-form[hidden] {display: grid !important; visibility: hidden}
+  #sp-form[hidden] > * {display: none}
+  #guide:has(.guide-grid[hidden]) .guide-basic {display: none}
+  #guide .guide-grid[hidden] {display: grid !important; visibility: hidden}
+}
+@media screen and (scripting: enabled) and (max-width: 52em) {
+  html:not(.ready) main .library .filters.js {display: grid !important}
+}
+@media screen and (scripting: enabled) and (max-width: 41rem) {
+  .rr-fields[hidden] #rr-choices {display: none}
+  .rr-fields[hidden] #rr-toggle {display: flex !important}
+}
+@media screen and (scripting: enabled) and (max-width: 54em) {
+  .sv13:not(.sv13-ready) .sv13-compact {display: block; visibility: hidden}
+  .sv13:not(.sv13-ready) .sv13-nav {display: none}
+}
+
+/* The covers use the same harbour scene as the opening page. Reuse its
+   portrait source on narrow devices. Retain the desktop WebP fallback. */
+@media screen and (max-width: 48em) {
+  body .rr .rr-banner::before, body .shelf7::before {
+    --view13: url('/assets/pavilion-mobile.webp');
+    background-position: 93% 70%;
+    opacity: .33;
+  }
+  @supports (background-image: image-set(url('/assets/harbor-mobile.avif') type("image/avif"))) {
+    body .rr .rr-banner::before, body .shelf7::before {
+      --view13: image-set(url('/assets/harbor-mobile.avif') type("image/avif"),
+                         url('/assets/pavilion-mobile.webp') type("image/webp"));
+    }
+  }
+}
+/* Use the existing small decorative images under the masthead tint. */
+@media screen and (max-width: 36em) {
+  /* Keep the row count stable while the display and button fonts load. */
+  body .quay13 .wrap > div,
+  body .atlas5 .buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,9.6rem),1fr));
+    gap: .6rem;
+  }
+  body .atlas5 .buttons {grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+  body .quay13 .wrap > div a,
+  body .atlas5 .buttons a {padding-inline:.5rem;justify-content:center;text-align:center;text-wrap:balance}
+  body .ac-title .wrap h1:lang(en) {max-inline-size: 9em; text-wrap: balance}
+  body .mast {--banner: url('/assets/building-detail.webp')}
+  body:is([data-page="templates"],[data-page="lab"],[data-page="cases"],[data-page="toolkit"],
+          [data-page^="cases/"],[data-page="library"],[data-page="playbooks"]) .mast {
+    --banner: url('/assets/vessel-detail.webp');
+  }
+  .jacket7.supply7 {background-image: linear-gradient(125deg,#05263799,#10375adb),url('/assets/vessel-detail.webp')}
+  .jacket7.contracts7,.jacket7.technology7 {background-image: linear-gradient(145deg,#06384c9c,#0b3f52),url('/assets/building-detail.webp')}
+}

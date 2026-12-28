@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="EN_LANG" dir="TEXT_DIR">
+<meta charset="utf-8">
+<title>SHARE_TITLE</title>
+<style>
+@font-face{font-family:Sphere;src:url("SANS") format("woff2");font-weight:700}
+@font-face{font-family:Display;src:url("DISPLAY") format("woff2")}
+@font-face{font-family:Arabic;src:url("ARABIC") format("woff2");font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:#f7fbfb;color:#08274a;font:700 24px Sphere,Arabic,sans-serif}
+main{position:relative;width:1200px;height:630px;overflow:hidden;background:linear-gradient(126deg,#fff 0%,#f8fbfa 41%,#e2f5f3)}
+html[dir=rtl] main{background:linear-gradient(234deg,#fff 0%,#f8fbfa 41%,#e2f5f3)}
+header{position:absolute;inset-inline-start:65px;top:54px}
+header img{width:246px;height:auto;display:block}
+article{position:absolute;inset-inline-start:65px;top:155px;height:334px;width:634px;display:flex;flex-direction:column;justify-content:center}
+p{margin:0 0 18px;color:#006355;font-size:21px;text-transform:uppercase;letter-spacing:.115em;line-height:1.44;display:flex;align-items:center;gap:16px}
+p:before{content:"";width:45px;height:3px;background:#78a522}
+h1{margin:0;font:400 76px/1.077 Display,Georgia,serif;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:normal}
+html[lang=ar] h1{font:700 69px/1.48 Arabic,sans-serif;letter-spacing:0}
+html[lang=ar] p{font:700 25px/1.72 Arabic,sans-serif;letter-spacing:0;margin-bottom:10px}
+footer{position:absolute;inset-inline-start:66px;bottom:52px;color:#33506a;font-size:25px;display:flex;align-items:center;gap:24px}
+footer:after{content:"";height:1px;width:180px;background:#99bcbc}
+aside{position:absolute;inset-block:-1px;inset-inline-end:-1px;width:428px;background:#0b3455;isolation:isolate;border-start-start-radius:216px;border-end-start-radius:0;box-shadow:-13px 13px #94e0cc,-28px 28px #086053}
+[dir=rtl] aside{box-shadow:13px 13px #94e0cc,28px 28px #086053}
+aside img{height:100%;width:100%;display:block;object-fit:cover;object-position:FOCUS_POINT;border-radius:inherit}
+aside:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#09294700 60%,#051c4450);border-radius:inherit}
+</style>
+<main>
+<header><img src="BRAND" alt="Strategic Sourcing Sphere"></header>
+<article><p>SHARE_TYPE</p><h1>SHARE_TITLE</h1></article>
+<footer><bdi dir="ltr">ss-sphere.com</bdi></footer>
+<aside><img src="SCENE" alt=""></aside>
+</main></html>

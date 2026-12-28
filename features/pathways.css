@@ -1,0 +1,112 @@
+/* One visible route back and a keyboard-operated comparison of nearby tools. */
+body main#main .sf-methods{color:#0a2b3d;background:#fff;font-family:inherit;font-size:.96rem;font-weight:600;line-height:1.55;border-block:1px solid #d9e6e5;position:relative}
+body main#main .sf-methods>div{width:min(76rem,100% - clamp(2.7rem,12vw,13rem));margin:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:.42rem;position:relative}
+body main#main .sf-methods .sp-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin:0;min-height:2.875rem;font-size:.94rem}
+body main#main .sf-methods .sp-breadcrumb a{min-height:2.75rem;line-height:1.4;display:flex;align-items:center;padding-block:.3rem;font-weight:600;color:#006554;text-decoration:none}
+body main#main .sf-methods :is(.sp-breadcrumb a,summary):hover{text-decoration:underline;text-underline-offset:.24rem}
+body main#main .sf-methods .sp-breadcrumb span{color:#58707a}
+body main#main .sf-methods .sp-breadcrumb a:first-child{width:2rem;justify-content:center}
+body main#main .sf-methods details{position:static;border:0;background:transparent;margin:0;border-radius:0;padding:0}
+body main#main .sf-methods summary{
+ min-height:2.875rem;cursor:pointer;display:flex;gap:.9rem;align-items:center;justify-content:space-between;list-style:none;font:inherit;line-height:1.5;
+ color:#092b3c;background:#f1f7f5;border-radius:.55rem;padding:.45rem 1rem
+}
+body main#main .sf-methods summary::-webkit-details-marker{display:none}
+body main#main .sf-methods summary::after{content:"";display:block;width:9px;height:9px;border:0;border-inline-end:2px solid currentColor;border-block-end:2px solid currentColor;transform:translateY(-2px) rotate(45deg);flex:none}
+body main#main .sf-methods summary:lang(ar)::after{transform:translateY(-2px) rotate(-45deg)}
+body main#main .sf-methods details[open] summary{margin-inline-start:auto;width:max-content;max-width:100%;background:#092b3c;color:#fff}
+body main#main .sf-methods details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+body main#main .sf-methods details[open] summary:lang(ar)::after{transform:translateY(2px) rotate(135deg)}
+body main#main .sf-methods>div:has(details[open]){display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+body main#main .sf-methods>div:has(details[open]) .sp-breadcrumb{position:absolute;inset-block-start:.42rem;inset-inline-start:0;max-width:46%}
+body main#main .sf-methods .sf-alternatives{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14.5rem,100%),1fr));gap:.7rem;text-align:start;
+ padding:1rem 0;border:0;background:#fff
+}
+body main#main .sf-alternatives>:is(a,div){
+ display:flex;align-items:flex-start;flex-direction:column;gap:.55rem;color:#092a3b;
+ padding:1rem 1.12rem;border:1px solid #bcd4d3;border-radius:.7rem;font-weight:500;font-size:1rem;line-height:1.5;text-decoration:none
+}
+body main#main .sf-alternatives strong{font-size:1.06rem;font-weight:700;color:#006957}
+body main#main .sf-alternatives span{font-size:.935rem;color:#345165;line-height:1.57}
+body main#main .sf-alternatives :lang(ar) span{line-height:1.85}
+body main#main .sf-alternatives :is(b,svg){margin-top:auto;font-size:.89rem;color:#006957}
+body main#main .sf-alternatives :is(a:hover,[aria-current=page]){background:#f2f8f5;border-color:#197766}
+body main#main .sf-alternatives [aria-current=page]{box-shadow:inset 0 -3px 0 #006957}
+body main#main .sf-alternatives a:hover strong{text-decoration:underline;text-underline-offset:.23rem}
+html:lang(ar) #main :is(.sf-alternatives,.sf-next-task) svg.sf-next{transform:scaleX(-1)}
+body main#main .sf-next-task{
+ box-sizing:border-box;display:grid;align-items:center;grid-template-columns:1.44fr 1fr;gap:1.35rem 2.5rem;width:min(76rem,100% - clamp(2.7rem,12vw,13rem));
+ margin:clamp(2rem,4vw,4rem) auto;color:#fff;background:#082f3d;border-radius:1rem;padding:clamp(1.5rem,3.1vw,2.7rem)
+}
+body main#main .sp-width .sf-next-task{width:100%}
+body main#main .sf-next-task h2{margin:0;color:#fff;font-weight:650;font-family:inherit;font-size:clamp(1.36rem,1.9vw,1.76rem);line-height:1.44;letter-spacing:normal}
+body main#main .sf-next-task p{margin:.42rem 0;color:#e2f3ee;line-height:1.63;font-size:1rem;text-wrap:pretty}
+body main#main .sf-next-task p:lang(ar){line-height:1.9}
+body main#main .sf-next-task a{display:inline-flex;line-height:1.5;min-height:2.8rem;gap:.75rem;align-items:center;color:#c4f795;font-weight:700;font-size:1rem;text-decoration:underline;text-underline-offset:.23em}
+body main#main .sf-next-task a svg{flex:none}
+body main#main .sf-next-task>div+div{border-inline-start:1px solid #6d898f;padding-inline-start:clamp(1rem,2.8vw,2.5rem)}
+body main#main .sf-next-task>div+div a{color:#09313b;background:#c2f595;padding:.68rem 1.25rem;border-radius:.55rem;text-decoration:none}
+body main#main .sf-next-task>div+div p{font-size:.915rem}
+body main#main .sf-next-task a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+body main#main .sf-next-task a:hover{text-decoration-thickness:2px}
+body main#main .sf-next-task>div+div a:hover{background:white}
+@media screen{
+ body #main:has(>.sf-methods) .v3-section{padding-top:clamp(1.5rem,2.8vw,2.6rem)}
+ body #main:has(>.sf-methods) .v3-intro{margin-bottom:1.3rem}
+ body #main:has(>.sf-methods) .v3-intro h1{font-size:clamp(2.24rem,4.1vw,3.75rem);margin-top:0}
+ body #main:has(>.sf-methods) .v3-intro h1:lang(ar){font-size:clamp(2rem,3.5vw,3.25rem)}
+ body #main:has(>.sf-methods) .mast{padding-block:clamp(2rem,3.45vw,3.6rem)}
+ body #main:has(>.sf-methods) .mast .lead{max-width:min(50rem,67%)}
+ body #main:has(>.sf-methods) .mast h1{font-size:clamp(2.15rem,4vw,3.7rem);line-height:1.18;margin:.48rem 0 .72rem}
+ body #main:has(>.sf-methods) .mast h1:lang(ar){line-height:1.45;font-size:clamp(2rem,3.6vw,3.4rem)}
+ body #main.sp:has(>.sf-methods){padding-block-start:0}
+ body #main.sp>.sf-methods+.sp-width{padding-block-start:clamp(1.7rem,2.75vw,2.7rem)}
+ body #main.sp>.sf-methods+.sp-width .sp-head{margin-top:0}
+ body #main #decision .ss-head .ss-kicker{display:none}
+ body #main #decision .ss-head h2{font-size:clamp(1.35rem,2.1vw,1.85rem);margin:0}
+ body #main #decision .ss-desk{padding:clamp(1rem,2vw,1.68rem)}
+ body #main #decision .ss-head{align-items:center}
+ body #main #decision .ss-head .ss-action{min-height:44px}
+ body #main #decision .ss-desk>.ss-tools{margin-block:.73rem}
+}
+@media screen and (max-width:49em){
+ body main#main .sf-methods>div{width:calc(100% - 2.3rem);gap:.5rem}
+ body main#main .sf-methods .sp-breadcrumb span{display:none}
+ body main#main .sf-methods .sp-breadcrumb a:first-child{width:2.04rem}
+ body main#main .sf-methods .sp-breadcrumb,body main#main .sf-methods summary{font-size:.91rem}
+ body main#main .sf-methods summary{padding:.45rem .68rem;gap:.62rem}
+ body #main:has(>.sf-methods) .mast .lead{max-width:100%}
+ /* Match the mobile photo treatment while text can cross the entire image. */
+ body #main:has(>.sf-methods) .mast::before{opacity:.3}
+ body main#main .sf-next-task{width:calc(100% - 2.3rem);grid-template-columns:1fr;gap:1.2rem}
+ body main#main .sf-next-task>div+div{padding:1.2rem 0 0;border:0;border-top:1px solid #6d898f}
+}
+@media screen and (max-width:25em){
+ body main#main .sf-methods>div .sp-breadcrumb a{font-size:.83rem}
+ body main#main .sf-methods>div summary{font-size:.84rem}
+}
+@media screen and (max-width:22.5em){
+ body main#main .sf-methods>div,body main#main .sf-methods>div:has(details[open]){gap:.2rem;display:block}
+ body main#main .sf-methods>div:has(details[open]) .sp-breadcrumb{position:static;max-width:none}
+ body main#main .sf-methods>div details[open] summary{width:100%}
+}
+@media print{
+ body main#main :is(.sf-next-task,.sf-methods){display:none!important}
+}
+
+@media screen {
+ @container ss-page (max-width:18rem) {
+  body main#main .sf-methods>div,body main#main .sf-next-task{width:calc(100% - 20px)}
+  body main#main .sf-alternatives>:is(a,div),body main#main .sf-next-task{padding-inline:.36rem}
+  body main#main .sf-next-task>div+div a{padding-inline:.26rem;justify-content:center}
+  body main#main .sf-next-task a{width:100%;gap:.3rem}
+  body main#main .sf-next-task a svg[aria-hidden=true]{display:none}
+  body main#main #decision .ss-desk{padding-inline:min(.32rem,3vw)}
+  body main#main #decision :is(.ss-panel,.ss-pair-file){padding-inline:.28rem}
+  body main#main #decision :is(.ss-action,#ssd-pair>summary){padding-inline:.24rem}
+  body main#main #decision #ssd-formula summary{gap:.22rem;flex-wrap:wrap}
+  body main#main #decision .ss-tools{align-items:stretch}
+  body main#main #decision .ss-tools .ss-action{flex:1 0 100%}
+ }
+}

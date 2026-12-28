@@ -1,5 +1,6 @@
 """Bilingual reference desk. Every example is fictional and editable in the browser."""
 from html import escape
+from . import quantities, saudi
 
 METRICS = [
     # title, numerator, denominator, worked example, evidence and next step
@@ -54,30 +55,32 @@ def render(ar):
     areas=[
         ('kpi',t('Performance indicators','مؤشرات الأداء')),
         ('calculate',t('Supplier concentration','تركّز الإنفاق')),
+        ('quantities',t('Pack sizes and stock levels','أحجام العبوات ومستويات المخزون')),
         ('technology',t('Technology map','خريطة التقنية')),
         ('buying',t('Buying AI','شراء حلول الذكاء الاصطناعي')),
         ('saudi',t('Saudi resources','مراجع سعودية'))
     ]
     def heading(i,desc):
         anchor,name=areas[i]
-        return f'<section id="{anchor}" class="dk-part"><div class="dk-head"><span aria-hidden="true">0{i+1}</span><h2>{name}</h2></div><p class="dk-desc">{desc}</p>'
+        metric = ' id="otif"' if anchor=='kpi' else ''
+        return f'<section id="{anchor}" class="dk-part"><div class="dk-head"><span aria-hidden="true">0{i+1}</span><h2{metric}>{name}</h2></div><p class="dk-desc">{desc}</p>'
     def button(id,label,secondary=False):
         return f'<button type="button" class="sp-{"ghost" if secondary else "btn"}" id="dk-{id}">{label}</button>'
     def link(path, label):
         return f'<a href="{base}{path}">{label}</a>'
-    labels=t(('KPIs','Supplier share','Technology','Buying AI','Saudi resources'),('المؤشرات','حصص المورّدين','التقنية','شراء حلول الذكاء الاصطناعي','مراجع سعودية'))
+    labels=t(('KPIs','Supplier share','Quantities','Technology','Buying AI','Saudi resources'),('المؤشرات','حصص المورّدين','الكميات','التقنية','شراء حلول الذكاء الاصطناعي','مراجع سعودية'))
     nav=''.join(f'<a href="#{i}">{label}</a>' for (i,_),label in zip(areas,labels))
     html=f'<nav class="dk-index" aria-label="{t("On this page","في هذه الصفحة")}">{nav}</nav>'
     html+=f'<noscript>{t("Enable JavaScript for calculations and downloads.","فعّل جافاسكربت للحساب والتنزيل.")}</noscript>'
-    html+=heading(0,t('Choose a KPI, then edit the example. Count each record once in the same period and scope.', 'اختر المؤشر وعدّل المثال. احتسب كل سجل مرة واحدة ضمن الفترة والنطاق نفسيهما.'))
-    opts=''.join(f'<option data-a="{escape(t(*a))}" data-b="{escape(t(*b))}" data-n="{n}" data-d="{d}" data-tip="{escape(t(*tip))}">{t(*title)}</option>' for title,a,b,n,d,tip in METRICS)
+    html+=heading(0,t('Each KPI keeps its inputs until you reload. Count each record once for the same period and scope.', 'يحتفظ كل مؤشر بمدخلاته حتى تعيد تحميل الصفحة. احتسب كل سجل مرة واحدة ضمن الفترة والنطاق نفسيهما.'))
+    opts=''.join(f'<option value="{i}" data-a="{escape(t(*a))}" data-b="{escape(t(*b))}" data-n="{n}" data-d="{d}" data-tip="{escape(t(*tip))}">{t(*title)}</option>' for i,(title,a,b,n,d,tip) in enumerate(METRICS))
     init,first,second,n,d,tip=METRICS[0]
     html+=f'''<div class="sp-grid dk-kpis">
       <div class="sp-card">
        <label for="dk-picker" class="dk-label">{t("Indicator","المؤشر")} <bdi id="dk-inline" dir="ltr" aria-hidden="true"></bdi></label><select id="dk-picker">{opts}</select>
        <label for="dk-a" id="dk-al">{t(*first)}</label><input id="dk-a" value="{n}" inputmode="decimal" dir="ltr" maxlength="23" aria-describedby="dk-message">
        <label for="dk-b" id="dk-bl">{t(*second)}</label><input id="dk-b" value="{d}" inputmode="decimal" dir="ltr" maxlength="23" aria-describedby="dk-message">
-       <div class="sp-actions">{button("metriccsv",t("Download KPI (CSV)","تنزيل المؤشر (CSV)"))}{button("reset",t("Reset example","استعادة المثال"),True)}</div>
+       <div class="sp-actions">{button("metriccsv",t("Download KPI (CSV)","تنزيل المؤشر (CSV)"))}{button("metricprint",t("Print KPI","طباعة المؤشر"),True)}{button("reset",t("Reset this KPI","إعادة ضبط هذا المؤشر"),True)}</div>
       </div>
       <div class="sp-dark dk-kpiresult">
        <div class="dk-gauge">
@@ -88,29 +91,53 @@ def render(ar):
        <p id="dk-tip">{t(*tip)}</p>
       </div>
       </div>
-      <div class="dk-links">{link('insights/#charts',t('Choose a chart','اختر الرسم المناسب'))}{link('playbooks/#play-dashboard',t('Build a KPI dashboard','صمّم لوحة المؤشرات'))}</div></section>'''
+      <div class="dk-links">{link('invoice/',t('Check one invoice line','تحقّق من بند فاتورة'))}{link('insights/#charts',t('Choose a chart','اختر الرسم المناسب'))}{link('playbooks/#play-dashboard',t('Build a KPI dashboard','صمّم لوحة المؤشرات'))}</div></section>'''
+    # One set of example amounts supplies the input and the read-only chart.
+    example = (420000, 260000, 120000, 100000, 100000)
+    starting_amounts = '\n'.join(map(str, example))
+    total = sum(example)
+    def local_number(value):
+        printed = f'{value:,}'
+        return printed.translate(str.maketrans('0123456789,', '٠١٢٣٤٥٦٧٨٩٬')) if ar else printed
+    def portion(value):
+        share, rest = divmod(value * 100, total)
+        if rest:
+            raise ValueError('Update the static supplier chart for fractional shares')
+        return share
+    def share_text(n):
+        return local_number(n) + t('%', '٪')
+    def bar(row, amount):
+        n = portion(amount)
+        title = t('Supplier ', 'المورّد ') + local_number(row)
+        return (f'<div><div><span>{title}</span><bdi dir="ltr">{share_text(n)}</bdi></div>'
+                f'<progress aria-hidden="true" max="100" value="{n}"></progress></div>')
+    ranks = ''.join(bar(i, amount) for i, amount in
+                    sorted(enumerate(example, 1), key=lambda p: -p[1]))
+    first_share = share_text(portion(max(example)))
+    amount_label = t('Total of SAR ', 'إجمالي الإنفاق ') + local_number(total)
+    number_label = t(' · Supplier count ', ' ريال · عدد المورّدين ') + local_number(len(example))
+
     html+=heading(1,t('What share of spend goes to your largest supplier? Enter one amount per supplier in SAR. Combine related entities if you want to assess common ownership.', 'ما حصة أكبر مورّد من الإنفاق؟ أدخل مبلغًا واحدًا بالريال لكل مورّد. اجمع مبالغ الشركات التابعة للمالك نفسه إذا كنت تقيس التركّز على مستوى المجموعة.'))
     html+=f'''<div class="sp-grid"><div class="sp-card">
         <label for="dk-amounts">{t('Supplier amounts, one per line','مبالغ المورّدين، مبلغ في كل سطر')}</label>
-        <textarea id="dk-amounts" rows="5" inputmode="text" dir="ltr" maxlength="4000" spellcheck="false" aria-describedby="dk-err">420000
-260000
-120000
-100000
-100000</textarea>
+        <textarea id="dk-amounts" rows="5" inputmode="text" dir="ltr" maxlength="4000" spellcheck="false" aria-describedby="dk-err">{starting_amounts}</textarea>
         <p class="sp-note">{t('Use up to 100 suppliers and two decimal places. Leave out names and confidential figures.', 'أدخل حتى ١٠٠ مورّد بمنزلتين عشريتين كحد أقصى. لا تدرج أسماء أو أرقامًا سرية.')}</p>
-        <div class="sp-actions">{button("sharecsv",t('Download shares (CSV)','تنزيل الحصص (CSV)'))}{button("share-reset",t('Reset amounts','استعادة المبالغ'),True)}</div></div>
+        <div class="sp-actions">{button("sharecsv",t('Download shares (CSV)','تنزيل الحصص (CSV)'))}{button("shareprint",t("Print summary","طباعة الملخّص"),True)}{button("share-reset",t('Reset amounts','استعادة المبالغ'),True)}</div></div>
         <div class="sp-card dk-shares">
-         <div role="status" aria-atomic="true"><span id="dk-err"></span><div id="dk-total"></div></div>
-         <div id="dk-ranks"></div>
+         <p class="dk-rank-note" id="dk-rank-note" hidden>{t("The chart shows the five largest shares and combines the rest. Supplier numbers refer to the input order.", "يعرض الرسم أكبر خمس حصص ويجمع البقية. تشير أرقام المورّدين إلى ترتيب إدخالهم.")}</p>
+         <div role="status" aria-atomic="true"><span id="dk-err"></span><div id="dk-total"><strong>{t('Largest share ', 'أكبر حصة ')}<bdi dir="ltr">{first_share}</bdi></strong><p>{amount_label}{number_label}</p></div></div>
+         <div id="dk-ranks">{ranks}</div>
          <details><summary>{t("How to read this","كيف تقرأ النتيجة؟")}</summary><p>{t("Share equals supplier spend divided by total spend. Check whether another qualified supplier could cover the same demand. A high share alone cannot establish supply risk.", "الحصة هي إنفاق المورّد مقسومًا على الإجمالي. تحقّق من قدرة مورّد آخر مؤهل على تغطية الاحتياج ذاته. لا تكفي الحصة المرتفعة وحدها لتحديد مخاطر التوريد.")}</p></details>
         </div></div>
-        <div class="dk-links">{link('calculators/#roi',t("Return on investment","العائد على الاستثمار"))}{link('calculators/#terms',t("Payment terms","شروط السداد"))}{link('calculators/#risk',t('Supplier risk','مخاطر المورّد'))}{link('calculators/#tco',t("Cost of ownership","تكلفة التملّك"))}</div></section>'''
-    html+=heading(2,t('Choose the process that needs attention. Ask each provider to run the same demonstration on fictional records.', 'اختر العملية التي تحتاج إلى تحسين. اطلب من كل مزوّد تنفيذ الاختبار نفسه على سجلات افتراضية.'))
+        <div class="dk-links">{link('spend/',t("Analyze spend by group and contract","حلّل الإنفاق حسب المجموعة والعقد"))}{link('calculators/#roi',t("Return on investment","العائد على الاستثمار"))}{link('calculators/#terms',t("Payment terms","شروط السداد"))}{link('calculators/#risk',t('Supplier risk','مخاطر المورّد'))}{link('calculators/#tco',t("Cost of ownership","تكلفة التملّك"))}</div></section>'''
+    html+=heading(2,t('Compare two packs for one requirement or check when to review stock. Use the examples or enter your own figures.', 'قارن بين حجمين من العبوات لتلبية احتياج واحد، أو حدّد متى تراجع مستوى المخزون. استخدم المثالين أو أدخل أرقامك.'))
+    html+=quantities.render(ar)+'</section>'
+    html+=heading(3,t('Choose the process that needs attention. Ask each provider to run the same demonstration on fictional records.', 'اختر العملية التي تحتاج إلى تحسين. اطلب من كل مزوّد تنفيذ الاختبار نفسه على سجلات افتراضية.'))
     html+='<div class="dk-map">'
     for code,process,test,case in TECH:
         html+=f'<details><summary><bdi lang="en" dir="ltr">{code}</bdi> {t(*process)}</summary><p><strong>{t(*test)}</strong></p><p>{t(*case)}</p></details>'
     html+='</div></section>'
-    html+=heading(3,t('Review one provider at a time against the same pilot. Mark a check verified only after a reviewer confirms its evidence. Export your work before leaving the page.', 'قيّم كل مزوّد على حدة بالتجربة نفسها. اختر «تم التحقّق» بعد مراجعة الدليل فقط. نزّل عملك قبل مغادرة الصفحة.'))
+    html+=heading(4,t('Review one provider at a time against the same pilot. Mark a check verified only after a reviewer confirms its evidence. Export your work before leaving the page.', 'قيّم كل مزوّد على حدة بالتجربة نفسها. اختر «تم التحقّق» بعد مراجعة الدليل فقط. نزّل عملك قبل مغادرة الصفحة.'))
     states=['<option value="'+str(i)+'">'+s+'</option>' for i,s in enumerate([t('Pending','قيد المراجعة'),t('Evidence missing','الدليل مفقود'),t('Gap found','توجد فجوة'),t('Verified','تم التحقّق')])]
     rows=''
     for idx,(title,case) in enumerate(PILOT):
@@ -118,12 +145,13 @@ def render(ar):
          <div><label for="dk-s{idx}">{t("Status","الحالة")}<span class="dk-sr"> {t(*title)}</span></label><select id="dk-s{idx}">{''.join(states)}</select>
          <label for="dk-e{idx}">{t("Evidence reference","مرجع الدليل")}<span class="dk-sr"> {t(*title)}</span></label><input id="dk-e{idx}" maxlength="90" autocomplete="off" dir="auto" placeholder="{t('e.g. Test 04','مثال، اختبار ٠٤')}"></div></div>'''
     html+=f'''<div class="sp-card dk-review"><div class="dk-intro"><div class="sp-tag">{t('Pilot review','مراجعة التجربة')}</div>
-       <div id="dk-progress" role="status"></div></div>
+       <div id="dk-progress" role="status">{t('Verified with evidence 0 of 6','فحوص موثّقة بالدليل ٠ من ٦')}</div></div>
        <p class="sp-note">{t("Enter reference codes only. Keep sensitive details in your approved system. Completing these checks does not authorize an award.", "أدخل الرموز المرجعية فقط، واحتفظ بالتفاصيل الحساسة في نظامك المعتمد. إكمال الفحوص لا يمنح صلاحية الترسية.")}</p>
        {rows}
-       <p id="dk-verify" role="status"></p><div class="sp-actions">{button('pilotcsv',t('Download review (CSV)','تنزيل المراجعة (CSV)'))}{link('practice/#clauses',t('Try the bilingual test','جرّب اختبار اللغتين'))}</div>
+       <p id="dk-verify" role="status">{t('Resolve gaps with the provider and retest before any recommendation.','عالج الفجوات مع المزوّد وأعد الاختبار قبل تقديم أي توصية.')}</p><div class="sp-actions">{button('pilotcsv',t('Download review (CSV)','تنزيل المراجعة (CSV)'))}{link('practice/#clauses',t('Try the bilingual test','جرّب اختبار اللغتين'))}</div>
        </div></section>'''
-    html+=heading(4,t('Confirm which rules apply to the entity, funding and procurement date. For a private purchase, also check the contract and internal policy. Keep a dated copy of the source you rely on.', 'تحقّق مما ينطبق على الجهة والتمويل وتاريخ الشراء. وفي القطاع الخاص راجع أيضًا العقد والسياسة الداخلية. احتفظ بنسخة مؤرخة من المرجع المعتمد.'))
+    html+=heading(5,t('Confirm which rules apply to the entity, funding and procurement date. For a private purchase, also check the contract and internal policy. Keep a dated copy of the source you rely on.', 'تحقّق مما ينطبق على الجهة والتمويل وتاريخ الشراء. وفي القطاع الخاص راجع أيضًا العقد والسياسة الداخلية. احتفظ بنسخة مؤرخة من المرجع المعتمد.'))
+    html+=saudi.gazette(ar)
     sources=[
         (t('Ministry of Finance','وزارة المالية'),t('Read the announcement on the new implementing regulations. Confirm the effective date and any transition provisions before applying them.', 'اطّلع على إعلان اعتماد اللائحة التنفيذية الجديدة. تحقّق من تاريخ النفاذ والأحكام الانتقالية قبل التطبيق.'),t('Procurement regulations announcement','إعلان اعتماد اللائحة التنفيذية'),f'https://www.mof.gov.sa/{lang}/w/minister-of-finance-approves-the-implementing-regulations-of-the-government-tenders-and-procurement-law'),
         (t('Etimad','اعتماد'),t('Look up the tender reference, deadlines and updates on the official platform. The portal may require a browser check or sign-in.', 'راجع رقم المنافسة والمواعيد والتحديثات على المنصة الرسمية. قد تتطلب المنصة تحققًا من المتصفّح أو تسجيل الدخول.'),t('Browse tenders','تصفّح المنافسات'),'https://tenders.etimad.sa/Tender/AllTendersForVisitor'),
@@ -135,5 +163,5 @@ def render(ar):
         extra='<a href="https://my.gov.sa/ar/services/2209593" hreflang="ar">'+t('Exception service (AR)','خدمة الاستثناء (بالعربية)')+'</a>' if idx==2 else ''
         html+=f'<article class="sp-card"><h3>{title}</h3><p>{body}</p><div class="dk-links"><a href="{url}">{label}</a>{extra}</div></article>'
     html+=f'''</div><div class="dk-links">{button("sourcecsv",t("Download source log (CSV)","تنزيل سجل المراجع (CSV)"),True)}{link('calculators/#local-content',t('Local content example','مثال المحتوى المحلي'))}</div>
-    <p class="sp-note">{t('References reviewed December 21, 2026. Confirm current requirements with the issuing authority.', 'رُوجعت المراجع في ٢١ ديسمبر ٢٠٢٦. تحقّق من المتطلبات السارية لدى الجهة المصدرة.')}</p></section>'''
+    <p class="sp-note">{t('Gazette texts checked 26 December 2026. Record your own verification date and the version you rely on in the source log.', 'رُوجعت نصوص أم القرى في ٢٦ ديسمبر ٢٠٢٦. دوّن تاريخ تحقّقك والنسخة المعتمدة لديك في سجل المراجع.')}</p></section>'''
     return html

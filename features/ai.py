@@ -308,6 +308,7 @@ def render(ar: bool) -> str:
     return f'''
       <div class="ai-skip sp-actions">
         <a href="#prompts">{t("Explore all 24 tasks","تصفّح المهام الـ٢٤")}</a>
+        <a href="{base}/verify/">{t("Check a quote summary","راجع ملخّص العروض")}</a>
         <a href="#frameworks">{t("Five prompt frameworks","خمسة أطر لصياغة الأوامر")}</a>
         <a href="{base}/practice/">{t("ChatGPT and Copilot tutorials","تطبيقات عملية على ChatGPT وCopilot")}</a>
       </div>
