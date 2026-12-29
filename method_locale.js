@@ -1,13 +1,13 @@
-// Shared by the six calculators and the continuity case. Like the cost comparison,
+// Shared by the calculators, case, dashboards and operating guides. Like the cost comparison,
 // keep a working sheet in this document's memory while the interface changes.
 // Fetch only the public translation. Never serialize entries to a URL or storage.
 const shellScripts=[...document.querySelectorAll('script[src]')].map(s=>s.getAttribute('src'));
-function transferLanguage(root,key,take,mount){
+function transferLanguage(root,key,take,mount,config=null){
  const ar=document.documentElement.lang==='ar',other=ar?'en':'ar';
  const originPath=(ar?'/ar/':'/')+key+'/';
  const target=(ar?'/':'/ar/')+key+'/';
  const which=root.id;
- const names=which==='analysis'?['tools','world','analysis_math','methods']:['tools','world','continuity_case'];
+ const names=config?.scripts||(which==='analysis'?['tools','world','analysis_math','methods']:['tools','world','continuity_case']);
  let pending;
  const fail=()=>{
    const area=document.getElementById(which);
@@ -46,7 +46,9 @@ function transferLanguage(root,key,take,mount){
           const match=/^\/assets\/v\/([\w-]+)-[a-f0-9]{18,20}\.js$/.exec(src);
           return match&&match[1]===names[i]&&src===shellScripts[i];
         }))throw Error();
-     if(which==='analysis'){
+     if(config){
+       if(!host.querySelector(config.anchor))throw Error();
+     }else if(which==='analysis'){
        const next=JSON.parse(host.dataset.model),old=JSON.parse(root.dataset.model);
        if(next.key!==old.key||next.slug!==old.slug||!host.querySelector('#mx-worksheet')||
           ['cols','settings'].some(k=>next[k].length!==old[k].length||next[k].some(([name,,type],j)=>old[k][j][0]!==name||old[k][j][2]!==type)))throw Error();
@@ -68,8 +70,8 @@ function transferLanguage(root,key,take,mount){
        let limit;
        try{
          mount(state);
-         // Only reload the two existing navigation modules, from their original URLs.
-         const navigation=Promise.all(shellScripts.slice(0,2).map(src=>new Promise((ok,bad)=>{
+         // Only reload the existing navigation modules, from their original URLs.
+         const navigation=Promise.all((config?shellScripts.filter((_,i)=>config.navigation.includes(i)):shellScripts.slice(0,2)).map(src=>new Promise((ok,bad)=>{
            const script=document.createElement('script');
            script.async=false;script.src=src;script.onload=ok;script.onerror=bad;
            document.head.append(script);
@@ -81,7 +83,7 @@ function transferLanguage(root,key,take,mount){
      }
      try{
        await install(page.documentElement,target);
-       const heading=document.querySelector('.mx-heading h1');
+       const heading=document.querySelector(config?.heading||'.mx-heading h1');
        heading.tabIndex=-1;heading.focus({preventScroll:true});
        window.scrollTo({top:0,behavior:'instant'});
      }catch{

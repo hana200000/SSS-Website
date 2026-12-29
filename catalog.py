@@ -63,7 +63,7 @@ def index(root, rows, ar):
     workbook.write_text(source,encoding='utf-8',newline='\n')
     from excellence import PAGES
     for slug,(titles,descriptions) in PAGES.items():
-        aliases = ('KPI OTIF CSV spend performance contract coverage أداء الإنفاق المشتريات مؤشرات الأداء'
+        aliases = ('KPI OTIF CSV spend performance contract coverage buyer workload manpower FTE local content supplier dashboards variance spend analytics الموردون المحتوى المحلي القوى العاملة عبء العمل أداء الإنفاق المشتريات مؤشرات الأداء'
                    if slug=='dashboard' else 'Procurement excellence library playbooks CPO التميز في المشتريات أدلة')
         rows.append([prefix+slug+'/', ('أدوات تفاعلية' if ar else 'Interactive tools'),
                      titles[ar], '\n'.join([*titles,*descriptions,aliases]), 'tool'])
@@ -75,6 +75,10 @@ def index(root, rows, ar):
     research.index(rows,ar)
     import methods
     methods.index(rows,ar)
+    import operating
+    operating.index(rows,ar)
+    from dashboard_views import index as dashboard_index
+    dashboard_index(rows,ar)
     rows[0][-1].update(count=len(rows),date=software_guides.PUBLISHED)
 
 

@@ -4,19 +4,22 @@ from hashlib import sha256
 from html import escape,unescape
 import re
 import json
+import dashboard_views as boards
 from static_assets import fingerprint
 
 SRC = Path(__file__).parent / "features" / "excellence"
 HOST = 'https://ss-sphere.com'
 PAGES = {
-    'dashboard': (('Procurement dashboard', 'لوحة أداء المشتريات'),
-        ('Review spend, contract coverage, delivery and purchase order cycle time. Try the example or analyse a local CSV in Saudi riyals.',
-         'راجع الإنفاق والتغطية التعاقدية والتسليم ومدة إصدار أوامر الشراء. جرّب المثال أو حلّل ملفك محليًا بالريال السعودي.')),
+    'dashboard': (('Procurement dashboards', 'لوحات أداء المشتريات'),
+        ('Explore eight procurement dashboards for spend, suppliers, contracts, competition, value, local content and workforce capacity. Try sample orders or a local CSV.',
+         'استكشف ثماني لوحات للمشتريات والإنفاق والمورّدين والعقود والمنافسة والقيمة والمحتوى المحلي والقوى العاملة. جرّب المثال أو ملفًا محليًا.')),
     'excellence': (('Procurement excellence library', 'مكتبة التميّز في المشتريات'),
         ('Find a decision guide, explore worked sourcing examples and build a team action plan with editable procurement playbooks.',
          'اختر دليلًا للقرار، واستكشف أمثلة تطبيقية للتوريد، وابنِ خطة عمل لفريقك باستخدام نماذج مشتريات قابلة للتعديل.'))
 }
 SHAPES = {
+ 'competition':'M3 21h18M5 21V11h5v10m0 0V4h5v17m0-6h5v6M5 6h1m12 3h1',
+ 'people':'M10 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8M3 21a7 7 0 1 1 14 0m-1-16a4 4 0 0 1 0 7m2 3q4 1 4 6',
  'grid':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  'book':'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
  'down':'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
@@ -164,15 +167,16 @@ def dashboard(ar,prefix):
     goals=''.join(f'<label>{name}<input type="number" min="{1 if k=="days" else 0}" max="{365 if k=="days" else 100}" step="1" value="{goal}" id="ux-{k}"></label>' for k,goal,name in zip(['cover','otif','days'],[90,95,5],t(['Contract coverage %','On time in full %','Cycle days'],['التغطية بالعقود ٪','التسليم الكامل في الموعد ٪','أيام دورة الشراء'])))
     return f"""
     <div class="ux-row ux-between ux-top"><div>
-    <span class="ux-cap">{ic('grid')}{t('Performance review','مراجعة الأداء')}</span>
+    <span class="ux-cap">{ic('grid')}{t('Performance review','مراجعة الأداء')}</span> <a class="ux-author" href="{prefix}about/">{t("Abdulmajeed Al Sheraim","عبدالمجيد آل شريم")}{ic('next')}</a>
     <h1>{PAGES['dashboard'][0][ar]}</h1></div>
     <div class="ux-row"><button id="ux-load" class="ux-btn" aria-controls="ux-import" aria-expanded="false">{ic('up')}{t('Import CSV','استيراد CSV')}</button>
     <button id="ux-report" class="ux-btn dark">{ic('down')}{t('Export brief','تنزيل الملخص')}</button></div></div>
-    <p class="ux-row ux-status"><strong id="ux-source"></strong><span id="ux-scope" role="status"></span><button class="ux-link" hidden id="ux-demo">{t('Clear data and use sample','مسح البيانات وعرض المثال')}</button></p>
+    <p class="ux-row ux-status"><strong id="ux-source">{t('Fictional data','بيانات افتراضية')}</strong><span id="ux-scope" role="status">{t("180 closed orders · SAR excluding VAT","180 أمر شراء مغلقًا · ريال سعودي قبل الضريبة")}</span><button class="ux-link" hidden id="ux-demo">{t('Clear data and use sample','مسح البيانات وعرض المثال')}</button></p>
+    {boards.tabs(ar,ic)}
     <div hidden id="ux-import" class="ux-panel">
     <h2>{t('Work with your own orders','تحليل أوامر الشراء الخاصة بك')}</h2>
-    <p>{t('Use anonymised, closed orders only. This page reads the file in memory. Export before reloading, leaving or changing language. Downloads may contain your data.',
-    'استخدم أوامر مغلقة منزوعة الهوية فقط. تُقرأ البيانات في ذاكرة الصفحة. نزّل النتائج قبل إعادة التحميل أو المغادرة أو تغيير اللغة. قد تتضمن التنزيلات بياناتك.')}</p>
+    <p>{t('Use anonymised, closed orders only. This page reads the file in memory. Export before reloading or leaving. Downloads may contain your data.',
+    'استخدم أوامر مغلقة منزوعة الهوية فقط. تُقرأ البيانات في ذاكرة الصفحة. نزّل النتائج قبل إعادة التحميل أو المغادرة. قد تتضمن التنزيلات بياناتك.')}</p>
     <div class="ux-row"><button class="ux-link" id="ux-example">{ic('down')}{t('Example CSV','مثال CSV')}</button><button class="ux-link" id="ux-blank">{ic('down')}{t('Blank CSV','قالب CSV فارغ')}</button></div>
     <p>{t('One row per closed order. Use the exact header, comma separators, UTF-8, up to 5,000 rows and 2 MiB. Use unique order IDs. Start names and IDs with a letter or digit. Use up to 80 characters. Dates are YYYY-MM-DD, from 2000 to 2099.',
     'صف لكل أمر مغلق. استخدم العناوين نفسها وفاصلة إنجليزية وترميز UTF-8 بحد أقصى 5000 صف و2 ميبيبايت. استخدم معرّفًا فريدًا لكل أمر. ابدأ الأسماء والمعرّفات بحرف أو رقم بحد أقصى 80 محرفًا. التواريخ بصيغة YYYY-MM-DD بين 2000 و2099.')}</p>
@@ -180,13 +184,17 @@ def dashboard(ar,prefix):
     <li><bdi>spend_sar, baseline_sar</bdi> — {t('invoiced spend and comparable reference for the same volume. SAR before VAT, positive amounts up to 10 million each, decimal point, up to 2 decimals. Leave baseline empty if unsupported.',
     'الإنفاق المفوتر والتكلفة المرجعية للكمية نفسها بالريال قبل الضريبة. مبالغ موجبة حتى 10 ملايين لكل قيمة، بنقطة عشرية ومنزلتين كحد أقصى. اترك المرجع فارغًا إن لم يتوفر دليل.')}</li>
     <li><bdi>contract, otif</bdi> — {t('Y or N for valid contract cover and on-time, in-full delivery. Use NA only for unassessed delivery.','استخدم Y لنعم وN للا في التغطية بعقد سارٍ والتسليم الكامل في الموعد. استخدم NA للتسليم غير المُقيّم فقط.')}</li></ul>
+    {boards.dictionary(ar,ic)}
     <label>{t('Select a CSV to replace the current view','اختر ملف CSV لاستبدال العرض الحالي')} <input id="ux-file" type="file" accept=".csv,text/csv"></label>
     <p role="alert" id="ux-error"></p></div>
     <div class="ux-bar">{filters}<button class="ux-btn" id="ux-reset">{t('Reset filters','إعادة ضبط الفلاتر')}</button>
     <button class="ux-btn" aria-controls="ux-goals" aria-expanded="false" id="ux-tune">{ic('tune')}{t('Targets','الأهداف')}</button></div>
     <div class="ux-panel" id="ux-goals" hidden><p>{t('Set internal review thresholds. These starting values are illustrative. Enter whole numbers.','حدّد مستهدفات المراجعة الداخلية. القيم الأولية توضيحية. أدخل أعدادًا صحيحة.')}</p>
     <div class="ux-bar">{goals}<button id="ux-apply" class="ux-btn dark">{t('Apply targets','تطبيق الأهداف')}</button></div><p role="status" id="ux-confirm"></p></div>
-    <div id="ux-result"></div>
+    {boards.controls(ar)}
+    <div id="ux-result" aria-busy="true"></div>
+    <div class="ux-row ux-practice"><a href="{prefix}procurement-journey/">{ic('compass')}{t('Procurement journey','رحلة المشتريات')}</a>
+    <a href="{prefix}procurement-maturity/#organisation">{ic('shield')}{t('Assess your organisation','قيّم مؤسستك')}</a></div>
     <div class="ux-row ux-links"><a class="ux-btn dark" href="{prefix}excellence/">{ic('book')}{PAGES['excellence'][0][ar]}{ic('next')}</a><a href="{prefix}excellence/#dashboard">{ic('contract')}{t('KPI example & template','مثال ونموذج للمؤشرات')}</a></div>
     <details class="ux-panel" id="ux-method"><summary>{t('How the measures work','منهجية احتساب المؤشرات')}</summary>
     <ul><li>{t('Use closed orders in a single reporting scope. Spend is the sum of invoiced SAR excluding VAT, grouped by PO release month. Missing months indicate no records supplied. Supplier share uses the exact supplier label.',
@@ -197,7 +205,7 @@ def dashboard(ar,prefix):
     'التغطية هي الإنفاق بموجب عقود سارية مقسومًا على الإنفاق، ولا تكفي لإثبات الامتثال. نسبة التسليم هي الأوامر المكتملة في الموعد من الأوامر المُقيّمة. الدورة متوسط الأيام التقويمية من استلام الطلب حتى إصدار الأمر بما فيها الانتظار. الإصدار في اليوم نفسه يساوي صفرًا.')}</li>
     <li>{t('A dash means no eligible records. Targets use unrounded values. Review queues may overlap and are never additive. Figures depend on the completeness and accuracy of your extract.',
     'تشير الشرطة إلى غياب سجلات مؤهلة. تُقارن الأهداف قبل التقريب. قد تتداخل مجموعات المراجعة فلا تُجمع. تعتمد النتائج على دقة البيانات واكتمالها.')}</li></ul>
-    <p>{t('Method references','مراجع المنهجية')} · <a href="https://www.apqc.org/What-Is-Procurement-Cycle-Time">APQC</a> · <a href="https://www.oecd.org/en/publications/public-procurement-performance_0dde73f4-en.html">OECD</a> · <a href="https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/the-sourcing-playbook-html">Sourcing Playbook</a></p></details>
+    <p>{t('Method references','مراجع المنهجية')} · <a href="https://www.apqc.org/What-Is-Procurement-Cycle-Time">APQC</a> · <a href="https://www.oecd.org/en/publications/public-procurement-performance_0dde73f4-en.html">OECD</a> · <a href="https://www.gov.uk/government/publications/the-sourcing-and-consultancy-playbooks/the-sourcing-playbook-html">Sourcing Playbook</a> · <a href="https://www.open-contracting.org/wp-content/uploads/2024/12/OCP2024-RedFlagProcurement-1.pdf#page=41">{t('Open Contracting · competition','التعاقد المفتوح · المنافسة')}</a> · <a href="https://my.gov.sa/{'ar' if ar else 'en'}/services/2159370">{t('Local content certificate','شهادة المحتوى المحلي')}</a></p></details>
     <div id="ux-symbols" hidden>{''.join(ic(k) for k in SHAPES)}</div>"""
 
 def content(root,slug,ar):
@@ -224,7 +232,16 @@ def page(root,slug,ar,css,js):
     out.write_bytes(image)
     head=re.sub(r'/assets/share/[^"]+\.jpg','/'+out.relative_to(root).as_posix(),head)
     head=re.sub(r'(<link rel="image_src" href=")[^"]+',lambda m:m[1]+HOST+'/'+out.relative_to(root).as_posix(),head)
-    if slug=='dashboard': head=head.replace('"@type":"CollectionPage"', '"@type":"WebPage"')
+    if slug=='dashboard':
+        head=head.replace('"@type":"CollectionPage"', '"@type":"WebPage"')
+        data=re.search(r'<script type="application/ld[+]json">(.*?)</script>',head,re.S)
+        meta=json.loads(data[1])
+        webpage=next(n for n in meta['@graph'] if n.get('@type')=='WebPage')
+        webpage['author']={'@id':HOST+'/#person'}
+        webpage['mainEntity']={'@type':'ItemList','numberOfItems':len(boards.VIEWS),
+             'itemListElement':[{'@type':'ListItem','position':i,'name':row[2+ar],'url':webpage['url']+'#'+row[0]}
+                  for i,row in enumerate(boards.VIEWS,1)]}
+        head=head[:data.start(1)]+json.dumps(meta,ensure_ascii=False,separators=(',',':'))+head[data.end(1):]
     head+=f'<link rel="stylesheet" href="{css}"><script defer src="{js}"></script></head>'
     body=body.replace('data-page="toolkit"',f'data-page="{slug}"').replace('class="here" aria-current="page"','class=""')
     if slug=='excellence':
@@ -234,12 +251,21 @@ def page(root,slug,ar,css,js):
     text=head+body+'<main id="main" tabindex="-1">'+content(root,slug,ar)+'</main>'+after
     return text.replace('/toolkit/" class="language"',f'/{slug}/" class="language"')
 
+def dashboard_js():
+    def script(path):
+        return path.read_bytes().replace(b'\r\n',b'\n')
+    shell=script(SRC/'dashboard.js')
+    assert shell.count(b'// @analytics')==shell.count(b'// @locale')==1
+    return shell.replace(b'// @locale',script(SRC.parents[1]/'method_locale.js')).replace(
+        b'// @analytics',script(SRC/'analytics.js')+b'\n'+script(SRC/'plots.js')).replace(b'// @extended',script(SRC/'extended.js'))
+
+
 def apply(root):
     css=fingerprint(root,'excellence',(SRC/'workspace.css').read_bytes(),'css')
     sitemap=root/'sitemap.xml'
     xml=sitemap.read_text(encoding='utf8')
     for slug in PAGES:
-        js=fingerprint(root,slug,(SRC/(slug+'.js')).read_bytes(),'js')
+        js=fingerprint(root,slug,dashboard_js() if slug=='dashboard' else (SRC/(slug+'.js')).read_bytes(),'js')
         for ar,prefix in enumerate(('/','/ar/')):
             path=root/prefix.strip('/')/slug
             path.mkdir()

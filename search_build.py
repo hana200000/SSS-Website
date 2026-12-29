@@ -107,6 +107,15 @@ def runtime(js):
     ['dashboard/', ['dashboard','procurement dashboard','procurement KPI dashboard',
       'لوحة التحكم','لوحة المشتريات','لوحة الأداء','لوحة المؤشرات','لوحة مؤشرات المشتريات',
       'لوحة تحكم المشتريات','لوحة أداء المشتريات','لوحة مؤشرات أداء المشتريات']],
+    ['procurement-journey/', ['procurement journey','procurement process','procurement lifecycle','procurement stages','RACI','RACI matrix','responsibility matrix','SLA','service level agreement','رحلة المشتريات','مراحل المشتريات','دورة المشتريات','إجراءات المشتريات','مصفوفة المسؤوليات','توزيع المسؤوليات','مستوى الخدمة','اتفاقية مستوى الخدمة']],
+    ['procurement-maturity/', ['maturity','procurement maturity','maturity assessment','individual assessment','organisation maturity','organization maturity','organizational assessment','organisational assessment','organizational maturity','organisational maturity','تقييم النضج','نضج المشتريات','تقييم نضج المشتريات','تقييم فردي','تقييم مؤسسي','تقييم المؤسسة','نضج المؤسسة','النضج المؤسسي']],
+    ['dashboard/#suppliers', ['supplier dashboard','suppliers dashboard','supplier performance dashboard','لوحة الموردين','لوحة المورّدين','لوحة أداء الموردين','مؤشرات الموردين']],
+    ['dashboard/#spend', ['spend dashboard','spending dashboard','لوحة الإنفاق','لوحة المصروفات','لوحة تحليل الإنفاق']],
+    ['dashboard/#competition', ['competition dashboard','competition','single bidder','لوحة المنافسة','المنافسة','عرض وحيد']],
+    ['dashboard/#contracts', ['contract dashboard','contracts dashboard','contract coverage','لوحة العقود','تغطية العقود','التغطية بالعقود']],
+    ['dashboard/#value', ['value dashboard','savings dashboard','لوحة القيمة','لوحة الوفورات']],
+    ['dashboard/#local', ['local content dashboard','Saudi local content dashboard','لوحة المحتوى المحلي','لوحة المحتوى المحلي السعودي']],
+    ['dashboard/#people', ['manpower','workforce','workload','capacity','buyer capacity','workforce dashboard','manpower dashboard','القوى العاملة','عبء العمل','أعباء العمل','الطاقة الاستيعابية','لوحة القوى العاملة','لوحة الكوادر']],
     ['sourcing-studio/', ['sourcing studio','استوديو التوريد','أستوديو المشتريات','ستوديو التوريد']],
     ['sourcing-studio/rfp/', ['RFP','request for proposal','request for proposals','RFP builder',
       'طلب تقديم عروض','طلب تقديم العروض','إعداد طلب عروض','إعداد طلب تقديم عروض']],
@@ -117,12 +126,15 @@ def runtime(js):
   ]){
     for(const query of queries)destinations.set(words(query).join(' '),t('/','/ar/')+path);
   }
+  const localQueries=new Set(['local content','Saudi local content','المحتوى المحلي','المحتوى المحلي السعودي'].map(q=>words(q).join(' ')));
   function render() {""")
     js=single(js,"    let parts=words(input.value), rows=rank(index,parts), label='';",r"""    let parts=words(input.value), rows=rank(index,parts), label='';
-    const destination=destinations.get(parts.join(' '));
+    const query=parts.join(' '), destination=destinations.get(query);
     if(destination){
-      const match=index.find(r=>r.href===destination);
-      if(match)rows=[match,...rows.filter(r=>r.href!==destination)];
+      const priority=[destination];
+      if(localQueries.has(query))priority.push(t('/','/ar/')+'dashboard/#local');
+      const matches=priority.map(href=>index.find(r=>r.href===href)).filter(Boolean);
+      rows=[...matches,...rows.filter(r=>!priority.includes(r.href))];
     }""")
     pos=js.index('  let vocabulary;')
     end=js.index('    for(const [i,term] of parts.entries())',pos)

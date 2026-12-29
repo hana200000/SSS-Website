@@ -375,3 +375,29 @@ body .w-max :is(a.w-cta,a.w-outline){padding:.76rem .78rem;gap:.38rem;min-height
  body.w-local header .w-lang[open]>div{position:static;grid-row:3;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;box-shadow:none}
  body.w-local header .w-lang[open]>div a{font-size:.93rem;padding:.45rem .55rem}
 }
+
+/* Connect the journey, the dashboards and the two reviews. */
+#main .op-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #c0d9d3;margin-block:1.5rem;background:white}
+#main .op-ways a{display:flex;gap:.9rem;padding:1.25rem .95rem;align-items:center;text-decoration:none;color:#0b3846;font-size:1rem}
+#main .op-ways a+a{border-inline-start:1px solid #cadcd8}
+#main .op-ways a i{display:grid;place-items:center;width:3rem;height:3rem;flex:none;border-radius:50%;background:#e5f5ea;color:#006752}
+#main .op-ways a>svg{margin-inline-start:auto;color:#006651}
+#main .op-ways small{display:block;color:#375766;font-size:.89rem}
+#main :is(.op-ways,.op-related) a:hover{text-decoration:underline;background:#e7f6f1}
+#main .op-related{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:.6rem 1rem;gap:.3rem 1rem;margin:1rem auto;background:#ecf7f3;border-radius:.75rem;max-width:100%;font:400 1rem/1.55 var(--wf);color:#092f41}
+#main .op-related a{display:flex;align-items:center;gap:.6rem;min-height:44px;color:#005d50;font-weight:700;text-decoration:underline;text-underline-offset:.25em;padding-inline:.4rem}
+@media(max-width:64rem){
+ #main .op-ways a{flex-wrap:wrap;gap:.6rem}
+ #main .op-ways a>svg{display:none}
+}
+@media(max-width:46rem){
+ #main .op-ways{grid-template-columns:minmax(0,1fr);margin-block:1rem}
+ #main .op-ways a{padding:.9rem 0;flex-wrap:nowrap}
+ #main .op-ways a+a{border-inline-start:0;border-block-start:1px solid #cadcd8}
+ #main .op-ways a>svg{display:block}
+ #main .op-related{display:grid;justify-content:stretch;font-size:.92rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ #main .op-ways a i{transition:transform .25s ease}
+ #main .op-ways a:is(:hover,:focus-visible) i{transform:rotate(-9deg) scale(1.06)}
+}

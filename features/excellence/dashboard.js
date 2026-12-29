@@ -1,11 +1,14 @@
 (() => {
 'use strict';
+// @locale
+function mount(initial){
 const ux=document.querySelector('#ux'), ar=document.documentElement.lang==='ar', t=(en,arabic)=>ar?arabic:en;
 const $=id=>ux.querySelector('#ux-'+id), icon=k=>$('symbols').querySelector('.ux-'+k).outerHTML;
 const esc=x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 const b=x=>'<bdi>'+esc(x)+'</bdi>', btn=(k,x,c='ux-link')=>'<button type="button" data-do="'+k+'" class="'+c+'">'+x+'</button>';
 const lang=ar?'ar-SA-u-ca-gregory-nu-latn':'en-GB';
-const num=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const formats=[0,1,2,3].map(d=>new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}));
+const num=(n,d=0)=>formats[d].format(n);
 const money=n=>n===null?'—':num(n/100,n%100?2:0), sar=t('SAR','ر.س'), cash=n=>n===null?'—':money(n)+' '+sar;
 const pct=(n,d)=>d?num(n/d*100,1)+'%':'—', pad=x=>String(x).padStart(2,'0');
 // Keep target checks in integer halalas, order counts or days. Do not let
@@ -46,6 +49,7 @@ function dayCount(label){
  return label+(n%100>=11||!Number.isInteger(n)?' يومًا':' يوم');
 }
 const fmt=new Intl.DateTimeFormat(lang,{month:'short',year:'numeric',timeZone:'UTC'});
+const monthShort=new Intl.DateTimeFormat(lang,{month:'short',timeZone:'UTC'});
 const month=m=>fmt.format(new Date(m+'-01T00:00:00Z'));
 const header='order_id,requested,released,category,supplier,spend_sar,baseline_sar,contract,otif';
 const catList=t(['Technology','Logistics','Facilities','Professional services','Operations'],['التقنية','الخدمات اللوجستية','المرافق','الخدمات المهنية','التشغيل']);
@@ -71,7 +75,7 @@ function cents(s){
  return n<=1000000000?n:0;
 }
 // Single-line fields only. Parse quotes strictly and reject the full file on any bad row.
-function cells(s,bad){
+function cells(s,bad,width=0){
  const row=[];
  for(let i=0;i<=s.length;){
   let x='';
@@ -86,22 +90,23 @@ function cells(s,bad){
    const j=s.indexOf(',',i);x=s.slice(i,j<0?s.length:j);i+=x.length;if(x.includes('"'))bad('CSV');
   }
   row.push(x.trim());i++;
-  if(row.length>9)bad('CSV');
+  if(row.length>(width||20))bad('CSV');
  }
- if(row.length!==9)bad('CSV');
+ if(width&&row.length!==width)bad('CSV');
  return row;
 }
 function parse(text){
  const lines=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n');
  if(lines.length<2||lines.length>5001)throw Error(t('Supply 1–5,000 orders.','أدخل من 1 إلى 5000 أمر.'));
  const fail=()=>{throw Error(t('Use the template header exactly.','استخدم عناوين القالب كما هي.'))};
- if(cells(lines.shift(),fail).join(',')!==header)fail();
- const ids=new Set();
+ const names=cells(lines.shift(),fail),columns=names.join(','),width=names.length;
+ if(!(width===9&&columns===header||width===20&&columns===extended))fail();
+ const ids=new Set(),agreements=new Map(),events=new Map();
  return lines.map((line,i)=>{
   const bad=field=>{throw Error(t('Check row ','تحقق من الصف ')+(i+2)+' · '+field)};
-  const [id,req,rel,cat,sup,a,v,contract,otif]=cells(line,bad);
+  const [id,req,rel,cat,sup,a,v,contract,otif,...raw]=cells(line,bad,width);
   for(const [key,x] of [['order_id',id],['category',cat],['supplier',sup]]){
-   if(!/^[\p{L}\p{N}][\p{L}\p{N}\p{M} &.,،()_/'"-]{0,79}$/u.test(x))bad(key);
+   if(!labelOK(x))bad(key);
   }
   if(ids.has(id.toUpperCase()))bad('order_id');ids.add(id.toUpperCase());
   const days=date(rel)-date(req);
@@ -109,7 +114,7 @@ function parse(text){
   const cost=cents(a),base=v?cents(v):null;
   if(!cost||base===0)bad('spend_sar / baseline_sar');
   if(!['Y','N'].includes(contract)||!['Y','N','NA'].includes(otif))bad('contract / otif');
-  return {id,req,rel,cat,sup,cost,base,contract,otif,days,m:rel.slice(0,7)};
+  return {id,req,rel,cat,sup,cost,base,contract,otif,days,m:rel.slice(0,7),...parseExtras(raw,contract,cost,sup,agreements,events,bad)};
  });
 }
 function download(name,txt){
@@ -120,10 +125,11 @@ function download(name,txt){
 }
 function rowsCSV(rows){
  const field=s=>'"'+String(s).replace(/"/g,'""')+'"';
- return [header,...rows.map(r=>[r.id,r.req,r.rel,r.cat,r.sup,amount(r.cost),r.base===null?'':amount(r.base),r.contract,r.otif].map(field).join(','))].join('\r\n');
+ return [rows[0]?.full?extended:header,...rows.map(r=>[r.id,r.req,r.rel,r.cat,r.sup,amount(r.cost),r.base===null?'':amount(r.base),r.contract,r.otif,...(r.full?extraColumns(r):[])].map(field).join(','))].join('\r\n');
 }
-const demo=sample();
-let all=parse(demo),custom=false,view=[],goals=[90,95,5],queues=[],lines=[],active='all',page=0,query='',mode='cat';
+// @extended
+const demo=sample(),fullDemo=demoFile(demo);
+let all=parse(fullDemo),custom=false,view=[],goals=[90,95,5],queues=[],lines=[],active='all',page=0,query='',mode='cat';
 const sum=(rows,f)=>rows.reduce((n,r)=>n+f(r),0), total=rows=>sum(rows,r=>r.cost);
 const group=(rows,key)=>{
  const a=new Map();
@@ -136,6 +142,7 @@ function options(id,vals,first){
  if(first)s.add(new Option(first,''));
  for(const v of vals)s.add(new Option(first?v:month(v),v));
 }
+// @analytics
 function reset(){
  const periods=uniques('m');
  for(const s of ['from','to'])options(s,periods);
@@ -150,7 +157,7 @@ function chart(data){
  const tick=n=>n>=1e8?num(n/1e8,1)+'M':n>=1e5?num(n/1e5,1)+'k':money(n);
  const span=groups.map(([k,n])=>{
   const h=Math.max(.65,n/peak*122),label=month(k)+' · '+cash(n);
-  const short=new Intl.DateTimeFormat(lang,{month:'short',timeZone:'UTC'}).format(new Date(k+'-01T00:00:00Z'));
+  const short=monthShort.format(new Date(k+'-01T00:00:00Z'));
   return '<button data-month="'+k+'" aria-label="'+short+' '+k.slice(2,4)+' · '+label+'" title="'+label+'"><svg width="38" height="128" viewBox="0 0 38 128" aria-hidden="true"><rect x="3" y="'+(127-h)+'" width="32" height="'+h+'" rx="4" fill="'+(n===peak?'#076e66':'#398d88')+'"/></svg><span>'+short+'</span><small> '+k.slice(2,4)+'</small></button>';
  }).join('');
  return '<div class="ux-panel"><div class="ux-row ux-between"><h2>'+title+'</h2><small>'+sar+'</small></div><div class="ux-flexchart"><div aria-hidden="true" class="ux-axis"><span>'+tick(peak)+'</span><span>'+tick(Math.round(peak/2))+'</span><span>0</span></div><div class="ux-over"><div class="ux-bars">'+span+'</div></div></div><div class="ux-row ux-between"><small id="ux-hint">'+note+'</small><details><summary>'+t('Data table','جدول البيانات')+'</summary><dl>'+groups.map(([m,n])=>'<div><dt>'+month(m)+'</dt><dd>'+b(cash(n))+'</dd></div>').join('')+'</dl></details></div></div>';
@@ -174,7 +181,8 @@ function mix(){
 function refresh(){
  const from=$('from').value,to=$('to').value, cat=$('category').value,sup=$('supplier').value;
  view=all.filter(r=>r.m>=from&&r.m<=to&&(!cat||cat===r.cat)&&(!sup||sup===r.sup));
- const n=view.length, result=$('result');active='all';page=0;query='';
+ const n=view.length, result=$('result');
+ result.setAttribute('aria-busy','false');clearSlice();active='all';page=0;query='';
  $('report').disabled=!n;
  $('source').textContent=custom?t('Local CSV','ملف محلي'):t('Fictional data','بيانات افتراضية');
  $('demo').hidden=!custom;
@@ -226,7 +234,7 @@ function refresh(){
  }
  lines.push('',t('Decision / Owner / Due date','القرار / المسؤول / الموعد'),'___________________________________');
  result.innerHTML='<div id="ux-kpis">'+kpis+'</div><div id="ux-charts">'+chart(group(view,'m'))+'<div class="ux-panel" id="ux-breakdown">'+mix()+'</div></div>'+
- '<div class="ux-panel"><div class="ux-row ux-between"><h2>'+heading+'</h2><a href="'+href+'#resilience">'+b(leading)+icon('next')+'</a></div><p>'+note+'</p>'+(qhtml||t('No exceptions in these checks.','لا توجد استثناءات ضمن هذه الفحوص.'))+'</div>'+
+ '<div id="ux-inspect"></div><div class="ux-panel" id="ux-queuebox"><div class="ux-row ux-between"><h2>'+heading+'</h2><a href="'+href+'#resilience">'+b(leading)+icon('next')+'</a></div><p>'+note+'</p>'+(qhtml||t('No exceptions in these checks.','لا توجد استثناءات ضمن هذه الفحوص.'))+'</div>'+
  '<div class="ux-panel" id="ux-ledger"><div class="ux-row ux-between"><h2 tabindex="-1" id="ux-list-title"></h2>'+btn('clear',t('All filtered orders','كل الأوامر المطابقة'))+'</div><div class="ux-row ux-between"><input id="ux-find" type="search" autocomplete="off" placeholder="'+t('Find order ID','ابحث برقم الأمر')+'" aria-label="'+t('Find order ID','ابحث برقم الأمر')+'">'+btn('export',icon('down')+t('Export rows · CSV','تنزيل الصفوف · CSV'))+'</div><div id="ux-table"></div></div>';
  $('find').oninput=()=>{query=$('find').value.trim().toLowerCase();page=0;table()};
  for(const el of ux.querySelectorAll('[data-month]')){
@@ -236,23 +244,26 @@ function refresh(){
  for(const a of ux.querySelectorAll('a[href*="excellence/"],a[href*="Library-"]')){
   a.target='_blank';a.rel='noopener';a.title=t('Opens a guide in a new tab','يفتح الدليل في علامة تبويب جديدة');
  }
- table();
+ inspect();table();
 }
 function listed(){
- return (active==='all'?view:queues[active].rows).filter(r=>r.id.toLowerCase().includes(query)).slice().sort((a,b)=>b.cost-a.cost);
+ return (drill?drill.rows:active==='all'?view:queues[active].rows).filter(r=>r.id.toLowerCase().includes(query)).slice().sort((a,b)=>b.cost-a.cost);
 }
 function table(){
  const rows=listed(),start=page*10, n=rows.length;
- $('list-title').textContent=active==='all'?t('Order detail','تفاصيل الأوامر'):queues[active].name;
+ $('list-title').textContent=drill?drill.label:active==='all'?t('Order detail','تفاصيل الأوامر'):queues[active].name;
  const heads=t(['Order','Released','Category','Supplier','Spend','Baseline','Contract','OTIF','Days'],['الأمر','الإصدار','الفئة','المورّد','الإنفاق','المرجع','عقد','تسليم كامل في الموعد','الأيام']);
  const yn=x=>x==='Y'?t('Yes','نعم'):x==='N'?t('No','لا'):'—';
- const body=rows.slice(start,start+10).map(r=>'<tr>'+[r.id,r.rel,r.cat,r.sup,money(r.cost),money(r.base),yn(r.contract),yn(r.otif),r.days].map(x=>'<td>'+b(x)+'</td>').join('')+'</tr>').join('');
+ const details=ledgerFields();
+ heads.push(...details.map(d=>d[0]));
+ const body=rows.slice(start,start+10).map(r=>'<tr>'+[r.id,r.rel,r.cat,r.sup,money(r.cost),money(r.base),yn(r.contract),yn(r.otif),r.days,...details.map(d=>d[1](r))].map(x=>'<td>'+b(x)+'</td>').join('')+'</tr>').join('');
  ux.querySelector('[data-do="export"]').disabled=!n;
  $('table').innerHTML=(n?'<div class="ux-over" tabindex="0" role="region" aria-labelledby="ux-list-title"><table><thead><tr>'+heads.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>':'')+
- '<div class="ux-row ux-between"><span role="status">'+(n?(start+1)+'–'+Math.min(n,start+10)+' / '+n:t('No matches','لا توجد نتائج'))+'</span><div class="ux-row">'+(page>0?btn('back',t('Previous','السابق')):'')+(start+10<n?btn('next',t('Next','التالي')):'')+'</div></div>';
+ '<div class="ux-row ux-between"><span role="status">'+(n?(start+1)+'–'+Math.min(n,start+10)+t(' / ',' من ')+n:t('No matches','لا توجد نتائج'))+'</span><div class="ux-row">'+(page>0?btn('back',t('Previous','السابق')):'')+(start+10<n?btn('next',t('Next','التالي')):'')+'</div></div>';
 }
 $('result').onclick=e=>{
  const button=e.target.closest('button');if(!button)return;
+ if(button.closest('#ux-inspect')){handleInspect(button);return}
  const {do:k,mode:m,month:period,part}=button.dataset;
  if(m){mode=m;$('breakdown').innerHTML=mix();ux.querySelector('[data-mode="'+m+'"]').focus();return}
  if(period){$('from').value=$('to').value=period;refresh();$('from').focus();return}
@@ -260,7 +271,7 @@ $('result').onclick=e=>{
  if(k==='reset'){reset();$('from').focus();return}
  if(k==='export'){download('orders.csv',rowsCSV(listed()));return}
  if(k==='next'||k==='back')page+=k==='next'?1:-1;
- else{active=k==='clear'?'all':Number(k.slice(1));page=0;query=$('find').value=''}
+ else{drill=null;active=k==='clear'?'all':Number(k.slice(1));page=0;query=$('find').value=''}
  table();$('list-title').focus();$('ledger').scrollIntoView({block:'start'});
 };
 for(const [trigger,panel] of [['load','import'],['tune','goals']])$(trigger).onclick=()=>{
@@ -275,11 +286,13 @@ $('apply').onclick=()=>{
  }
  goals=fields.map(f=>Number(f.value));refresh();$('confirm').textContent=t('Targets applied.','تم تطبيق الأهداف.');
 };
-$('report').onclick=()=>download('brief-'+(ar?'AR':'EN')+'.txt',lines.join('\r\n'));
+$('report').onclick=()=>download('brief-'+(ar?'AR':'EN')+'.txt',[...lines,...extraBrief].join('\r\n'));
+$('full-example').onclick=()=>download('extended-example.csv',fullDemo);
+$('full-blank').onclick=()=>download('extended-template.csv',extended+'\r\n');
 $('example').onclick=()=>download('example.csv',demo);
 $('blank').onclick=()=>download('template.csv',header+'\r\n');
 let generation=0;
-$('demo').onclick=()=>{generation++;all=parse(demo);custom=false;$('error').textContent='';$('file').value='';reset();$('load').focus()};
+$('demo').onclick=()=>{generation++;all=parse(fullDemo);custom=false;$('error').textContent='';$('file').value='';reset();$('load').focus()};
 $('file').onchange=async()=>{
  const f=$('file').files[0];if(!f)return;
  const current=++generation;$('file').value='';
@@ -289,10 +302,12 @@ $('file').onchange=async()=>{
   const data=await f.arrayBuffer();
   if(current!==generation)return;
   const next=parse(new TextDecoder('utf-8',{fatal:true}).decode(data));
-  all=next;custom=true;reset();$('load').click();$('load').focus();
+  all=next;custom=true;reset();if(!$('import').hidden)$('load').click();$('load').focus();
  }catch(err){
   $('error').textContent=(err instanceof TypeError?t('Use UTF-8.','استخدم UTF-8.'):err.message)+' · '+t('Data unchanged.','لم تتغير البيانات.');
  }
 };
-reset();
+startDashboards(initial);
+}
+mount();
 })();
