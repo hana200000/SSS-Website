@@ -132,7 +132,7 @@ def render(k,ar):
     elif k=='portfolio':
         pdf='/assets/cv/Abdulmajeed-Al-Sheraim-Executive-CV-'+lang.upper()+'.pdf'
         actions=link(pdf,t('Download CV · PDF','تنزيل السيرة · PDF'),'ls-btn',True)+link(base+'contact/?topic=leadership',t('Discuss a leadership role','مناقشة فرصة قيادية'))+link('about/#mandate',t('Discuss an executive mandate','مناقشة فرصة قيادية'))
-        photo=f'<figure><img fetchpriority="high" src="/assets/portrait-sm.webp" width="580" height="725" alt="{name}"><figcaption>{t("AI-assisted lighting","إضاءة محسّنة بمساعدة الذكاء الاصطناعي")}</figcaption></figure>'
+        photo=f'<figure><img fetchpriority="high" src="/assets/portrait-sm.webp" width="580" height="725" alt="{name}"></figure>'
         intro=hero(t('CPO portfolio · Riyadh, Saudi Arabia','ملف القيادة التنفيذية للمشتريات · الرياض، السعودية'),name,t(
           'Managing Director & Principal Consultant at Strategic Sourcing Sphere. I started in contracting at Saudi Aramco in 2012. I now advise public and private organisations on sourcing, supplier risk and contract performance.',
           'المدير العام والمستشار الرئيسي في Strategic Sourcing Sphere. بدأت مسيرتي في العقود بأرامكو السعودية عام ٢٠١٢. واليوم أقدّم المشورة للجهات الحكومية والخاصة في التوريد ومخاطر الموردين وأداء العقود.'),actions,photo)

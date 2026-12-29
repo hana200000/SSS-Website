@@ -171,7 +171,7 @@ def profile(ar,portrait,printer):
     add(''.join(f'<ellipse cx="250" cy="290" rx="{radius}" ry="222"/>' for radius in [222,209,166,103,35]))
     add(''.join(f'<path d="M{a} {y} Q250 {z} {500-a} {y}"/>' for a,y,z in [(28,290,382),(60,176,226),(60,404,452),(100,127,151)]))
     add('<path stroke="#cfaa67" stroke-width="3" d="M28 290a222 222 0 0 1 222-222"/><circle cx="250" cy="68" r="6" fill="#eacb96" stroke="none"/></g></svg>')
-    add(portrait+'</div><figcaption>'+t('AI-assisted lighting','إضاءة محسّنة بمساعدة الذكاء الاصطناعي')+'</figcaption></figure></div></section>')
+    add(portrait+'</div></figure></div></section>')
     add('<div class="cv-ribbon"><ul class="cv-wrap" role="list">')
     add(number(bdi('2012'),t('Started in procurement','بداية العمل في المشتريات'),'clock'))
     add(number(t(bdi('SAR 50m+'),bdi('50+')+' مليون ريال'),t('Portfolio value managed','قيمة المحافظ التي أدرتها'),'brief'))

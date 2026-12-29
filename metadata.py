@@ -275,14 +275,12 @@ def describe_practice(source, route, ar):
             if page.get('mainEntity')!=ref or page['@type']!='ProfilePage':
                 raise ValueError('Missing profile on '+path)
             # Reuse the credited portrait visible on the profile itself.
-            disclosure = ('إضاءة محسّنة بمساعدة الذكاء الاصطناعي' if ar
-                          else 'AI-assisted lighting')
-            if 'src="/assets/portrait.webp"' not in text or disclosure not in text:
-                raise ValueError('Recheck portrait and caption on '+path)
+            if 'src="/assets/portrait.webp"' not in text:
+                raise ValueError('Recheck portrait on '+path)
             person.update(image={'@type':'ImageObject',
                                  'contentUrl':'https://ss-sphere.com/assets/portrait.webp',
                                  'url':'https://ss-sphere.com/assets/portrait.webp',
-                                 'caption':person['name']+' · '+disclosure,
+                                 'caption':person['name'],
                                  'width':1096,'height':1370},
                           jobTitle='مستشار رئيسي في المشتريات' if ar else 'Principal Consultant',
                           workLocation={'@type':'Place','name':'الرياض، السعودية' if ar else 'Riyadh, Saudi Arabia'})

@@ -7,3 +7,4 @@
 /share_card.html text eol=lf
 /cards/index.json text eol=lf
 /cards/*.jpg binary
+/vendor-marks/*.svg -text

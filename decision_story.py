@@ -73,7 +73,7 @@ def harbor(lang,route,svg,person):
     return f'''<section id="harbor" class="ds-harbor" aria-labelledby="v3-question" data-locale="{lang}">
     <div class="ds-film" aria-hidden="true">{''.join(frames)}</div>
     <div class="w-max ds-layout"><div class="ds-lead">
-    <a class="ds-person" href="{route(lang,'about')}"><img alt="" src="/assets/portrait-sm.webp" width="42" height="42"><span>{person}<small>{esc(s[17])}</small></span>{svg("arrow",17)}</a>
+    <a class="ds-person" rel="author" href="{route(lang,'about')}"><span>{person}</span>{svg("arrow",17)}</a>
     <h1 id="v3-question">{esc(first)} <em>{esc(second)}</em></h1><p>{esc(summary)}</p>
     <div class="ds-links"><a id="ds-edit" href="{route(lang,'compare')}">{esc(s[4])}{svg("arrow",20)}</a>
     <a href="{route(lang,'field-guide')}">{svg("book",20)}{esc(s[5])}</a></div></div>

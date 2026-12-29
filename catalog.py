@@ -69,7 +69,9 @@ def index(root, rows, ar):
                      titles[ar], '\n'.join([*titles,*descriptions,aliases]), 'tool'])
     from leadership import catalog as leadership_rows
     rows.extend(leadership_rows(prefix,ar))
-    rows[0][-1].update(count=len(rows),date='2026-12-28')
+    import software_guides
+    software_guides.index(rows,ar)
+    rows[0][-1].update(count=len(rows),date=software_guides.PUBLISHED)
 
 
 def publish(root, prefix, original, stamp):

@@ -50,8 +50,6 @@ def apply(root):
         changes['og:image:type'] = 'image/jpeg'
         caption = signature(slug, ar)
         alternative = (caption+' · ' if caption else '')+title
-        if slug=='about':
-            alternative += (' · إضاءة محسّنة بمساعدة الذكاء الاصطناعي' if ar else ' · AI-assisted lighting')
         changes['og:image:alt'] = changes['twitter:image:alt'] = alternative
         found = set()
 
@@ -135,15 +133,13 @@ def render(root, dest, only):
             s = s.replace('SHARE_TITLE',escape(title)).replace('SHARE_TYPE',label)
             s = s.replace('FOCUS_POINT',focus).replace('SCENE',asset(scene+'.webp','image/webp'))
             if slug=='about':
-                # Use the same disclosed, unmodified headshot as the profile.
-                disclosure='إضاءة محسّنة بمساعدة الذكاء الاصطناعي' if ar else 'AI-assisted lighting'
+                # Use the same headshot as the profile.
                 css='''aside{overflow:hidden;background:linear-gradient(148deg,#176260,#081e40 78%)}
 aside img{opacity:.27}aside:after{display:none}
 .face{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:95%;width:auto;opacity:1;border-radius:0}
-.lighting{position:absolute;bottom:16px;inset-inline-end:20px;font:700 15px/1.55 Sphere,Arabic,sans-serif;
-background:#081e40e8;color:white;padding:5px 10px;border-radius:4px}'''
+'''
                 s=s.replace('</style>',css+'</style>').replace('</aside>', '<img class="face" src="'+
-                    asset('portrait.webp','image/webp')+'" alt=""><span class="lighting">'+disclosure+'</span></aside>')
+                    asset('portrait.webp','image/webp')+'" alt=""></aside>')
             page.set_content(s)
             size = page.evaluate("""async () => {
                const h=document.querySelector('h1'),copy=h.parentElement;

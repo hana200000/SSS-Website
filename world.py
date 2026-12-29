@@ -6,6 +6,7 @@ from world_copy import COPY
 import cost_widget
 import decision_story as story
 import field_lab
+import software_guides as software
 import world_art as art
 from field_copy import FIELD
 
@@ -71,7 +72,7 @@ GROUPS=[
  (('Tools','الأدوات'),[
  ('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','compare','Quick cost check','مقارنة سريعة للتكلفة'),('note','decision','Decision memo','مذكرة القرار'),('chart','dashboard','Spend dashboard','لوحة الإنفاق'),('spark','ai','AI studio','أدوات الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
  (('Library','المكتبة'),[
- ('book','excellence','Excellence library','مكتبة التميّز'),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
+ ('book','excellence','Excellence library','مكتبة التميّز'),('compare',software.HUB,*software.TITLE),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
  (('About & services','عني وخدماتي'),[
  ('person','about','Executive CV','السيرة التنفيذية'),('case','portfolio','Leadership portfolio','ملف القيادة'),('chat','services/consulting','Advisory','الاستشارات'),('class','services/training','Training','التدريب'),('note','cases','Case studies','دراسات الحالة'),('grid','services','All services','جميع الخدمات')])
 ]
@@ -131,13 +132,13 @@ def homepage(lang,original):
     for i,(sub,en,ar,tag,tagar) in enumerate(topics):
         notes+=f'<a href="{route(lang,"fieldnotes/"+sub)}"><div>{art.feature(i)}</div><small>{t(tag,tagar)}</small><h3>{t(en,ar)} {svg("arrow")}</h3></a>'
     name=t(PERSON,AR_PERSON)
-    return hero(lang)+shortcuts(lang)+story.sample(lang,route,svg)+example+field_lab.render(lang,route,svg)+f'''
+    return hero(lang)+shortcuts(lang)+story.sample(lang,route,svg)+example+software.feature(lang,route,svg)+field_lab.render(lang,route,svg)+f'''
     <section id="tools" class="w-learn w-max"><div class="w-heading"><div><small>{t("Field notes","من واقع التجربة")}</small>
     <h2>{t("Three decisions worth a closer look","ثلاثة قرارات تستحق التمعّن")}</h2></div>
     <a href="{route(lang,"field-guide")}">{t("Illustrated guide","دليل مصوّر")} {svg("arrow",18)}</a></div>
     <div class="w-cards">{notes}</div>
     <details class="w-extra"><summary id="sp-question">{svg('spark')}{t('Practice two more decisions','تدرّب على قرارين آخرين')}{svg("down")}</summary>{questions}</details></section>
-    <section id="leadership" class="w-me"><div class="w-max"><figure><img loading="lazy" alt="{name}" src="/assets/portrait-sm.webp" width="580" height="725"><figcaption>{t("AI-assisted lighting","إضاءة معدّلة بالذكاء الاصطناعي")}</figcaption></figure>
+    <section id="leadership" class="w-me"><div class="w-max"><figure><img loading="lazy" alt="{name}" src="/assets/portrait-sm.webp" width="580" height="725"></figure>
     <div><small>{t('Procurement leadership · Riyadh','قيادة المشتريات · الرياض')}</small>
     <h2>{name}</h2><p>{t('I started in contracting at Saudi Aramco in 2012. Today I advise public and private organisations on sourcing, negotiations and supplier performance.','بدأت مسيرتي في العقود لدى أرامكو السعودية عام ٢٠١٢. واليوم أقدّم المشورة للجهات الحكومية والشركات في التوريد والتفاوض وإدارة أداء المورّدين.')}</p>
     <div class="w-actions"><a class="w-cta" href="{route(lang,'portfolio')}">{t('Leadership portfolio','ملف القيادة')}{svg("arrow")}</a>
@@ -152,6 +153,7 @@ def widget(lang):
     <p class="w-tip">{svg('compass',24)}<span>{e(c["guide"])}</span></p></div>'''
 
 CATEGORIES=[
+ ('grid','Compare software','قارن الأنظمة',' '.join(software.KEYS)),
  ('bid','Plan and source','خطّط واطرح المنافسة','adviser brief sourcing-studio sourcing-studio/rfp sourcing-studio/negotiation sourcing-studio/renewals sourcing-studio/supplier-check sourcing-studio/onboarding templates playbooks toolkit renewal-memo'),
  ('compare','Compare and award','قارن العروض واتخذ القرار','compare decision lines allocation lab workbench calculators wording verify ai practice'),
  ('chart','Check spend and performance','راجع الإنفاق والأداء','dashboard sourcing-studio/spend-review procurement-index assessment savings spend value desk audit invoice staffing workbooks'),
@@ -196,7 +198,7 @@ def localized(lang,key):
     <a href="{route(lang,'about')}">{art.badge('brief')}<h2>{e(c['profile'])}</h2><p>{e(c['profileIntro'])}</p>{svg('arrow')}</a></div>'''
     if key=='compare':return widget(lang)
     text=story.COPY[lang].split('|')
-    return f'''<article class="w-max w-about"><div class="w-person"><figure><img alt="{PERSON}" src="/assets/portrait-sm.webp" width="580" height="725"><figcaption>{e(c['credit'])}</figcaption></figure>
+    return f'''<article class="w-max w-about"><div class="w-person"><figure><img alt="{PERSON}" src="/assets/portrait-sm.webp" width="580" height="725"></figure>
     <div><small>{e(c['profile'])}</small><h1>{PERSON}</h1><strong>{e(c['role'])} · {BRAND}</strong><p>{e(c['bio'])}</p>
     <div class="w-actions"><a class="w-cta" href="mailto:abdulmajeed@ss-sphere.com">{e(c['contact'])} {svg('arrow')}</a><a href="{LINKED}" class="w-inline">LinkedIn</a><a class="w-inline" href="{X}">X</a></div></div></div>
     <nav class="ds-evidence"><a href="/portfolio/" hreflang="en">{e(text[20])} · EN</a><a href="/ar/portfolio/" hreflang="ar">{e(text[20])} · AR</a><a href="https://info.worldcc.com/iea-emea-region" hreflang="en">{e(text[22])} · WorldCC 2025 (EN)</a><a href="/contact/?topic=leadership" hreflang="en">{e(text[21])} · EN</a><a href="/ar/contact/?topic=leadership" hreflang="ar">{e(text[21])} · AR</a></nav>
@@ -223,12 +225,22 @@ def intl_shell(lang,key,body):
 def new_doc(lang,key,assets,template='',labels=None):
     c=TEXT[lang]
     ar=lang=='ar'
-    title,description={'':(c.get('hero'),c.get('intro')),'about':(c['profile'],c.get('profileIntro')),
+    editorial=key in software.KEYS
+    if editorial:
+        entry=software.info(lang,key)
+        title,description=entry['title'],entry['description']
+    else:title,description={'':(c.get('hero'),c.get('intro')),'about':(c['profile'],c.get('profileIntro')),
             'field-guide':(FIELD[lang]['title'],FIELD[lang]['intro']),'compare':(c['title'],c['summary']),'explore':(choose(lang,'Procurement directory','دليل المشتريات'),choose(lang,'Find procurement tools, templates, training and advice by task.','تصفّح أدوات المشتريات والنماذج والتدريب والاستشارات حسب المهمة.'))}[key]
     title=title+' | '+(AR_PERSON if ar else PERSON)
     url=SITE+route(lang,key)
     graph={'@type':'ProfilePage' if key=='about' else 'WebPage','@id':url+'#page','url':url,'name':title,'description':description,'inLanguage':lang,'isPartOf':{'@id':SITE+'/#website'},'author':{'@id':SITE+'/#person'}}
     image=SITE+'/assets/portrait-sm.webp' if key=='about' else SITE+(story.FILES['voyage.jpg'] if not key else '/assets/vessel.webp')
+    if editorial:
+        image=SITE+software.SHARES[lang,key]
+        graph.update({'@type':('CollectionPage' if key==software.HUB else 'Article'),
+                      'headline':entry['title'],'image':image,'datePublished':software.PUBLISHED,
+                      'mainEntityOfPage':url,'publisher':{'@id':SITE+'/#website'}})
+        if key!=software.HUB:graph['citation']=[r[4] for r in entry['rows']]
     if key=='field-guide':graph.update({'@type':'Article','headline':FIELD[lang]['title']})
     if key=='about':graph['mainEntity']={'@id':SITE+'/#person'}
     data={'@context':'https://schema.org','@graph':[
@@ -240,11 +252,14 @@ def new_doc(lang,key,assets,template='',labels=None):
     <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
     <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/identity/favicon.svg">
     <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>'''
+    if editorial:
+        if key!=software.HUB:head=head.replace('property="og:type" content="website"','property="og:type" content="article"')
+        head+=f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{image}"><meta name="author" content="{AR_PERSON if ar else PERSON}">'
     if lang in BASIC:
         head+=''.join(re.findall(r'<link rel="stylesheet"[^>]*>',template))
         body=template.split('</head>',1)[1].split('<main ',1)[0]
         body=body.replace('data-page="portfolio"',f'data-page="{key}"').replace(route(lang,'portfolio'),route(lang,key)).replace(route('en' if ar else 'ar','portfolio'),route('en' if ar else 'ar',key))
-        body+=f'<main id="main" tabindex="-1">{widget(lang) if key=="compare" else field_guide(lang) if key=="field-guide" else directory(lang,labels)}</main>'
+        body+=f'<main id="main" tabindex="-1">{software.page(lang,key,route,svg,AR_PERSON if ar else PERSON) if editorial else widget(lang) if key=="compare" else field_guide(lang) if key=="field-guide" else directory(lang,labels)}</main>'
         body+=template[template.index('<footer>'):template.index('</footer>')+9]
         body=body.replace(f' href="{route("en" if ar else "ar","portfolio")}" class="language"',f' href="{route("en" if ar else "ar",key)}" class="language"')
         body+=re.search(r'<script src="/assets/v/tools-[^>]+></script>',template)[0]
@@ -257,9 +272,12 @@ def new_doc(lang,key,assets,template='',labels=None):
 
 def apply(stage):
     story.install(stage)
+    software.install(stage)
     assets={}
     for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js']:
         data=(ROOT/name).read_bytes().replace(b'\r\n',b'\n')
+        if name in ('world.css','world.js'):
+            data+=b'\n'+(ROOT/('sphere_ui'+Path(name).suffix)).read_bytes().replace(b'\r\n',b'\n')+b'\n'
         path=Path(name)
         fingerprint=hashlib.sha256(data).hexdigest()[:18]
         url=f'/assets/v/{path.stem}-{fingerprint}{path.suffix}'
@@ -277,9 +295,11 @@ def apply(stage):
         match=re.search(r'<h1\b[^>]*>(.*?)</h1>',html,flags=re.S)
         name=' '.join(unescape(re.sub(r'<[^>]+>',' ',match[1])).split())
         pages[lang][key]=name
+    for lang in BASIC:
+        pages[lang].update({key:software.info(lang,key)['title'] for key in software.KEYS})
     new=[]
     for lang in LANGS:
-        for key in (('compare','explore','field-guide') if lang in BASIC else SHARED):
+        for key in (('compare','explore','field-guide',*software.KEYS) if lang in BASIC else SHARED):
             add=route(lang,key)
             path=stage/add[1:]/'index.html'
             assert not path.exists(),add
@@ -297,6 +317,11 @@ def apply(stage):
             other=re.search(r'<a href="([^"]*)" class="language"',old)[1]
             text=text.replace(old,header(old,lang,key,other))
             text=re.sub(r'<footer>.*?</footer>',lambda m:footer(m[0],lang),text,flags=re.S,count=1)
+            if key=='about':
+                text,count=re.subn(r'<p class="cv-platforms">.*?</p>',lambda _:software.systems(lang,route,svg),text,flags=re.S,count=1)
+                assert count==1
+            if key in ('library','ai','fieldnotes'):
+                text=text.replace('</main>',software.feature(lang,route,svg)+'</main>',1)
             if key in ('','about'):
                 text=re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">','',text)
                 text=text.replace('</head>',alt(key,LANGS)+'</head>')
