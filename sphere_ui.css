@@ -116,9 +116,9 @@
  #harbor.ds-harbor .ds-person{font-size:.98rem}
 }
 @media (prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
- ::view-transition-old(root){animation:sg-exit .14s ease-out both}
- ::view-transition-new(root){animation:sg-enter .25s .05s ease-out both}
+ /* Local entry effects do not depend on the next document opting in
+    before its first render. Links keep native history and scroll behavior. */
+ #main:not(:has(.ds-harbor)) h1{animation:sg-heading .32s ease-out}
  .sg-cover .sg-orb{animation:sg-orbit 1.8s cubic-bezier(.17,.66,.22,1) both}
  .sg-guide .sg-faq details[open]>p,.sg-done output{animation:sg-enter .34s ease-out both}
  .sg-tile,.sg-tile::before,.sg-tile .wi,.w-dock a .w-art,.w-cards>a,.w-actions a,.ds-harbor .ds-links a,.ds-reel button,.sg-foot a,.sg-rows .sg-row,.sg-checks label,.sg-systems li,.ds-picks button,.sg-work button{transition:transform .26s ease,box-shadow .26s ease,border-color .2s,color .2s,background-color .24s}
@@ -132,12 +132,12 @@
  .sg-row:hover{background:#f8fcfb}
  .ds-picks button:active,.sg-work button:active{transform:scale(.97)}
  #quick-cost .ds-track i{transition:width .36s cubic-bezier(.25,.72,.2,1)}
- .sg-cover h1{animation:sg-enter .5s ease-out}
+ #main .sg-cover h1{animation:sg-enter .5s ease-out}
 }
 @keyframes sg-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes sg-orbit{from{transform:rotate(-21deg) scale(.88);opacity:0}to{transform:rotate(0) scale(1)}}
 @keyframes sg-enter{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes sg-exit{to{opacity:0}}
+@keyframes sg-heading{from{opacity:.78;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media print{
  .sg-work .sg-actions,.sg-cover .sg-orb,.sg-cover nav,.sg-foot,.sg-tiles,.sg-faq{display:none!important}
  .sg-cover,.sg-guide .sg-cover :is(h1,p,a,.sg-by){color:black;background:white}
