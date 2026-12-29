@@ -149,3 +149,17 @@
  .sg-work select{appearance:none}
  .sg-work input{print-color-adjust:exact}
 }
+
+/* A single link to the research desk accompanies related content. */
+#main .rs-strip{display:flex;align-items:center;gap:.9rem;font:700 1.12rem/1.55 var(--wf);color:#07374a;background:linear-gradient(100deg,#e5f5ef,#f1f6fc);border-inline-start:.35rem solid #007467;text-decoration:none;padding:1.12rem 1.4rem;margin:1.4rem 0;border-radius:.45rem;overflow-wrap:anywhere}
+#main .rs-strip:hover b{text-decoration:underline;text-underline-offset:.2em}
+#main .rs-strip:focus-visible{outline:3px solid #075fa9;outline-offset:3px}
+.rs-strip .wi{flex:none;color:#006454}
+.rs-strip .wi-arrow{margin-inline-start:auto}
+.rs-strip small{display:block;color:#146056;font-size:.88rem}
+.sg-logo.sg-rossum,.sg-logo.sg-chatgpt,.sg-logo.sg-claude{background:#fff;max-width:100%;width:148px;justify-content:center}
+.sg-logo.sg-rossum{padding:24px}
+.sg-logo.sg-rossum img{width:84px}
+.sg-logo.sg-chatgpt img{width:124px}
+.sg-logo.sg-claude img{width:96px}
+@media print{#main .rs-strip{display:none}}

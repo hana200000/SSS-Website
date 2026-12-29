@@ -71,6 +71,8 @@ def index(root, rows, ar):
     rows.extend(leadership_rows(prefix,ar))
     import software_guides
     software_guides.index(rows,ar)
+    import research
+    research.index(rows,ar)
     rows[0][-1].update(count=len(rows),date=software_guides.PUBLISHED)
 
 

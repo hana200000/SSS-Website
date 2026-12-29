@@ -7,6 +7,7 @@ import cost_widget
 import decision_story as story
 import field_lab
 import software_guides as software
+import research
 import world_art as art
 from field_copy import FIELD
 
@@ -72,7 +73,7 @@ GROUPS=[
  (('Tools','الأدوات'),[
  ('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','compare','Quick cost check','مقارنة سريعة للتكلفة'),('note','decision','Decision memo','مذكرة القرار'),('chart','dashboard','Spend dashboard','لوحة الإنفاق'),('spark','ai','AI studio','أدوات الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
  (('Library','المكتبة'),[
- ('book','excellence','Excellence library','مكتبة التميّز'),('compare',software.HUB,*software.TITLE),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
+ ('book','excellence','Excellence library','مكتبة التميّز'),('chart',research.HUB,*research.TITLE),('compare',software.HUB,*software.TITLE),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
  (('About & services','عني وخدماتي'),[
  ('person','about','Executive CV','السيرة التنفيذية'),('case','portfolio','Leadership portfolio','ملف القيادة'),('chat','services/consulting','Advisory','الاستشارات'),('class','services/training','Training','التدريب'),('note','cases','Case studies','دراسات الحالة'),('grid','services','All services','جميع الخدمات')])
 ]
@@ -153,6 +154,7 @@ def widget(lang):
     <p class="w-tip">{svg('compass',24)}<span>{e(c["guide"])}</span></p></div>'''
 
 CATEGORIES=[
+ ('chart','Read research','اقرأ الأبحاث',' '.join(research.KEYS)),
  ('grid','Compare software','قارن الأنظمة',' '.join(software.KEYS)),
  ('bid','Plan and source','خطّط واطرح المنافسة','adviser brief sourcing-studio sourcing-studio/rfp sourcing-studio/negotiation sourcing-studio/renewals sourcing-studio/supplier-check sourcing-studio/onboarding templates playbooks toolkit renewal-memo'),
  ('compare','Compare and award','قارن العروض واتخذ القرار','compare decision lines allocation lab workbench calculators wording verify ai practice'),
@@ -225,9 +227,10 @@ def intl_shell(lang,key,body):
 def new_doc(lang,key,assets,template='',labels=None):
     c=TEXT[lang]
     ar=lang=='ar'
-    editorial=key in software.KEYS
+    editor=research if key in research.KEYS else software
+    editorial=key in editor.KEYS
     if editorial:
-        entry=software.info(lang,key)
+        entry=editor.info(lang,key)
         title,description=entry['title'],entry['description']
     else:title,description={'':(c.get('hero'),c.get('intro')),'about':(c['profile'],c.get('profileIntro')),
             'field-guide':(FIELD[lang]['title'],FIELD[lang]['intro']),'compare':(c['title'],c['summary']),'explore':(choose(lang,'Procurement directory','دليل المشتريات'),choose(lang,'Find procurement tools, templates, training and advice by task.','تصفّح أدوات المشتريات والنماذج والتدريب والاستشارات حسب المهمة.'))}[key]
@@ -236,11 +239,14 @@ def new_doc(lang,key,assets,template='',labels=None):
     graph={'@type':'ProfilePage' if key=='about' else 'WebPage','@id':url+'#page','url':url,'name':title,'description':description,'inLanguage':lang,'isPartOf':{'@id':SITE+'/#website'},'author':{'@id':SITE+'/#person'}}
     image=SITE+'/assets/portrait-sm.webp' if key=='about' else SITE+(story.FILES['voyage.jpg'] if not key else '/assets/vessel.webp')
     if editorial:
-        image=SITE+software.SHARES[lang,key]
-        graph.update({'@type':('CollectionPage' if key==software.HUB else 'Article'),
-                      'headline':entry['title'],'image':image,'datePublished':software.PUBLISHED,
+        image=SITE+editor.SHARES[lang,key]
+        graph.update({'@type':('CollectionPage' if key==editor.HUB else 'Article'),
+                      'headline':entry['title'],'image':image,'datePublished':editor.PUBLISHED,
                       'mainEntityOfPage':url,'publisher':{'@id':SITE+'/#website'}})
-        if key!=software.HUB:graph['citation']=[r[4] for r in entry['rows']]
+        if key!=editor.HUB:
+            citations=([url for _,url in research.sources(lang,key.split('/')[-1])] if editor is research else [r[4] for r in entry['rows']])
+            if citations:graph['citation']=citations
+            graph['dateModified']=editor.PUBLISHED
     if key=='field-guide':graph.update({'@type':'Article','headline':FIELD[lang]['title']})
     if key=='about':graph['mainEntity']={'@id':SITE+'/#person'}
     data={'@context':'https://schema.org','@graph':[
@@ -253,13 +259,13 @@ def new_doc(lang,key,assets,template='',labels=None):
     <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/identity/favicon.svg">
     <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>'''
     if editorial:
-        if key!=software.HUB:head=head.replace('property="og:type" content="website"','property="og:type" content="article"')
+        if key!=editor.HUB:head=head.replace('property="og:type" content="website"','property="og:type" content="article"')
         head+=f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{image}"><meta name="author" content="{AR_PERSON if ar else PERSON}">'
     if lang in BASIC:
         head+=''.join(re.findall(r'<link rel="stylesheet"[^>]*>',template))
         body=template.split('</head>',1)[1].split('<main ',1)[0]
         body=body.replace('data-page="portfolio"',f'data-page="{key}"').replace(route(lang,'portfolio'),route(lang,key)).replace(route('en' if ar else 'ar','portfolio'),route('en' if ar else 'ar',key))
-        body+=f'<main id="main" tabindex="-1">{software.page(lang,key,route,svg,AR_PERSON if ar else PERSON) if editorial else widget(lang) if key=="compare" else field_guide(lang) if key=="field-guide" else directory(lang,labels)}</main>'
+        body+=f'<main id="main" tabindex="-1">{editor.page(lang,key,route,svg,AR_PERSON if ar else PERSON) if editorial else widget(lang) if key=="compare" else field_guide(lang) if key=="field-guide" else directory(lang,labels)}</main>'
         body+=template[template.index('<footer>'):template.index('</footer>')+9]
         body=body.replace(f' href="{route("en" if ar else "ar","portfolio")}" class="language"',f' href="{route("en" if ar else "ar",key)}" class="language"')
         body+=re.search(r'<script src="/assets/v/tools-[^>]+></script>',template)[0]
@@ -273,8 +279,9 @@ def new_doc(lang,key,assets,template='',labels=None):
 def apply(stage):
     story.install(stage)
     software.install(stage)
+    research.install(stage)
     assets={}
-    for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js']:
+    for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js','research.css','research.js']:
         data=(ROOT/name).read_bytes().replace(b'\r\n',b'\n')
         if name in ('world.css','world.js'):
             data+=b'\n'+(ROOT/('sphere_ui'+Path(name).suffix)).read_bytes().replace(b'\r\n',b'\n')+b'\n'
@@ -296,10 +303,11 @@ def apply(stage):
         name=' '.join(unescape(re.sub(r'<[^>]+>',' ',match[1])).split())
         pages[lang][key]=name
     for lang in BASIC:
-        pages[lang].update({key:software.info(lang,key)['title'] for key in software.KEYS})
+        for editor in (software,research):
+            pages[lang].update({key:editor.info(lang,key)['title'] for key in editor.KEYS})
     new=[]
     for lang in LANGS:
-        for key in (('compare','explore','field-guide',*software.KEYS) if lang in BASIC else SHARED):
+        for key in (('compare','explore','field-guide',*software.KEYS,*research.KEYS) if lang in BASIC else SHARED):
             add=route(lang,key)
             path=stage/add[1:]/'index.html'
             assert not path.exists(),add
@@ -320,6 +328,8 @@ def apply(stage):
             if key=='about':
                 text,count=re.subn(r'<p class="cv-platforms">.*?</p>',lambda _:software.systems(lang,route,svg),text,flags=re.S,count=1)
                 assert count==1
+            if key in ('about','cases','excellence'):
+                text=text.replace('</main>','<div class="w-max">'+research.brief(lang,route,svg)+'</div></main>',1)
             if key in ('library','ai','fieldnotes'):
                 text=text.replace('</main>',software.feature(lang,route,svg)+'</main>',1)
             if key in ('','about'):
@@ -329,6 +339,10 @@ def apply(stage):
                 text=re.sub(r'(<main [^>]+>).*?</main>',lambda m:m[1]+homepage(lang,text)+'</main>',text,flags=re.S,count=1)
             text=text.replace('"inLanguage": ["en", "ar"]','"inLanguage": '+json.dumps(list(LANGS)))
         text=text.replace('</head>',assets['world.css']+'</head>',1).replace('</body>',assets['world.js']+'</body>',1)
+        if key in research.KEYS:
+            text=text.replace('</head>',assets['research.css']+'</head>',1)
+            if key.split('/')[-1] in (research.VOL,research.RENT,research.TEST):
+                text=text.replace('</body>',assets['research.js']+'</body>',1)
         if not key:
             text=re.sub(r'<link [^>]*href="/assets/vessel(?:-sm)?\.webp"[^>]*>','',text)
             text=text.replace('</head>',assets['decision_story.css']+'</head>',1).replace('</body>',assets['decision_story.js']+'</body>',1)

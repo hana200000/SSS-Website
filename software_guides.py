@@ -25,6 +25,7 @@ def install(stage):
         return link
     for key in ['odoo','sirion','zip']:
         MARKS[key]=asset(ROOT/'vendor-marks'/('mark-'+key+'.svg'))
+    MARKS['rossum']=asset(ROOT/'vendor-marks'/'mark-rossum.png')
     for lang in ('en','ar'):
         for key in KEYS:
             name='software-'+lang+'-'+key.split('/')[-1]+'.jpg'
@@ -66,14 +67,16 @@ def tiles(lang,route,svg,omit=''):
     return '<div class="sg-tiles">'+items+'</div>'
 
 def feature(lang,route,svg):
+    import research
     ar=lang=='ar'
     return f'''<section class="w-max sg-feature"><div class="w-heading"><div>
     <small>{'دليل اختيار الأنظمة' if ar else 'Buying guides'}</small>
     <h2>{'أيّ نظام يناسب احتياجك؟' if ar else 'Which system fits your team?'}</h2></div>
     <a href="{route(lang,HUB)}">{TITLE[ar]} {svg("arrow",18)}</a></div>
-    {tiles(lang,route,svg)}</section>'''
+    {tiles(lang,route,svg)}{research.brief(lang,route,svg)}</section>'''
 
 def page(lang,key,route,svg,person):
+    import research
     ar=lang=='ar'
     t=lambda en,arabic:arabic if ar else en
     home=route(lang)
@@ -95,23 +98,24 @@ def page(lang,key,route,svg,person):
     <a href="{route(lang,'sourcing-studio/rfp')}">{t("Build an RFP","أعدّ طلب عروض")} {svg("arrow",18)}</a></div>'''
     if key==HUB:
         return f'''<div class="sg-guide">{lead}<div class="w-max sg-body"><h2>{t('What are you buying?','ما الذي تنوي شراءه؟')}</h2>
-        {tiles(lang,route,svg)}<section class="sg-focus"><h2>{t('One test for every shortlist','اختبار واحد لجميع المرشحين')}</h2>
+        {tiles(lang,route,svg)}{research.brief(lang,route,svg,research.AI)}<section class="sg-focus"><h2>{t('One test for every shortlist','اختبار واحد لجميع المرشحين')}</h2>
         <p>{t('Choose an approved order. Ask the supplier to change the quantity after approval, show who must approve it again and export the original and revised records. Use fictional data. Give each supplier the same time and the same exception.','اختر أمر شراء معتمدًا. اطلب من المورّد تغيير الكمية بعد الاعتماد، وتحديد من يجب أن يعيد الموافقة، وتصدير السجلّين الأصلي والمعدّل. استخدم بيانات افتراضية، وامنح كل مورّد الوقت نفسه والحالة نفسها.')}</p></section>
         <p class="sg-source">{disclaimer}</p>{end}</div></div>'''
 
+    related=research.brief(lang,route,svg,research.AI) if key.endswith('/ai-procurement-tools') else ''
     cards=''
     columns=item['columns']
     for k,product,fit,proof,source in item['rows']:
         assert source.startswith('https://')
         cards+=f'''<section class="sg-row">
-        <div>{mark(k,svg)}<h3><bdi>{e(product)}</bdi></h3>
+        <div>{mark('rossum' if product=='Coupa + Rossum' else k,svg)}<h3><bdi>{e(product)}</bdi></h3>
         <a href="{e(source)}">{t('Product source','صفحة المنتج')} {svg('arrow',15)}</a></div>
         <div><b>{e(columns[1])}</b><p>{e(fit)}</p></div><div><b>{e(columns[2])}</b><p>{e(proof)}</p></div></section>'''
     options=''.join(f'<option>{e(row[1])}</option>' for row in item['rows'])
     checks=''.join(f'<label><input type="checkbox"><span>{e(step)}</span></label>' for step in item['steps'])
     questions=''.join(f'<details><summary>{e(question)}{svg("down",18)}</summary><p>{e(answer)}</p></details>' for question,answer in item['faq'])
     return f'''<article class="sg-guide">{lead}<div class="w-max sg-body">
-    <section class="sg-method"><h2>{t('How to compare','أساس المقارنة')}</h2><p>{e(item['method'])}</p>
+    {related}<section class="sg-method"><h2>{t('How to compare','أساس المقارنة')}</h2><p>{e(item['method'])}</p>
     <a href="#demo">{t('Jump to the demo checklist','انتقل إلى قائمة اختبار العرض')} {svg("down",17)}</a></section>
     <h2>{t('Where each product fits','متى يناسبك كل منتج؟')}</h2>
     <p class="sg-source">{disclaimer}</p>
