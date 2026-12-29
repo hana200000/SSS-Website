@@ -131,3 +131,9 @@ Use a fresh build and the same Python environment as the other Playwright checks
 * Test each of the two assessment tracks with all zeroes, all fours, one unknown and a low essential control. A missing rating must withhold the total. Check that verification and escalation are distinct and that the sample, first assessment and reassessment remain separate. Download the 90-day plan and compare it to the visible priorities.
 * Check the eight dashboard links at desktop and narrow widths. Compare the 9-column and 20-column imports, including a blank baseline, missing evidence, a documented zero, more than one order for the same event and missing effort. Unknown values must stay unknown. Confirm the view, filters and selected orders after changing language. Try an invalid replacement and confirm the previous data remains available.
 * Try print preview, keyboard navigation, no scripting, reduced motion, a failed language change and recovery. Export, clear, cancel and restore a local progress file. Verify the printed journey, one-stage handover, score report, CSV downloads and safe treatment of spreadsheet formulas. Never test with actual bids or identifying records.
+
+### Check the public release
+
+Once the production build reports success, run `python check_published.py` from the same checkout after building locally. It makes read-only requests to ss-sphere.com and stops at the first mismatch. It compares the sitemap, both homepages, the journey, dashboard, maturity review and both handover workbooks byte for byte. The smoke test complements a full link audit and browser checks.
+
+If the test fails, check the published revision and deployment log against the tip of the production branch. A successful Git push alone does not confirm publication. If a build was skipped, look for a newer queued or running deployment before deciding whether to retry. Preserve the last working release and avoid repeated pushes.
