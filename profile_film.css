@@ -1,0 +1,182 @@
+/* The short case shares the executive profile's type, colour and content edges. */
+#main .pf, #main .pf * {box-sizing:border-box}
+#main .pf [hidden] {display:none!important}
+#main .pf-watch, #main .cv .pf-watch {
+ display:inline-flex; gap:.56rem; align-items:center; justify-content:center; align-self:center;
+ color:#005d50; text-decoration:none; padding:.36rem .45rem; min-height:2.8rem;
+ font:700 .97rem/1.4 var(--wf); max-width:100%; border-radius:.5rem;
+}
+#main .pf-watch span, #main .pf-start span {
+ display:inline-grid; place-items:center; color:#053f40; background:var(--wl);
+ width:2rem; height:2rem; flex:none; border-radius:50%; transition:transform .23s ease,background .2s;
+}
+#main .pf-watch bdi {color:#415b65;font-size:.91rem;font-weight:500;font-variant-numeric:tabular-nums}
+#main .pf-watch:is(:focus-visible,:hover) span {background:#aee274;transform:scale(1.08)}
+#main .pf-watch:is(:focus-visible,:hover) {text-decoration:underline;text-underline-offset:.24em}
+#main #film {font:400 1rem/1.6 var(--wf); color:var(--wi); text-align:start; margin:0; padding:0; min-width:0; scroll-margin-block-start:0; overflow-wrap:anywhere}
+/* The global anchor padding already accounts for the fixed navigation.
+   Keep the previous row of CV links completely above the header. */
+@media screen and (height > 29em) {
+ html.nav-ready #main .cv #film {scroll-margin-block-start:-1.25rem}
+}
+#main .cv #film {background:linear-gradient(112deg,#eaf4f1 0%,#f6faf9 62%,#edf6f4)}
+#main #film .pf-layout {
+ display:grid; grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);
+ grid-template-areas:"screen copy" "screen links";
+ grid-template-rows:auto auto; align-content:center; align-items:center; column-gap:clamp(1.6rem,4.25vw,4.25rem);
+ width:min(76rem,100% - 2 * var(--edge-cv,0px));margin-inline:auto;padding:clamp(2.2rem,4.45vw,4rem) 0;
+}
+#main .w-about #film {border-block:1px solid #c9dcdb;margin-block:2.5rem}
+#main .w-about #film .pf-layout {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:clamp(1.3rem,3vw,2.3rem);padding-block:2.3rem}
+#main #film :is(p,ol,li,div,video,details,summary,h2) {min-width:0;max-width:100%;padding:0;margin:0;line-height:inherit;text-align:start}
+#main #film .pf-copy {grid-area:copy;align-self:end}
+#main #film #pf-label {
+ display:flex;align-items:center;gap:.58rem;color:#006052;letter-spacing:.08em;
+ text-transform:uppercase;font:700 .82rem/1.6 var(--wf);margin-bottom:.75rem;
+}
+#main #film #pf-title {font:400 clamp(1.9rem,3.15vw,3.02rem)/1.1 var(--wt);letter-spacing:-.032em;color:#082a41;text-wrap:balance}
+#main .w-about #film #pf-title {font-size:clamp(1.75rem,2.6vw,2.5rem)}
+#main #film .pf-intro {font:400 clamp(1.01rem,1.18vw,1.15rem)/1.6 var(--wf);color:#2d4956;margin-top:1rem;text-wrap:pretty}
+#main #film .pf-screen {grid-area:screen}
+#main #film .pf-frame {
+ position:relative;isolation:isolate;aspect-ratio:16/9;border-radius:1rem;
+ box-shadow:0 14px 32px -17px #03334d75; background:#032635;
+}
+#main #film #case-video {border:0;display:block;width:100%;height:100%;aspect-ratio:16/9;border-radius:inherit;object-fit:contain;background:#032635;direction:ltr}
+#main #film #case-video:fullscreen {border-radius:0;width:100vw;height:100vh}
+#main #film .pf-start {
+ appearance:none;position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;
+ background:none;padding:0 0 6%;cursor:pointer;color:white;border:none;border-radius:inherit;width:100%;height:100%;
+}
+#main #film .pf-start span {
+ width:clamp(2.75rem,4.25vw,3.6rem);height:auto;aspect-ratio:1/1;
+ box-shadow:0 0 0 .3rem #ffffff36,0 5px 18px #00253170;
+}
+#main #film .pf-start svg {width:46%;height:46%}
+#main #film .pf-start:is(:hover,:focus-visible) span {transform:scale(1.09);background:#e1ffaf}
+#main #film .pf-start bdi {
+ position:absolute;right:3%;bottom:5%;font:700 .86rem/1.35 var(--wf);
+ color:#fff;letter-spacing:0;background:#031f2ce8;border-radius:.3rem;padding:.16em .48em
+}
+#main #film .pf-options {display:flex;justify-content:space-between;align-items:baseline;gap:.15rem .8rem;flex-wrap:wrap;margin-top:.54rem}
+#main #film .pf-text {background:none;border:0;flex:1 1 auto}
+#main #film .pf-text[open] {flex:1 1 100%}
+#main #film .pf-text summary, #main #film .pf-file {
+ display:flex;gap:.45rem;align-items:center;justify-content:flex-start;
+ list-style:none;width:fit-content;padding:.35rem .12rem;min-height:2.75rem;
+ text-decoration:none;color:#006052;cursor:pointer;font:700 .94rem/1.5 var(--wf);border-radius:.3rem;
+}
+#main #film .pf-text summary::-webkit-details-marker, #main #film .pf-text summary::after {display:none}
+#main #film .pf-text[open] .wi-down {transform:rotate(180deg)}
+#main #film .pf-file {font-weight:500;color:#385967;margin-inline-start:auto}
+#main #film .pf-text ol {list-style:none;padding:.65rem 1.05rem;background:#ffffff;border:1px solid #c9dcdb;border-radius:.75rem}
+#main #film .pf-text li {display:flex;align-items:baseline;gap:.9rem;list-style:none;padding:.63rem 0;font:400 .99rem/1.57 var(--wf);color:#274751}
+#main #film .pf-text li+li {border-block-start:1px solid #dfe9e6}
+#main #film .pf-text li::before {display:none}
+#main #film .pf-text li bdi {color:#006554;font:700 .88rem/1 var(--wf);font-variant-numeric:tabular-nums;flex:none}
+#main #film .pf-links {grid-area:links;align-self:start;display:flex;align-items:center;gap:.35rem 1.25rem;flex-wrap:wrap;margin-top:1.35rem}
+#main #film .pf-links a {display:inline-flex;align-items:center;justify-content:center;gap:.58rem;
+ font:700 .96rem/1.5 var(--wf);text-decoration:none;color:#005f53;min-height:2.8rem;max-width:100%;text-wrap:pretty}
+#main #film .pf-links .pf-try {background:#006554;color:white;border-radius:.55rem;padding:.72rem 1rem}
+#main #film .pf-links .pf-try:hover {background:#004f44}
+#main #film .pf-options a:hover,#main #film summary:hover,#main #film .pf-portfolio:hover {text-decoration:underline;text-underline-offset:.22em}
+#main #film .pf-failure {padding:1rem;margin-top:.8rem;background:#fff3d7;color:#723d08;border-radius:.5rem;font-weight:600}
+#main #film :is(a,summary,video,button):focus-visible,#main a.pf-watch:focus-visible {outline:3px solid #124d9a;outline-offset:4px}
+#main #film .pf-frame:focus-within {box-shadow:0 0 0 3px #bbe67e,0 0 0 6px #006554}
+#main #film .pf-frame:fullscreen {box-shadow:none}
+[dir=rtl] #main #film #pf-title,html:is([lang=zh-Hans],[lang=hi],[lang=ja]) #main #film #pf-title {font-weight:700;line-height:1.46;letter-spacing:normal}
+[dir=rtl] #main #film #pf-label,html:is([lang=zh-Hans],[lang=hi],[lang=ja]) #main #film #pf-label {letter-spacing:normal;font-size:.95rem}
+[dir=rtl] #main #film .wi-arrow {transform:scaleX(-1)}
+[dir=rtl] #main #film :is(.pf-intro,.pf-text li) {line-height:1.82}
+[dir=rtl] #main #film :is(.pf-options a,summary,.pf-links a) {font-size:1rem}
+@media (max-width:60rem) {
+ #main #film .pf-layout,#main .w-about #film .pf-layout {
+  grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "screen" "links";
+  max-width:42rem;row-gap:1.25rem;padding-block:2.4rem;
+ }
+ #main #film .pf-links {margin:0}
+ #main #film .pf-frame {border-radius:.8rem}
+}
+@media (max-width:38rem) {
+ #main #film .pf-layout, #main .w-about #film .pf-layout {padding-block:1.8rem;row-gap:1.05rem}
+ #main #film #pf-label {margin-bottom:.5rem}
+ #main #film .pf-intro {margin-top:.72rem}
+ #main #film .pf-options {margin-top:.35rem;column-gap:.55rem}
+ #main #film .pf-options :is(a,summary) {font-size:.88rem}
+ #main #film .pf-links {justify-content:start;column-gap:1rem}
+ #main #film .pf-start {padding-bottom:4%}
+ #main #film .pf-start bdi {font-size:.76rem}
+ #main .cv .cv-action .pf-watch {margin-inline:auto}
+ #main #film .pf-text ol {padding:.45rem .68rem}
+ #main #film .pf-text li {gap:.65rem}
+}
+@media (prefers-reduced-motion:reduce) {
+ #main #film *,#main .pf-watch span {transition:none!important}
+ #main .pf-watch:is(:focus-visible,:hover) span,#main #film .pf-start:is(:hover,:focus-visible) span {transform:none}
+}
+@media print {
+ #main #film,#main .cv .pf-watch,#main .w-about .pf-watch {display:none!important}
+}
+
+/* Keep controls and translations outside the image so the amount remains legible. */
+#main #film .pf-player {border-radius:1rem;box-shadow:0 14px 32px -17px #03334d75;background:#042635}
+#main #film .pf-frame {box-shadow:none;overflow:hidden}
+#main #film .pf-frame:focus-within {box-shadow:none}
+#main #film .pf-player:has(.pf-start:focus-visible) {outline:3px solid #115596;outline-offset:4px}
+#main #film .pf-start {text-decoration:none;gap:0}
+#main #film .pf-ready .pf-frame {border-end-start-radius:0;border-end-end-radius:0}
+#main #film .pf-ready video {cursor:pointer}
+#main #film .pf-wait {
+ position:absolute;bottom:.55rem;inset-inline-start:.75rem;color:#fff;background:#062535ef;
+ padding:.24rem .6rem;border-radius:.35rem;pointer-events:none;font:700 .89rem/1.5 var(--wf)
+}
+#main #film .pf-controls {
+ display:flex;align-items:center;gap:.3rem;min-height:3.2rem;flex-wrap:wrap;
+ padding:.15rem .45rem;font:600 .82rem/1 var(--wf);color:white;background:#042635;
+ border-end-start-radius:inherit;border-end-end-radius:inherit;
+}
+#main #film .pf-controls button, #main #film .pf-controls input {
+ flex:none;display:inline-grid;place-items:center;min-inline-size:clamp(44px,2.75rem,56px);height:clamp(44px,2.75rem,56px);
+ border:0;background:none;box-shadow:none;cursor:pointer;border-radius:.5rem;padding:0;margin:0;
+ width:auto;color:inherit;font:inherit;letter-spacing:normal;
+}
+#main #film .pf-controls button[aria-pressed=true] {color:#d2ff99;text-decoration:underline;text-underline-offset:.23em}
+#main #film .pf-controls button:hover {background:#174858}
+#main #film .pf-controls :focus-visible {outline:2px solid #dafa95;outline-offset:-2px}
+#main #film .pf-controls .pf-seek {
+ display:block;flex:1 1 2.75rem;min-width:2.75rem;max-width:100%;width:0;
+ appearance:auto;accent-color:#c8f699;direction:ltr;
+}
+#main #film .pf-time {margin-inline:.32rem;white-space:nowrap;color:#ecfbfa;font:600 .8rem/1.4 var(--wf);font-variant-numeric:tabular-nums}
+#main #film .pf-controls .pf-toggle {color:#caff91}
+#main #film .pf-toggle:not(.is-playing) svg+svg,#main #film .pf-toggle.is-playing svg:first-child,
+#main #film .pf-full:not(.is-full) path+path,#main #film .pf-full.is-full path:first-child {display:none}
+#main #film .pf-captions {
+ display:grid;align-items:center;background:#073343;color:white;padding:min(.55rem,12px) min(.8rem,14px);
+ font:500 clamp(.94rem,1.21vw,1.13rem)/1.46 var(--wf);text-align:center;text-wrap:balance;
+}
+#main #film .pf-captions span {grid-area:1/1;visibility:hidden}
+#main #film .pf-captions span.is-current {visibility:visible}
+#main #film .pf-player:fullscreen {
+ display:flex;flex-direction:column;width:100%;height:100%;background:#001923;
+ border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#main #film .pf-player:fullscreen .pf-frame {flex:1;min-height:0;width:100%;border-radius:0}
+#main #film .pf-player:fullscreen :is(.pf-controls,.pf-captions) {flex-shrink:0;width:100%}
+#main #film .pf-player:fullscreen .pf-captions {font-size:clamp(.95rem,2.4vw,1.7rem)}
+@media(max-width:38rem){
+ #main #film .pf-player {border-radius:.8rem}
+ #main #film .pf-controls {gap:0;padding-inline:.15rem}
+ #main #film .pf-time {font-size:.74rem;margin-inline:.18rem}
+}
+
+#main #film .pf-frame #case-video {position:absolute;inset:0;margin:auto}
+@media screen and (orientation:landscape) and (max-height:29em) {
+ /* Fit the image, subtitles and controls together even on a short viewport. */
+ #main #film .pf-ready:not(:fullscreen) {
+  width:clamp(min(100%,260px),calc(177.77svh - 8.8rem),100%);margin-inline:auto
+ }
+ #main #film .pf-ready:not(:fullscreen):has(.pf-captions:not([hidden])) {
+  width:clamp(min(100%,260px),calc(177.77svh - 14.5rem),100%)
+ }
+}

@@ -113,3 +113,11 @@ Test the analysis filter, finder, empty and filled imports, duplicate rows, inva
 The calculation and continuity pages share method_locale.js, bundled at build time. Change the interface language from both header and footer and check that rows, assumptions, pins, invalid data, undo and continuity settings survive. A failed language request must leave the original page usable. Check that edited data stays out of requests, URLs, browser storage and history state.
 
 Run `python -B check_playback.py ss-public --engines chromium firefox webkit` with Playwright installed to verify first-tap pause, pointer and keyboard controls, and reduced motion in both directions.
+
+## Profile film and keyboard paths
+
+After running `python3 build_site.py`, run `python3 check_profile_film.py`, `python3 check_methods.py` and `node check_methods.cjs`. The profile check covers the nine language routes, two silent cuts, transcripts, seven subtitle files, local assets, calculator links and the person and video metadata. The keyboard checks cover the skip links on both editions of all six analysis tools.
+
+Use a fresh browser context on `/about/#film`, `/ar/about/#film` and each translated profile. Confirm there is no movie request before play. Check both play links, pause, the keyboard slider, replay, full screen and, where present, the subtitle switch. At 8 seconds the SAR 60,000 amount should be clear of the controls and captions. Try a 320-pixel viewport, landscape and enlarged text. On a local test server, block the first video file, then both files. Check the alternate format and the transcript fallback. With scripting disabled, check the direct MP4 and transcript. The calculator link should open the same downtime example.
+
+Verify the CV download and leadership inquiry path without sending a form. Use only sample data to test the jump to results before and after an import. For a production check, verify the video MIME types, byte ranges and the exact built files. Keep raw footage, masters, and review evidence outside the deployment directory.

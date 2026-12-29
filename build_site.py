@@ -22,6 +22,7 @@ import excellence
 import design
 import leadership
 import world
+import profile_film
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / 'ss-public'
@@ -74,6 +75,7 @@ if __name__ == '__main__':
         design.apply(stage)
         leadership.apply(stage)
         world.apply(stage)
+        profile_film.install(stage, world.LANGS, world.route, world.svg)
         if OUTPUT.exists():
             if OUTPUT.is_symlink() or not (OUTPUT / 'assets' / 'pavilion.css').exists():
                 raise ValueError('Unexpected build output folder')

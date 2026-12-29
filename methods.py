@@ -197,13 +197,14 @@ def workbench(lang,slug,route,svg):
         <div id="mx-files" hidden><p>{limit} · {t("CSV, UTF-8, up to 500 KB. Keep these column names in order. Use codes for sensitive names.","ملف CSV بترميز UTF-8 حتى 500 كيلوبايت. حافظ على ترتيب أسماء الأعمدة. استخدم رموزًا بدلًا من الأسماء الحساسة.")}</p>
         <ul>{columns}</ul>{blank}<label>{t("Choose a CSV file","اختر ملف CSV")}<input type="file" id="mx-upload" accept="text/csv,.csv"></label>
         <div role="alert" id="mx-file-error"></div></div>
+        <a class="mx-jump" href="#mx-view" tabindex="0">{t("Skip inputs and view results","تخطَّ إدخال البيانات واعرض النتائج")}</a>
         <div id="mx-history" hidden><button type="button" id="mx-undo">{t("Undo replacement","تراجع عن الاستبدال")}</button></div>
         {settings}<div id="mx-fields"></div>
         <div class="mx-inputbar">{add}<button type="button" id="mx-save">{t("Save rows as CSV","حفظ الصفوف CSV")}</button></div>
         <p class="mx-note">{t("Use anonymous data. Calculations run in this tab. Export results to keep your settings and inputs.","استخدم بيانات بلا أسماء. يجري الحساب في هذا التبويب. صدّر النتائج للاحتفاظ بالإعدادات والمدخلات.")}</p>
         <a class="mx-view" href="#mx-view">{t("View results","عرض النتائج")}{svg("up",15)}</a>
       </section>
-      <section class="mx-view" id="mx-view" aria-labelledby="mx-question">
+      <section class="mx-view" id="mx-view" tabindex="-1" aria-labelledby="mx-question">
         <div class="mx-top"><h2 id="mx-question">{e(m["ask"][ar])}</h2><span class="mx-live" id="mx-live"></span></div>
         <div id="mx-output"></div><div id="mx-error" role="alert"></div>
         <div id="mx-alternative"></div><div id="mx-comparison"></div>
@@ -240,7 +241,11 @@ def method(lang,slug,route,svg):
 def page(lang,key,route,svg,person):
     slug=key.split('/')[-1]
     body=principles(lang,route,svg) if key==PRINCIPLES else workbench(lang,slug,route,svg)+method(lang,slug,route,svg)
-    return f'<article class="mx w-max">{intro(lang,key,route,svg,person)}{body}{tail(lang,key,route,svg,person)}</article>'
+    jump=''
+    if key!=PRINCIPLES:
+        label='انتقل إلى نتيجة التحليل' if lang=='ar' else 'Skip to analysis results'
+        jump=f'<a class="mx-jump mx-direct" href="#mx-view" tabindex="0">{label}</a>'
+    return f'<article class="mx w-max">{jump}{intro(lang,key,route,svg,person)}{body}{tail(lang,key,route,svg,person)}</article>'
 
 # Collections which previously had their own navigation but no toolkit search entry.
 OTHER=[

@@ -74,12 +74,18 @@ def main():
             assert modules==[tag['src'] for tag in Page(other+key+'/').tags('script') if tag.get('src')]
             bundle=content(modules[-1]).decode('utf8')
             assert 'function transferLanguage(' in bundle and 'sessionStorage' not in bundle and 'localStorage' not in bundle
+            jumps=[a for a in page.tags('a') if 'mx-jump' in a.get('class','').split()]
             if key==data.PRINCIPLES:
+                assert not jumps
                 assert len([x for x in page.tags('section') if 'mp-step' in x.get('class','')])==10
                 assert len([x for x in page.tags('input') if x.get('type')=='range'])>=2
                 assert len([x for x in page.tags('div') if x.get('class')=='mp-paper'])==3
                 assert any(x.get('id')=='mp-print' for x in page.tags('button'))
                 continue
+            # At entry and after import, bypass all fields, including a 250-row grid.
+            assert len(jumps)==2 and 'mx-direct' in jumps[0]['class'].split()
+            assert all(a.get('href')=='#mx-view' and a.get('tabindex')=='0' for a in jumps)
+            assert any(a.get('id')=='mx-view' and a.get('tabindex')=='-1' for a in page.tags('section'))
             slug=key.split('/')[-1]
             assert article['hasPart']['@type']=='WebApplication' and wire in page.urls()
             spec=next(x['data-model']for x in page.tags('section')if x.get('id')=='analysis')

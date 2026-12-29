@@ -1,4 +1,12 @@
 /* SS Sphere · Procurement toolkit */
+/* Keyboard paths to the decision panel at entry and after choosing a file. */
+.mx .mx-jump.mx-direct{display:none}
+.mx:has(.mx-panels:not([hidden])) .mx-jump.mx-direct{display:inline-flex}
+.mx .mx-jump:not(:focus){position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%);pointer-events:none}
+.mx .mx-jump:focus{position:fixed;inset-inline:1rem;bottom:1rem;margin-inline:auto;max-width:calc(100vw - 2rem);padding:.75rem 1.15rem;color:#082c3d;background:#d4fa8d;outline:3px solid #006454;outline-offset:2px;box-shadow:0 0 0 6px white,0 5px 26px #082c3d52;z-index:110;text-align:center}
+.mx .mx-panels:has(.mx-jump:focus){animation:none}
+.mx #mx-view:focus-visible{outline:3px solid #006454;outline-offset:3px}
+@media print{.mx .mx-jump{display:none!important}}
 .mx{--line:#cfdfdc;--quiet:#42616e;--mint:#85e5cf;--lime:#d4fa8d;--night:#082c3d}
 .mx{padding-block:1.8rem 4rem;overflow-wrap:anywhere}
 .mx [hidden]{display:none!important}
