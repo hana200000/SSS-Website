@@ -8,6 +8,7 @@ import decision_story as story
 import field_lab
 import software_guides as software
 import research
+import methods
 import world_art as art
 from field_copy import FIELD
 
@@ -34,6 +35,7 @@ def svg(name,sz=21):
      'person':'M8 8a4 4 0 1 1 8 0 4 4 0 1 1-8 0M4 21v-2a8 6 0 0 1 16 0v2',
      'globe':'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20',
      'arrow':'M3 12h17m-6-6 6 6-6 6',
+     'download':'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
      'down':'M6 9l6 6 6-6','up':'M6 15l6-6 6 6',
      'grid':'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
      'check':'m4 12 5 5L20 6',
@@ -71,9 +73,9 @@ def language(lang,key,paired=''):
 
 GROUPS=[
  (('Tools','الأدوات'),[
- ('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','compare','Quick cost check','مقارنة سريعة للتكلفة'),('note','decision','Decision memo','مذكرة القرار'),('chart','dashboard','Spend dashboard','لوحة الإنفاق'),('spark','ai','AI studio','أدوات الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
+ ('grid','toolkit','Analysis & templates','التحليل والنماذج'),('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','compare','Quick cost check','مقارنة سريعة للتكلفة'),('note','decision','Decision memo','مذكرة القرار'),('chart','dashboard','Spend dashboard','لوحة الإنفاق'),('spark','ai','AI studio','أدوات الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
  (('Library','المكتبة'),[
- ('book','excellence','Excellence library','مكتبة التميّز'),('chart',research.HUB,*research.TITLE),('compare',software.HUB,*software.TITLE),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
+ ('book','excellence','Excellence library','مكتبة التميّز'),('check',methods.PRINCIPLES,*methods.PR['short']),('chart',research.HUB,*research.TITLE),('compare',software.HUB,*software.TITLE),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
  (('About & services','عني وخدماتي'),[
  ('person','about','Executive CV','السيرة التنفيذية'),('case','portfolio','Leadership portfolio','ملف القيادة'),('chat','services/consulting','Advisory','الاستشارات'),('class','services/training','Training','التدريب'),('note','cases','Case studies','دراسات الحالة'),('grid','services','All services','جميع الخدمات')])
 ]
@@ -111,7 +113,7 @@ def shortcuts(lang):
     data=[('brief','sourcing-studio/rfp','Build an RFP','أعدّ طلب عروض','Scope & scoring','النطاق والتقييم'),
           ('chart','dashboard','Dashboard','لوحة الأداء','Spend & suppliers','الإنفاق والمورّدون'),
           ('book','excellence','Excellence library','مكتبة التميّز','Guides & templates','الأدلة والنماذج'),
-          ('compass','explore','All tools & pages','جميع الأدوات والصفحات','Browse by task','اختر حسب المهمة')]
+          ('compass','toolkit','Analysis tools','أدوات التحليل','ABC & Kraljic','ABC وكرالجيك')]
     result=f'<nav id="quick-start" class="w-dock w-max" aria-label="{t("Quick links","روابط سريعة")}">'
     for ico,path,en,ar,sub,sub_ar in data:
         result+=f'<a href="{route(lang,path)}">{art.badge(ico)}<span><b>{e(t(en,ar))}</b><small>{e(t(sub,sub_ar))}</small></span>{svg("arrow",17)}</a>'
@@ -154,9 +156,10 @@ def widget(lang):
     <p class="w-tip">{svg('compass',24)}<span>{e(c["guide"])}</span></p></div>'''
 
 CATEGORIES=[
+ ('grid','Analyse and learn','حلّل وتعلّم',' '.join([methods.HUB,*methods.KEYS])),
  ('chart','Read research','اقرأ الأبحاث',' '.join(research.KEYS)),
  ('grid','Compare software','قارن الأنظمة',' '.join(software.KEYS)),
- ('bid','Plan and source','خطّط واطرح المنافسة','adviser brief sourcing-studio sourcing-studio/rfp sourcing-studio/negotiation sourcing-studio/renewals sourcing-studio/supplier-check sourcing-studio/onboarding templates playbooks toolkit renewal-memo'),
+ ('bid','Plan and source','خطّط واطرح المنافسة','adviser brief sourcing-studio sourcing-studio/rfp sourcing-studio/negotiation sourcing-studio/renewals sourcing-studio/supplier-check sourcing-studio/onboarding templates playbooks renewal-memo'),
  ('compare','Compare and award','قارن العروض واتخذ القرار','compare decision lines allocation lab workbench calculators wording verify ai practice'),
  ('chart','Check spend and performance','راجع الإنفاق والأداء','dashboard sourcing-studio/spend-review procurement-index assessment savings spend value desk audit invoice staffing workbooks'),
  ('book','Find a guide','ابحث عن دليل','excellence field-guide library dictionary books fieldnotes fieldnotes/renewal fieldnotes/savings fieldnotes/supplier-risk insights journal library/linkedin highlights gcc industries reading-access guides/continuity guides/scorecards guides/supply-risk'),
@@ -218,7 +221,7 @@ def intl_shell(lang,key,body):
     text=story.COPY[lang].split('|')
     for target,label,icon in [('sourcing-studio','studio','bid'),('excellence','library','book'),('dashboard','dashboard','chart')]:
         more+=f'<div>{svg(icon,24)}<b>{e(c[label])}</b><a lang="en" hreflang="en" href="{route("en",target)}">English</a><a lang="ar" hreflang="ar" dir="rtl" href="{route("ar",target)}">العربية</a></div>'
-    for target,label,icon in [('portfolio',text[20],'case'),('privacy',text[18],'check'),('accessibility',text[19],'person')]:
+    for target,label,icon in [('toolkit',c['toolkit'],'grid'),('procurement-principles',c['principles'],'check'),('research',c['research'],'note'),('portfolio',text[20],'case'),('privacy',text[18],'check'),('accessibility',text[19],'person')]:
         more+=f'<div>{svg(icon,24)}<b>{e(label)}</b><a lang="en" hreflang="en" href="{route("en",target)}">English</a><a lang="ar" hreflang="ar" dir="rtl" href="{route("ar",target)}">العربية</a></div>'
     return f'''<body class="w-local"><a class="w-skip" href="#main">{e(c['skip'])}</a><header><div class="w-max">{logo}<nav>{nav}</nav>{language(lang,key)}</div></header>
     <main id="main" tabindex="-1">{body}</main><footer><div class="w-max"><h2>{e(c['more'])}</h2><p>{e(c['langs'])}</p><div class="w-more">{more}</div>
@@ -227,7 +230,7 @@ def intl_shell(lang,key,body):
 def new_doc(lang,key,assets,template='',labels=None):
     c=TEXT[lang]
     ar=lang=='ar'
-    editor=research if key in research.KEYS else software
+    editor=methods if key in methods.KEYS else research if key in research.KEYS else software
     editorial=key in editor.KEYS
     if editorial:
         entry=editor.info(lang,key)
@@ -244,7 +247,7 @@ def new_doc(lang,key,assets,template='',labels=None):
                       'headline':entry['title'],'image':image,'datePublished':editor.PUBLISHED,
                       'mainEntityOfPage':url,'publisher':{'@id':SITE+'/#website'}})
         if key!=editor.HUB:
-            citations=([url for _,url in research.sources(lang,key.split('/')[-1])] if editor is research else [r[4] for r in entry['rows']])
+            citations=entry['sources'] if editor is methods else ([url for _,url in research.sources(lang,key.split('/')[-1])] if editor is research else [r[4] for r in entry['rows']])
             if citations:graph['citation']=citations
             graph['dateModified']=editor.PUBLISHED
     if key=='field-guide':graph.update({'@type':'Article','headline':FIELD[lang]['title']})
@@ -252,6 +255,7 @@ def new_doc(lang,key,assets,template='',labels=None):
     data={'@context':'https://schema.org','@graph':[
         {'@type':'WebSite','@id':SITE+'/#website','name':BRAND,'url':SITE+'/','inLanguage':list(LANGS)},
         {'@type':'Person','@id':SITE+'/#person','name':PERSON,'alternateName':AR_PERSON,'url':SITE+'/about/','sameAs':[LINKED,X],'image':SITE+'/assets/portrait-sm.webp','knowsLanguage':['ar','en']},graph]}
+    if editor is methods:methods.enrich(data,lang,key,SITE,route)
     altlinks=alt(key,LANGS if key in SHARED else BASIC)
     head=f'''<!doctype html><html lang="{lang}" dir="{"rtl" if ar else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{e(title)}</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{url}">{altlinks}
@@ -262,6 +266,7 @@ def new_doc(lang,key,assets,template='',labels=None):
         if key!=editor.HUB:head=head.replace('property="og:type" content="website"','property="og:type" content="article"')
         head+=f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{image}"><meta name="author" content="{AR_PERSON if ar else PERSON}">'
     if lang in BASIC:
+        head+=''.join(re.findall(r'<link rel="preload"[^>]*as="font"[^>]*>',template))
         head+=''.join(re.findall(r'<link rel="stylesheet"[^>]*>',template))
         body=template.split('</head>',1)[1].split('<main ',1)[0]
         body=body.replace('data-page="portfolio"',f'data-page="{key}"').replace(route(lang,'portfolio'),route(lang,key)).replace(route('en' if ar else 'ar','portfolio'),route('en' if ar else 'ar',key))
@@ -280,9 +285,20 @@ def apply(stage):
     story.install(stage)
     software.install(stage)
     research.install(stage)
+    methods.install(stage)
     assets={}
-    for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js','research.css','research.js']:
+    for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js','research.css','research.js','methods.css','methods_hub.css','analysis_math.js','methods.js','continuity_case.js']:
         data=(ROOT/name).read_bytes().replace(b'\r\n',b'\n')
+        if name in ('methods.js','continuity_case.js'):
+            locale=(ROOT/'method_locale.js').read_bytes().replace(b'\r\n',b'\n')
+            data=b"(()=>{'use strict';\n"+locale+b'\n'+data+b'\n})();\n'
+        if name=='world.css':
+            # Use the same font resources as the shell. The secondary files cover rare characters.
+            for file,alias,face in [('latin-faces.css','DM','WorldText'),('arabic-faces.css','NA','WorldAr')]:
+                original=(ROOT/file).read_text(encoding='utf8')
+                rules=re.findall(r'@font-face\{font-family:'+alias+r';[^}]+\}',original)
+                assert len(rules)==4
+                data=('\n'.join(rules).replace('font-family:'+alias+';','font-family:'+face+';')+'\n').encode('utf8')+data
         if name in ('world.css','world.js'):
             data+=b'\n'+(ROOT/('sphere_ui'+Path(name).suffix)).read_bytes().replace(b'\r\n',b'\n')+b'\n'
         path=Path(name)
@@ -303,11 +319,11 @@ def apply(stage):
         name=' '.join(unescape(re.sub(r'<[^>]+>',' ',match[1])).split())
         pages[lang][key]=name
     for lang in BASIC:
-        for editor in (software,research):
+        for editor in (software,research,methods):
             pages[lang].update({key:editor.info(lang,key)['title'] for key in editor.KEYS})
     new=[]
     for lang in LANGS:
-        for key in (('compare','explore','field-guide',*software.KEYS,*research.KEYS) if lang in BASIC else SHARED):
+        for key in (('compare','explore','field-guide',*software.KEYS,*research.KEYS,*methods.KEYS) if lang in BASIC else SHARED):
             add=route(lang,key)
             path=stage/add[1:]/'index.html'
             assert not path.exists(),add
@@ -339,12 +355,16 @@ def apply(stage):
                 text=re.sub(r'(<main [^>]+>).*?</main>',lambda m:m[1]+homepage(lang,text)+'</main>',text,flags=re.S,count=1)
             text=text.replace('"inLanguage": ["en", "ar"]','"inLanguage": '+json.dumps(list(LANGS)))
         text=text.replace('</head>',assets['world.css']+'</head>',1).replace('</body>',assets['world.js']+'</body>',1)
+        if lang in BASIC:text=methods.integrate(text,lang,key,route,svg,assets)
         if key in research.KEYS:
             text=text.replace('</head>',assets['research.css']+'</head>',1)
             if key.split('/')[-1] in (research.VOL,research.RENT,research.TEST):
                 text=text.replace('</body>',assets['research.js']+'</body>',1)
         if not key:
             text=re.sub(r'<link [^>]*href="/assets/vessel(?:-sm)?\.webp"[^>]*>','',text)
+            sizes=', '.join(f'{story.FILES[f"voyage-{w}.webp"]} {w}w' for w in story.SIZES)
+            preload=f'<link rel="preload" as="image" imagesrcset="{sizes}" imagesizes="100vw" fetchpriority="high">'
+            text=re.sub(r'<meta name="viewport"[^>]*>',lambda m:m[0]+preload,text,count=1)
             text=text.replace('</head>',assets['decision_story.css']+'</head>',1).replace('</body>',assets['decision_story.js']+'</body>',1)
         path.write_bytes(text.encode('utf8'))
     additions=''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in new)

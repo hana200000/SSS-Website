@@ -140,16 +140,30 @@
   }
   frames[0].addEventListener('error',firstError,{once:true});
   buttons.forEach((button,index)=>button.addEventListener('click',()=>{stop();show(index)}));
-  // A pointer press on Pause must not turn into Play when the button takes focus.
-  let pressing=false;
-  player.addEventListener('pointerdown',()=>{pressing=true});
-  ['pointerup','pointercancel'].forEach(type=>window.addEventListener(type,()=>{pressing=false}));
-  player.addEventListener('click',()=>{
+  // Touch browsers can send focusin between pointerup and click. Keep the
+  // intended action through that sequence so the first tap really pauses.
+  let press=null,releaseTimer;
+  function clearPress(){clearTimeout(releaseTimer);press=null}
+  player.addEventListener('pointerdown',ev=>{
+    if(ev.button!==0||!ev.isPrimary)return;
+    clearPress();
+    press={id:ev.pointerId,play:!running};
+  });
+  window.addEventListener('pointerup',ev=>{
+    if(press?.id!==ev.pointerId)return;
+    if(!player.contains(ev.target))return clearPress();
+    releaseTimer=setTimeout(clearPress,800);
+  });
+  window.addEventListener('pointercancel',clearPress);
+  window.addEventListener('blur',clearPress);
+  player.addEventListener('keydown',clearPress);
+  player.addEventListener('click',ev=>{
     generation++;
-    running=!running;
+    running=press && ev.detail ? press.play : !running;
+    clearPress();
     schedule();
   });
-  hero.addEventListener('focusin',ev=>{if(ev.target!==player || !pressing)stop()});
+  hero.addEventListener('focusin',ev=>{if(ev.target!==player || !press)stop()});
   hero.addEventListener('pointerenter',ev=>{
     // Some browsers send a fresh enter on every pointer press. Over the
     // playback control the click itself must be the only state change.

@@ -7,6 +7,7 @@ from html import escape, unescape
 import re
 import shutil
 from pathlib import Path
+from features import analysis_terms
 
 TASKS = """Purchase requisition|templates/#pr|Open a requisition form|افتح نموذج طلب الشراء
 Procurement plan|workbooks/#annual-plan|See a completed annual plan|اطّلع على مثال لخطة سنوية
@@ -49,7 +50,7 @@ Supplier master data|audit/#check-B08|Check for overlapping supplier records|ت�
 Expediting|ai/#job-mobilize|Identify risks to the first delivery|حدّد ما قد يؤخّر أول تسليم
 Goods receipt note|audit/#check-B16|Trace a receipt into inventory|تتبّع أثر الاستلام في المخزون
 Three-way match|invoice/|Match an order, receipt and invoice|طابق أمر الشراء والاستلام والفاتورة
-Supplier scorecard|workbooks/#scorecard|See a completed scorecard|اطّلع على بطاقة تقييم مكتملة
+Supplier scorecard|toolkit/supplier-scorecard/|Test supplier performance|اختبر أداء المورّد
 Key performance indicator|desk/#kpi|Choose and calculate an indicator|اختر مؤشرًا واحسبه
 On-time, in-full delivery|desk/#otif|Calculate on-time, in-full delivery|احسب نسبة التسليم الكامل في الموعد
 Nonconformance report|audit/#check-B18|Check the response to a delivery failure|راجع إجراء معالجة إخفاق في التوريد
@@ -70,9 +71,11 @@ Volume discount|ai/#job-discount|Test whether the discount justifies buying extr
 Benchmarking|insights/#viz-performance|Compare suppliers on two measures|قارن بين المورّدين وفق مؤشرين""".splitlines()
 
 
+TASKS.extend(analysis_terms.rows())
+
 def apply(root):
-    if len(TASKS) != 60:
-        raise ValueError('Expected 60 term activities')
+    if len(TASKS) != 72:
+        raise ValueError('Expected 72 term activities')
     shutil.copyfile(Path(__file__).with_suffix('.css'), root/'assets/term-tasks.css')
     for prefix in ('/', '/ar/'):
         ar = prefix == '/ar/'
@@ -94,7 +97,7 @@ def apply(root):
             return block.replace('</p></div></details>', '</p>'+action+'</div></details>')
 
         doc = re.sub(r'<details id="term-(\d+)" class="term5".*?</details>', attach,
-                     f.read_text(encoding='utf8'), flags=re.S)
+                     analysis_terms.extend(f.read_text(encoding='utf8'),ar), flags=re.S)
         if len(seen) != len(TASKS) or doc.count('class="term-task"') != len(TASKS):
             raise ValueError('Dictionary rendering changed')
         doc = doc.replace('</head>', '<link rel="stylesheet" href="/assets/term-tasks.css"></head>', 1)

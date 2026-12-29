@@ -25,8 +25,8 @@ def run(browser,origin):
             loc=p.locator
             p.goto(origin+prefix+'dictionary/')
             rows=loc('details.term5')
-            expect(rows).to_have_count(60)
-            expect(loc('a.term-task')).to_have_count(60)
+            expect(rows).to_have_count(72)
+            expect(loc('a.term-task')).to_have_count(72)
             got=rows.evaluate_all("""rows=>rows.map(e=>{
               const s=e.querySelector('summary'),a=e.querySelector('a.term-task');
               e.open=true;

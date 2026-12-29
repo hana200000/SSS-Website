@@ -2,6 +2,9 @@
 
 COPY = {
     "de": {
+        "toolkit": "Beschaffungsanalysen und Vorlagen",
+        "principles": "Grundsätze der Beschaffung",
+        "research": "Studien zur Beschaffung",
         "home": "Startseite",
         "tools": "Angebote vergleichen",
         "profile": "Führungsprofil",
@@ -44,6 +47,9 @@ COPY = {
         "credit": "Beleuchtung mit KI angepasst",
     },
     "zh-Hans": {
+        "toolkit": "采购分析工具与模板",
+        "principles": "采购原则",
+        "research": "采购研究",
         "home": "首页",
         "tools": "比较报价",
         "profile": "管理者简介",
@@ -86,6 +92,9 @@ COPY = {
         "credit": "光线效果经人工智能辅助调整",
     },
     "fr": {
+        "toolkit": "Analyses et modèles achats",
+        "principles": "Principes des achats",
+        "research": "Études sur les achats",
         "home": "Accueil",
         "tools": "Comparer les offres",
         "profile": "Profil du dirigeant",
@@ -128,6 +137,9 @@ COPY = {
         "credit": "Éclairage ajusté avec l’aide de l’IA",
     },
     "es": {
+        "toolkit": "Análisis y plantillas de compras",
+        "principles": "Principios de compras",
+        "research": "Estudios sobre compras",
         "home": "Inicio",
         "tools": "Comparar ofertas",
         "profile": "Perfil ejecutivo",
@@ -170,6 +182,9 @@ COPY = {
         "credit": "Iluminación ajustada con ayuda de IA",
     },
     "pt-BR": {
+        "toolkit": "Análises e modelos de compras",
+        "principles": "Princípios de compras",
+        "research": "Estudos sobre compras",
         "home": "Início",
         "tools": "Comparar propostas",
         "profile": "Perfil executivo",
@@ -212,6 +227,9 @@ COPY = {
         "credit": "Iluminação ajustada com auxílio de IA",
     },
     "hi": {
+        "toolkit": "खरीद विश्लेषण और टेम्पलेट",
+        "principles": "खरीद के सिद्धांत",
+        "research": "खरीद पर शोध",
         "home": "होम",
         "tools": "प्रस्तावों की तुलना",
         "profile": "नेतृत्व परिचय",
@@ -254,6 +272,9 @@ COPY = {
         "credit": "तस्वीर की रोशनी एआई की मदद से बदली गई है",
     },
     "ja": {
+        "toolkit": "調達分析とテンプレート",
+        "principles": "調達の基本原則",
+        "research": "調達に関する調査",
         "home": "ホーム",
         "tools": "見積もり比較",
         "profile": "代表プロフィール",

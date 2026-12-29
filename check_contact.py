@@ -28,6 +28,12 @@ def check(browser, origin, ar, width, height):
     marker = "ContactTestZX"
     page.on("pageerror", lambda e: errors.append(str(e)))
 
+    def switch_language():
+        control=loc("header .language")
+        if not control.is_visible():
+            loc("header .w-lang summary").click()
+        control.click()
+
     def intercept(route):
         req = route.request
         if marker in unquote(req.url):
@@ -69,7 +75,7 @@ def check(browser, origin, ar, width, height):
         expect(send).to_be_enabled()
         titles = {"en": "Procurement Unveiled", "ar": "المشتريات من المفاهيم الأساسية"}
         expect(loc("#message")).to_have_value(re.compile(titles[lang]))
-        loc("header .language").click()
+        switch_language()
         expect(loc("html")).to_have_attribute("lang", other)
         expect(loc("#message")).to_have_value(re.compile(titles[other]))
         assert "?" not in page.url
@@ -79,13 +85,13 @@ def check(browser, origin, ar, width, height):
         expect(loc("#message")).to_have_value(re.compile(titles[other]))
         edited = loc("#message").input_value() + marker
         loc("#message").fill(edited)
-        loc("header .language").click()
+        switch_language()
         expect(loc("html")).to_have_attribute("lang", lang)
         loc("#subject").select_option("training")
         expect(loc("#message")).to_have_value(edited)
         loc("#subject").select_option("publications")
         loc("#message").fill("")
-        loc("header .language").click()
+        switch_language()
         expect(loc("html")).to_have_attribute("lang", other)
         expect(loc("#message")).to_have_value("")
         assert not posts and not errors, (posts, errors)
@@ -135,7 +141,7 @@ def check(browser, origin, ar, width, height):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
     for language in [other, lang]:
-        loc("header .language").click()
+        switch_language()
         expect(loc("html")).to_have_attribute("lang", language)
         expect(loc("html")).to_have_attribute("dir", "rtl" if language == "ar" else "ltr")
         preserved()

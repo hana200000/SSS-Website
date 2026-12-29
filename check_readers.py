@@ -10,7 +10,7 @@ ROUTES = [
     ('playbooks', '#pb13-search', '.pb13-entry', 'h2', 24, '#pb13-reset', 0),
     ('journal', '#q7', '.issue7', 'h3', 83, '#reset7', 9),
     ('books', '#q7', '.volume7', 'h3', 13, '#reset7', 0),
-    ('dictionary', '#term-q', '.term5', 'summary strong', 60, '#term-reset', 0),
+    ('dictionary', '#term-q', '.term5', 'summary strong', 72, '#term-reset', 0),
     ('library/linkedin', '#rr-q', '.rr-item', 'h2', 149, '#rr-reset', 12),
 ]
 FACETS = {
@@ -251,7 +251,7 @@ def run(browser, base):
                     })""")
                     cards.first.locator('summary').click()
                     p.evaluate("()=>window.dispatchEvent(new Event('beforeprint'))")
-                    expect(loc('.term5[open]')).to_have_count(60)
+                    expect(loc('.term5[open]')).to_have_count(72)
                     p.evaluate("()=>window.dispatchEvent(new Event('afterprint'))")
                     expect(loc('.term5[open]')).to_have_count(1)
                 query.fill('zznever')

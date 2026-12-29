@@ -94,3 +94,22 @@ The original six sections under `features/` cover the prompt builder, applicatio
 Use `check_studio.py` to exercise complete visitor paths. It checks task selection, saving and language changes, prompt export, negotiation branches, KPI calculations, evidence handling, CSV escaping, local register restoration, career paths, the roadmap, chart tables, printable downloads and unexpected requests. Run `check_startup.py` to withhold each component script, then verify that the restored plan is ready for editing. Static links remain available while data-entry controls wait for the script. The standard build has no source PDFs from the private review. Confirm bylines, rights, linked resources and any required distribution terms separately before adding original publications.
 
 For release review, keep automated test results separate from a real phone test, assistive technology, independent first-time users and live provider checks. Exercise a real chart download, the Arabic prompt task picker, the audit register restore, navigation at text zoom, and tap targets in Safari. Verify how localized examples look in actual approved ChatGPT and Microsoft accounts with fictional inputs only.
+
+## Interactive procurement methods
+
+Use Python 3.10 or newer to build the site, then run the following checks from the repository root. The Node test calls the local Python executable named by PYTHON, defaulting to python. The build itself has no Node dependency.
+
+```text
+python -B build_site.py
+python -B check_methods.py
+node check_methods.cjs
+python -B check_research.py
+```
+
+The examples and field definitions are in methods_data.py. The formulas, limits and CSV parser are in analysis_math.js. Run method_cards.py with Playwright after changing titles or artwork. The two corresponding Excel workbooks in models are prebuilt and contain six editable sheets plus a summary. If a fixture or formula changes, update both language versions of the workbook and compare their edited and default results with the web tool. The HTML generator copies only the two workbooks, their sample files, the cards and the required site assets.
+
+Test the analysis filter, finder, empty and filled imports, duplicate rows, invalid denominators, keyboard input, comparison, reset, result export and printing in English and Arabic. Check that imports remain local and that the alternative case can be reversed. On the principles page test zero and eight hours without cover. Review 320 px layouts, both directions of language switching, reduced motion and the no-script experience. Do not submit contact requests during these checks.
+
+The calculation and continuity pages share method_locale.js, bundled at build time. Change the interface language from both header and footer and check that rows, assumptions, pins, invalid data, undo and continuity settings survive. A failed language request must leave the original page usable. Check that edited data stays out of requests, URLs, browser storage and history state.
+
+Run `python -B check_playback.py ss-public --engines chromium firefox webkit` with Playwright installed to verify first-tap pause, pointer and keyboard controls, and reduced motion in both directions.

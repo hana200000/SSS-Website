@@ -1,0 +1,32 @@
+/* Toolkit cards and cross-links. No calculator styles on the rest of the site. */
+.mx-trail{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;border-block:1px solid #d5e6df;padding:1.25rem 0;justify-content:start;margin-block:1.25rem}
+.mx-trail a{font:700 .94rem/1.4 var(--wf);color:var(--wg);display:inline-flex;gap:.52rem;align-items:center;justify-content:center;min-height:2.75rem;text-decoration:none;border:1px solid #c0dbd3;padding:.65rem .9rem;border-radius:.65rem}
+.mx-trail a:hover{text-decoration:underline}
+.mx-trail a:first-child{background:#e8f5ef;border-color:transparent}
+#methods .mx-trail{width:100%}
+@media print{.mx-trail{display:none!important}}
+#sk-directory .ux-launch{flex-wrap:wrap}
+#sk-directory .ux-launch a.mx-book{color:#fff;background:#006050;padding:.6rem .9rem;border-radius:.7rem}
+#sk-directory #sk-cards .mx-feature .qcard{position:relative;overflow:hidden;display:flex;flex-flow:column;align-items:stretch;justify-content:flex-start;isolation:isolate;background:radial-gradient(circle at 82% 5%,#10525f,#082c40 79%);color:#fff;border:0;min-height:12.5rem;gap:.4rem;border-radius:1rem;padding:1.3rem;width:100%;text-align:start}
+#sk-directory #sk-cards .mx-feature .qcard:after{content:"";position:absolute;z-index:-1;inset-inline-end:-25%;top:-70%;width:75%;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff21;box-shadow:0 0 0 29px #ffffff04,0 0 0 58px #ffffff04}
+#sk-directory #sk-cards .mx-feature .sk-type{color:#99e4d3;display:flex;align-items:center;gap:.5rem}
+#sk-directory #sk-cards .mx-feature .sk-type .wi-arrow{margin-inline-start:auto;color:var(--lime,#cefc93)}
+#sk-directory #sk-cards .mx-feature .mx-art{width:7.2rem;height:auto;margin:.5rem 0 .3rem;align-self:start;transition:transform .35s cubic-bezier(.2,.7,.25,1)}
+#sk-directory #sk-cards .mx-feature a:hover .mx-art{transform:translateY(-3px) scale(1.06)}
+#sk-directory #sk-cards .mx-feature h3{color:white;font-size:1.25rem;line-height:1.4;margin:0}
+#sk-directory #sk-cards .mx-feature p{color:#d1e9ea;margin:0;font-size:.95rem}
+#sk-directory #sk-cards .mx-feature a:hover{box-shadow:0 10px 30px -16px #032a41a3}
+#sk-directory .mx-finder{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.55rem 2rem;margin:1rem 0 0}
+#sk-directory .mx-finder a{font:700 .97rem/1.5 var(--wf);color:#006353;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;text-underline-offset:4px}
+@media(max-width:570px){
+#sk-directory #sk-cards .mx-feature .qcard{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;gap:.25rem .94rem;min-height:0;padding:1rem}
+#sk-directory #sk-cards .mx-feature .mx-art{width:clamp(4rem,18vw,6rem);grid-column:1;grid-row:1/4;align-self:center}
+#sk-directory #sk-cards .mx-feature :is(.sk-type,h3,p){grid-column:2}
+#sk-directory #sk-cards .mx-feature h3{font-size:1.08rem}
+}
+@media(prefers-reduced-motion:no-preference){@keyframes mx-reveal{from{opacity:.4;transform:translateY(9px)}to{opacity:1;transform:none}}
+#sk-directory #sk-cards .mx-feature:not([hidden]){animation:mx-reveal .32s ease both}
+#sk-directory #sk-cards .mx-feature:nth-child(2){animation-delay:60ms}
+#sk-directory #sk-cards .mx-feature:nth-child(3){animation-delay:110ms}
+}
+@media(prefers-reduced-motion:reduce){#sk-directory #sk-cards .mx-feature *{transition:none!important}}

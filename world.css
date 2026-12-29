@@ -1,9 +1,5 @@
 /* Shared, self-hosted type and navigation. The original article and tool CSS stays scoped. */
-@font-face{font-family:WorldText;font-weight:400;font-style:normal;font-display:swap;src:url(/assets/identity/DM-Sans-Regular.woff2) format('woff2')}
-@font-face{font-family:WorldText;font-weight:700;font-style:normal;font-display:swap;src:url(/assets/identity/DM-Sans-Bold.woff2) format('woff2')}
 @font-face{font-family:WorldTitle;font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/Fraunces_400Regular.woff2) format('woff2')}
-@font-face{font-family:WorldAr;font-weight:400;font-display:swap;src:url(/assets/identity/Noto-Sans-Arabic-Regular.woff2) format('woff2')}
-@font-face{font-family:WorldAr;font-weight:700;font-display:swap;src:url(/assets/identity/Noto-Sans-Arabic-Bold.woff2) format('woff2')}
 :root{--wi:#092d40;--wg:#006754;--ws:#eaf5f1;--wl:#c4f691;--wb:#d3e4df;--wf:WorldText,WorldAr,system-ui,sans-serif;--wt:WorldTitle,Georgia,WorldAr,serif;--ww:min(88vw,80rem)}
 :root[dir=rtl]{--wf:WorldAr,WorldText,Arial,sans-serif;--wt:WorldAr,Arial,sans-serif}
 :root:is([lang=ja],[lang=zh-Hans],[lang=hi]){--wt:var(--wf)}
