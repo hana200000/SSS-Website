@@ -82,7 +82,7 @@ def check(browser,origin):
                     ask(q)
                     assert key+'/' in loc('#ls-list a').first.get_attribute('href')
                 ask('SecretExample <svg onload=x()>')
-                assert loc('#ls-list section').count()==17 and not loc('#ls-list svg').count()
+                assert loc('#ls-list section').count()==42 and not loc('#ls-list svg').count()
                 loc('#ls-match button[type=reset]').click()
                 assert not loc('#ls-query').input_value()
                 jobs+=6
@@ -96,9 +96,17 @@ def check(browser,origin):
                     with pg.expect_download() as ev:link.click()
                     assert Path(ev.value.path()).read_bytes()==(args.root/link.get_attribute('href').lstrip('/')).read_bytes()
                 assert loc('main a[download]').count()==2
-                loc('main summary').first.click()
-                assert loc('main details[open]').count()==1
-                jobs+=3
+                expect_case=loc('main #worldcc')
+                assert expect_case.is_visible() and len(expect_case.inner_text().strip())>200
+                assert expect_case.locator('a[href^="https://info.worldcc.com/"]').count()==1
+                cases=expect_case.locator('a[href="'+pre+'cases/"]')
+                cases.focus()
+                cases.press('Enter')
+                pg.wait_for_url(origin+pre+'cases/')
+                assert loc('main h1').is_visible()
+                pg.go_back()
+                assert pg.url==origin+url
+                jobs+=4
             if k.startswith('fieldnotes/'):
                 note=next(n for n in NOTES if n['slug']==k.split('/')[1])
                 target=pre+note[lang]['tool'].strip('/')+'/'
@@ -106,16 +114,17 @@ def check(browser,origin):
                 assert pg.url==origin+target,pg.url
                 jobs+=1
             if k=='fieldnotes':
-                loc('header .language').click()
+                loc('header .w-lang > summary').click();loc('header .language').click()
                 assert pg.url==origin+opp+k+'/'
                 jobs+=1
             print(engine,url,'checked',flush=True)
-        pg.goto(origin+pre)
-        loc('main .ls-entry a').first.click()
-        assert pg.url==origin+pre+'sourcing-studio/'
-        pg.goto(origin+pre)
-        loc('main .ls-entry a[href$="/fieldnotes/"]').first.click()
-        assert pg.url==origin+pre+'fieldnotes/'
+        for destination in ('sourcing-studio/','fieldnotes/'):
+            pg.goto(origin+pre)
+            item=loc('#nav a[href="'+pre+destination+'"]')
+            if loc('header button.menu').is_visible():loc('header button.menu').click()
+            if not item.is_visible():item.locator('xpath=ancestor::details[1]').locator(':scope > summary').click()
+            item.click()
+            assert pg.url==origin+pre+destination
         loc('.ls-card').first.click()
         assert pg.url==origin+pre+'fieldnotes/renewal/'
         pg.goto(origin+pre+'about/')

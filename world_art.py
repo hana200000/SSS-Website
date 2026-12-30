@@ -55,7 +55,7 @@ def voyage():
 <g stroke="#cafa9c" stroke-width="1.5"><circle class="w-ping" cx="308" cy="167" r="12"/><circle class="w-ping" cx="480" cy="422" r="12"/></g>''','0 0 720 560','w-voyage')
 
 
-def diagram(index):
+def diagram(index, lang='en'):
     """Infographics have equivalent numerical prose in all locales. No animation loop."""
     if index==0:
         # 100 due. 98 on time, of which 12 reopened. 86 met both checks.
@@ -78,5 +78,10 @@ def diagram(index):
         for j in range(20):
             body+=f'<rect x="{25+12.5*j}" y="54" width="9.5" height="63" rx="2" fill="{"#067763" if j<12 else "#e89a30"}" stroke="none"/>'
         body+='<g font-size="16" fill="#103945" stroke="none" text-anchor="middle"><text x="97" y="20">12</text><text x="225" y="20">8</text><text x="30" y="140">1</text><text x="164" y="140">12</text><text x="267" y="140">20</text></g>'
+    if lang == 'ar':
+        # Only convert the text, leaving chart coordinates and colours untouched.
+        import re
+        digits = str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
+        body = re.sub(r'(?<=>)[^<>]+(?=</text>)', lambda m:m[0].translate(digits), body)
     return canvas(body,'0 0 300 165','w-diagram')
 

@@ -56,6 +56,10 @@ def check(browser, origin):
                   document.body.getBoundingClientRect();
                   for(let i=0;i<4;i++)await new Promise(r=>requestAnimationFrame(r));
                 }""")
+                if not slug:
+                    expect(loc('#quick-cost')).to_be_visible()
+                    loc('.ds-advanced > summary').press('Enter')
+                    expect(loc('.ds-advanced')).to_have_js_property('open',True)
                 expect(loc(fallback).first).to_be_visible()
                 assert len(pending)==1, (url,script,len(pending))
                 if slug in ('', 'toolkit'):

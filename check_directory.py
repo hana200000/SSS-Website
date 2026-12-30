@@ -2,7 +2,9 @@
 from playwright.sync_api import expect
 from urllib.parse import urlsplit
 from check_journeys import main
-from features.toolkit import SHEETS, MODELS, TOOLS
+from features.toolkit import SHEETS, MODELS
+COUNTS=dict(offers=11,money=11,files=8,analysis=7,controls=9,team=6)
+assert sum(COUNTS.values())==52
 
 
 def run(browser, origin):
@@ -29,7 +31,7 @@ def run(browser, origin):
             expect(l('#sk-cards article:visible')).to_have_count(6)
             assert l('h1').count()==1 and l('#question').evaluate('n=>n.tagName')=='H2'
             l('#sk-show').click()
-            expect(l('#sk-cards article:visible')).to_have_count(len(TOOLS))
+            expect(l('#sk-cards article:visible')).to_have_count(sum(COUNTS.values()))
             expect(l('[data-filter=all]')).to_have_attribute('aria-pressed','true')
             for word,dst in (('رَأْسُ المَال العَامِل','workbench/#tools-workingcapital'),('EOQ','calculators/#eoq'),
                              ('RFP','templates/'),('تجزئة','allocation/'),('bid matrix','lines/'),('جدول الكميات','lines/'),('ROI','calculators/#roi'),('الاستثمار الأولي','calculators/#roi'),
@@ -53,9 +55,9 @@ def run(browser, origin):
             assert marker not in p.url and not p.evaluate('(m)=>JSON.stringify([localStorage,sessionStorage,history.state]).includes(m)',marker)
             q.press('Escape')
             expect(q).to_have_value('')
-            for k in ('offers','team','files','controls','money'):
+            for k in COUNTS:
                 l('[data-filter='+k+']').click()
-                expect(l('#sk-cards article:visible')).to_have_count(sum(x[1]==k for x in TOOLS))
+                expect(l('#sk-cards article:visible')).to_have_count(COUNTS[k])
             l('#sk-clear').click()
             expect(l('#sk-cards article:visible')).to_have_count(6)
             expect(l('#quantity')).to_be_enabled()
@@ -86,11 +88,11 @@ def run(browser, origin):
             expect(p.locator('#sk-query')).to_be_disabled()
             expect(p.locator('#sk-static')).to_be_visible()
             expect(p.locator('#sk-live')).to_be_hidden()
-            expect(p.locator('#sk-cards article:visible')).to_have_count(len(TOOLS))
+            expect(p.locator('#sk-cards article:visible')).to_have_count(sum(COUNTS.values()))
             p.locator('#sk-formulas summary').click()
             expect(p.locator('#sk-formulas li:visible')).to_have_count(31)
             c.close()
-        print('PASS',root,f'{len(SHEETS)+len(MODELS)} direct calculations, {len(TOOLS)+len(SHEETS)+len(MODELS)} static links, blocked-script recovery',flush=True)
+        print('PASS',root,f'{len(SHEETS)+len(MODELS)} direct calculations, {sum(COUNTS.values())+len(SHEETS)+len(MODELS)} static links, blocked-script recovery',flush=True)
 
 
 if __name__=='__main__':main(run)

@@ -77,6 +77,10 @@ def index(root, rows, ar):
     methods.index(rows,ar)
     import operating
     operating.index(rows,ar)
+    import templates_desk
+    templates_desk.index(rows,ar)
+    import practice
+    practice.index(rows,ar)
     from dashboard_views import index as dashboard_index
     dashboard_index(rows,ar)
     rows[0][-1].update(count=len(rows),date=software_guides.PUBLISHED)

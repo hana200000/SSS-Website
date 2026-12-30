@@ -1,0 +1,62 @@
+{
+ "b0-ar.docx": {
+  "fields": 41,
+  "name": "b0-ar.docx",
+  "pages": 3,
+  "sha256": "4d57fa57ee3c6ff78743dcff9babf764e3eca8bd712d4ffbed093055777f055f"
+ },
+ "b0-en.docx": {
+  "fields": 41,
+  "name": "b0-en.docx",
+  "pages": 3,
+  "sha256": "1f40893f9c4147b192301de5a9ca3f522c7120b5143018c953c9aec5bd706e8b"
+ },
+ "c3-ar.docx": {
+  "fields": 52,
+  "name": "c3-ar.docx",
+  "pages": 5,
+  "sha256": "7a06de063e9f0848d6d17efd3aceef006019da0ed3cc035be9a2323a4551b606"
+ },
+ "c3-en.docx": {
+  "fields": 52,
+  "name": "c3-en.docx",
+  "pages": 5,
+  "sha256": "a1c4d7e1d03457ad7d24aca71cc16dea3ebce56a3b4be52f7806faf423998f0d"
+ },
+ "i3-ar.docx": {
+  "fields": 49,
+  "name": "i3-ar.docx",
+  "pages": 4,
+  "sha256": "58ad42848b234c8156271c39306c8a8e0e8351d75cf9c54b96d01245e1aba283"
+ },
+ "i3-en.docx": {
+  "fields": 49,
+  "name": "i3-en.docx",
+  "pages": 4,
+  "sha256": "06c31696a7184baa34ad359a8a93da9e711adb139c8199339386427dc1864496"
+ },
+ "p3-ar.docx": {
+  "fields": 25,
+  "name": "p3-ar.docx",
+  "pages": 2,
+  "sha256": "b8e9ca89ff315593f829e7ea89bfff4b37047d8899c251b7a1e08745811f390b"
+ },
+ "p3-en.docx": {
+  "fields": 25,
+  "name": "p3-en.docx",
+  "pages": 2,
+  "sha256": "76b44db61b769238d98a1fcf351275fac3e1a292e37c29a78214ad1f8ba0aeda"
+ },
+ "s3-ar.docx": {
+  "fields": 36,
+  "name": "s3-ar.docx",
+  "pages": 3,
+  "sha256": "4e957ae55472cd93960111d9c0fa2841451c983283fdda9432a984d166353c62"
+ },
+ "s3-en.docx": {
+  "fields": 36,
+  "name": "s3-en.docx",
+  "pages": 3,
+  "sha256": "72187f2dee5a75a1afd7426d1a54c114175115d60eb122aa896ebeb892fba0c0"
+ }
+}

@@ -162,7 +162,7 @@ def run(browser,origin):
             expect(d('paper')).to_be_empty()
             assert '0.39' in d('live').text_content().translate(DIGITS)
             clean();fit()
-            l('header a.language').click()
+            l('header .w-lang > summary').click();l('header a.language').click()
             expect(l('html')).to_have_attribute('lang','ar' if prefix=='/' else 'en')
             expect(d('pair-intro')).to_be_visible()
             assert read('Aprice')=='100.01' and read('Aname')=='EAST14'
@@ -187,7 +187,7 @@ def run(browser,origin):
             copied=sample.decode('utf-8-sig').strip().replace('\r\n','\n')
             d('pair-paste').fill(copied)
             d('read-pair').click()
-            l('header a.language').click()
+            l('header .w-lang > summary').click();l('header a.language').click()
             expect(l('html')).to_have_attribute('lang','en' if prefix=='/' else 'ar')
             expect(d('pair-paste')).to_have_value(copied)
             expect(d('pair-preview')).to_be_hidden()

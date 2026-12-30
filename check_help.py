@@ -36,7 +36,7 @@ def run(b,origin):
                 expect(l('#brief')).to_contain_text('صفحة' if rtl else 'page')
                 initial=l('#brief').inner_text()
                 l('#message').fill('PrivateBarrier4701')
-                l('header .language').click()
+                l('header .w-lang > summary').click();l('header .language').click()
                 expect(l('html')).to_have_attribute('lang','en' if rtl else 'ar')
                 expect(l('#subject')).to_have_value('privacy')
                 expect(l('#message')).to_have_value('PrivateBarrier4701')
@@ -47,7 +47,12 @@ def run(b,origin):
                 for opt in l('#subject option').all():
                     l('#subject').select_option(opt.get_attribute('value'))
                     tips.add(l('#brief').inner_text())
-                assert len(tips)==12 and '' not in tips,tips
+                assert len(tips)==l('#subject option').count()==13 and '' not in tips,tips
+                assert {o.get_attribute('value') for o in l('#subject option').all()}==set(
+                    'consulting training leadership recruitment speaking volunteering philanthropy entrepreneurship partnerships publications privacy other'.split())|{''}
+                p.goto(origin+pref+'contact/?topic=advisory')
+                expect(l('#subject')).to_have_value('consulting')
+                expect(l('#message')).to_have_value('')
                 l('#subject').select_option('privacy')
                 assert l('#brief').inner_text()==initial
                 assert l('#message').input_value()==''

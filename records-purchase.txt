@@ -1,0 +1,207 @@
+need need 2.1 inventory,continuity
+Demand and reuse decision|قرار الحاجة وإعادة الاستخدام
+Buy only the gap that remains after existing capacity and alternatives have been tested.|اشترِ فقط ما يبقى من الاحتياج بعد فحص القدرة المتاحة والبدائل.
+Keep the spare at site A. Seek service cover for all three sites because a spare cannot diagnose or repair a failed pump.|أبقِ المضخة الاحتياطية في الموقع أ. اطلب تغطية المواقع الثلاثة لأن وجود مضخة بديلة لا يعالج عطل المضخة الأساسية.
+Service at risk~Name the service, users and failure consequence. Attach the incident log.~A loss of water circulation stops three production lines. See faults F01 to F03.|الخدمة المعرّضة للتوقف~حدّد الخدمة والمستفيدين وأثر التعطّل وأرفق سجل الأعطال.~توقّف دوران المياه يعطّل ثلاثة خطوط إنتاج. راجع بلاغات الأعطال من F01 إلى F03.
+Existing cover~Identify usable stock, in-house skills and the exact limits of any agreement.~A has one tested spare. The repair order covers the workshop only.|التغطية القائمة~احصر المخزون القابل للاستخدام والمهارات الداخلية وحدود الاتفاقية السارية.~لدى الموقع أ مضخة بديلة مجرّبة. أمر الإصلاح يقتصر على أعمال الورشة.
+Demand range~Separate routine volume from low and high estimates of urgent work. Cite the period.~Four visits per site each year. Model two, six and ten urgent calls across the sites.|نطاق الطلب~افصل الحجم الدوري عن الحدين الأدنى والأعلى للعمل الطارئ وحدّد الفترة.~أربع زيارات سنويًا لكل موقع. نختبر حالتين وست حالات وعشر حالات طارئة للمواقع مجتمعة.
+Service outcome~Set the result the sponsor will accept and identify who will measure it.~The maintenance lead will verify attendance and restoration against separate clocks.|النتيجة المطلوبة~حدّد ما يقبله راعي المشروع ومن يقيسه.~يتحقق مسؤول الصيانة من زمن الحضور وزمن إعادة الخدمة كلٌّ على حدة.
+=Alternatives tested~Option~Evidence~Residual gap~Disposition|البدائل المختبرة~البديل~الدليل~الفجوة المتبقية~القرار
+Transfer spare~Stock check A~Leaves A exposed~Keep at A|نقل الاحتياطي~جرد الموقع أ~يبقى أ بلا بديل~إبقاؤه في أ
+Extend workshop~Order W7~No field cover~Test the market|توسيع عمل الورشة~الأمر W7~لا تغطية ميدانية~استطلاع السوق
+
+funding funding 2.2 exception,integrity
+Commitment and authority check|فحص الالتزام المالي والصلاحيات
+Test authority against the full potential commitment. Release only the amount currently authorised.|افحص الصلاحية على أساس الالتزام المحتمل كاملًا واقصر الصرف على المبلغ المعتمد حاليًا.
+Request authority for a potential SAR 180,000 over three years. Reserve only SAR 60,000 for year one. The two-year option remains unexercised.|اطلب صلاحية تغطي التزامًا محتملًا قدره 180,000 ريال لثلاث سنوات. احجز للسنة الأولى 60,000 ريال فقط. لم يُفعّل خيار التمديد.
+Aggregation~Link related requests, sites and lots. Explain any genuinely separate purchase.~One service requirement covers A, B and C. Do not split the purchase by cost centre.|تجميع الطلبات~اربط الطلبات والمواقع والحزم ذات الصلة وعلّل أي شراء مستقل.~الخدمة واحدة للمواقع أ وب وج. لا تُجزّأ حسب مراكز التكلفة.
+Valuation basis~State the currency, tax treatment, options, ceiling and included allowances.~All figures in SAR before tax. Each annual ceiling includes parts. Record tax separately for Finance.|أساس التقدير~حدّد العملة والمعالجة الضريبية والخيارات والسقف والمخصصات المشمولة.~الأرقام بالريال قبل الضريبة. يشمل السقف السنوي قطع الغيار. تُبيّن الضريبة للمالية على حدة.
+Funds available~Enter the budget line, period, available balance and reservation reference.~Year one maintenance line has SAR 65,000 available before reservation B26.|الاعتماد المتاح~سجّل البند والفترة والرصيد المتاح ومرجع الحجز.~المتاح في بند صيانة السنة الأولى 65,000 ريال قبل الحجز B26.
+Decision rights~Cite the dated delegation row, its valuation rule and the independent reviewer.~Finance tests the ceiling. The delegated approver checks the options under the scenario matrix.|صلاحية القرار~أدرج صف التفويض الساري وتاريخه وقاعدة احتساب القيمة والمراجع المستقل.~تفحص المالية السقف ويراجع صاحب الصلاحية خيارات التمديد وفق مصفوفة المثال.
+=Potential commitments~Component~Quantity~Ceiling in SAR~Authority needed|مكونات الالتزام~المكوّن~الكمية~السقف بالريال~الصلاحية اللازمة
+Base year~1 year~60,000~Budget release|المدة الأساسية~سنة واحدة~60,000~اعتماد التمويل
+Extension option~2 years~120,000~Separate exercise|خيار التمديد~سنتان~120,000~اعتماد تفعيل مستقل
+
+scope scope 3.1 service,technology
+Specification and acceptance tests|المواصفات واختبارات القبول
+A supplier and an inspector should be able to run the same test and reach the same result.|يجب أن يقود الاختبار نفسه المورّد والفاحص إلى النتيجة ذاتها.
+Publish two independent emergency measures and a visit acceptance test. Resolve any missing time source before comparing performance.|انشر مقياسين مستقلين للطوارئ واختبارًا لقبول الزيارة. عالج أي نقص في مصدر التوقيت قبل مقارنة الأداء.
+Service boundary~Identify locations, hours, exclusions and dependencies provided by the buyer.~All three sites need emergency cover at all hours. The buyer arranges site access.|حدود الخدمة~حدّد المواقع والساعات والاستثناءات وما يوفّره المشتري.~تحتاج المواقع الثلاثة لتغطية طوارئ على مدار الساعة، ويتولى المشتري توفير الدخول.
+Clock start~Name the event, time zone and record that start the measurement.~The service desk logs a priority fault in Riyadh time. Both clocks start there.|بداية القياس~عيّن الحدث والمنطقة الزمنية والسجل الذي يبدأ به القياس.~يسجّل مركز الخدمة البلاغ العاجل بتوقيت الرياض. يبدأ المقياسان عند تسجيله.
+Inspection method~State the test, unit, tolerance and role permitted to accept.~The technical lead checks the visit checklist and witnesses a successful restart.|طريقة الفحص~اذكر الاختبار ووحدة القياس وحدود القبول ومن يملك حق القبول.~يتحقق المسؤول الفني من قائمة الزيارة ويشهد نجاح إعادة التشغيل.
+Remedy~State who records a failure, when a retest is due and what remains on hold.~The receiver logs a defect. The failed visit remains open until the witnessed retest.|معالجة الإخفاق~حدّد من يوثّق الإخفاق وموعد إعادة الاختبار وما يظل معلّقًا.~يسجّل مسؤول الاستلام الخلل وتبقى الزيارة مفتوحة حتى إعادة الاختبار بحضور الفاحص.
+=Emergency acceptance schedule~Measure~Stop event~Pass condition~Evidence|جدول قبول خدمة الطوارئ~المقياس~نهاية القياس~شرط القبول~الدليل
+Attendance~Arrival at gate~Within 120 min~Gate log|الحضور~الوصول للبوابة~خلال 120 دقيقة~سجل البوابة
+Restoration~Verified restart~Within 8 hours~Witnessed test|استعادة الخدمة~تشغيل مؤكّد~خلال 8 ساعات~اختبار موثّق
+
+route route 3.2 continuity,exception
+Sourcing route and dependency review|مراجعة أسلوب التوريد والمصادر المشتركة
+Count independent ways to restore the service as well as the suppliers offering it.|احصر مصادر استعادة الخدمة المستقلة إلى جانب عدد المورّدين المتقدمين.
+Seek competition for all three sites with a tested fallback. Two names using one depot do not provide two independent recovery routes.|اطرح منافسة للمواقع الثلاثة مع اشتراط بديل مجرّب. اعتماد مورّدين على مستودع واحد لا يوفّر مسارين مستقلين للتعافي.
+Permitted routes~Cite any existing entitlement, end date, value headroom and applicable route rule.~The workshop order lacks site response. The buyer documents the permitted competitive route.|الأساليب المتاحة~أدرج حق الاستخدام وتاريخ الانتهاء والرصيد المتاح والقاعدة المنطبقة.~أمر الورشة لا يشمل الاستجابة الميدانية. يوثّق المشتري الأسلوب التنافسي المسموح.
+Market evidence~Date the sources and distinguish advertised reach from verified capacity.~Four contractors claim coverage. Two list the same emergency depot.|أدلة السوق~أرّخ المصادر وميّز بين التغطية المعلنة والقدرة المثبتة.~أربعة مقاولين يعلنون التغطية. يذكر اثنان مستودع الطوارئ نفسه.
+Lots and continuity~Compare combined and split awards against capacity, cost and failure modes.~Splitting by site still leaves a depot outage. Test independent dispatch before award.|الحزم والاستمرارية~قارن الترسية الموحّدة والمجزأة من حيث القدرة والتكلفة وسيناريوهات التعطّل.~تقسيم المواقع لا يعالج تعطّل المستودع. اختبر القدرة على إرسال فريق من مصدر مستقل قبل الترسية.
+Market conduct~Log contacts, information shared and steps taken to protect equal treatment.~Publish the same anonymised site data and deadline to eligible bidders.|التعامل مع السوق~وثّق الاتصالات والمعلومات المتبادلة وإجراءات تكافؤ الفرص.~أتح بيانات المواقع منزوعة المعرّفات والموعد نفسه لجميع المؤهلين.
+=Common dependencies~Source~Critical input~Fallback test~Open risk|نقاط الاعتماد المشتركة~المصدر~العنصر الحرج~اختبار البديل~الخطر القائم
+Firms 1 and 2~Depot North~Dispatch elsewhere~Shared fleet|الشركتان 1 و2~المستودع الشمالي~إرسال من موقع آخر~أسطول مشترك
+Firms 3 and 4~Separate depots~Night dispatch~Staffing proof|الشركتان 3 و4~مستودعان مستقلان~تجربة ليلية~إثبات التغطية
+
+qualify qualify 3.3 viability,responsible,cyber
+Supplier qualification decision|قرار تأهيل المورّد
+Judge the evidence against published entry conditions. Investigate uncertain matches before excluding anyone.|قيّم الأدلة وفق شروط التأهيل المعلنة وتحقّق من أي تطابق غير محسوم قبل الاستبعاد.
+Keep the subcontracted service under review until the permitted clarification confirms night coverage. Record the decision for every bidder.|أبقِ الخدمة المسندة لمقاول باطن قيد المراجعة حتى يثبت الإيضاح المسموح به التغطية الليلية. وثّق قرار كل متنافس.
+Identity and scope~Match the bidding entity, critical subcontractors and services actually offered.~Bidder B runs the workshop. A separate operator handles emergency dispatch.|الهوية والنطاق~طابق المنشأة المتقدمة ومقاولي الباطن الرئيسيين مع الخدمات المعروضة فعليًا.~يدير المتنافس ب الورشة وتتولى منشأة أخرى إرسال فرق الطوارئ.
+Entry test~Quote the condition, assessment date and evidence accepted under the procedure.~This two-stage competition requires proof of night cover at all sites by the prequalification deadline.|شرط التأهيل~أدرج نص الشرط وتاريخ الفحص والإثبات المقبول وفق الإجراء.~في هذه المنافسة ذات المرحلتين يلزم إثبات التغطية الليلية لكل موقع قبل إقفال التأهيل المسبق.
+Clarification boundary~Identify what may be clarified, by which channel and by when. Preserve the initial file.~Request a pointer to the duty roster already filed. No replacement proposal is invited.|حدود الاستيضاح~حدّد ما يجوز إيضاحه وقناة الرد وموعده واحفظ الملف الأصلي.~يُطلب تحديد موضع جدول المناوبات المقدّم سابقًا دون قبول عرض بديل.
+Disposition~Record pass, referral or exclusion by criterion with independent authority and reasons.~An independent reviewer confirms that roster R3 covers nights at C. The panel records where it found the evidence.|نتيجة الفحص~سجّل اجتياز كل شرط أو إحالته أو الاستبعاد مع السبب والاعتماد المستقل.~أكّد المراجع المستقل أن جدول المناوبات R3 يغطي الليل في ج، وأثبتت اللجنة موضع الدليل.
+=Qualification log~Supplier~Requirement~Evidence and date~Disposition|سجل التأهيل~المورّد~المتطلب~الدليل والتاريخ~النتيجة
+A~Night response~Roster A1 on file~Pass|أ~الاستجابة ليلًا~الجدول A1 عند الإقفال~مستوفٍ
+B~Backup team~R3 on file~Pass after review|ب~الفريق البديل~الجدول R3~اجتاز بعد المراجعة
+
+pack pack 3.4 service,agent
+Tender release checklist|قائمة اعتماد طرح المنافسة
+Run the tender on dummy offers before publication. Resolve every difference between the instructions, price file and draft contract.|جرّب وثائق المنافسة على عروض افتراضية قبل الطرح وعالج أي اختلاف بين التعليمات ونموذج الأسعار ومشروع العقد.
+Issue version 3 only after the pricing file and draft agree on travel and the emergency response clock.|اطرح الإصدار 3 فقط بعد توحيد معالجة تكاليف التنقّل وبداية احتساب الاستجابة للطوارئ في جدول الأسعار ومشروع العقد.
+Version control~List every attachment, revision and controlling text. Record who froze the release copy.~The buyer assembles scope S3, price P3, contract C3 and instructions I3.|ضبط النسخ~احصر المرفقات وإصداراتها والنص المرجعي ومن ثبّت نسخة الطرح.~يجمع المشتري النطاق S3 والتسعير P3 والعقد C3 والتعليمات I3 في حزمة الطرح الثالثة.
+Pricing basket~Set units, volumes, currency, tax, travel and treatment of optional items.~Compare 12 visits and six call-outs including travel. Parts use a common capped allowance outside the ranking.|سلة التسعير~حدّد الوحدات والكميات والعملة والضريبة والتنقّل ومعالجة الخيارات.~تُقارن 12 زيارة وست استدعاءات شاملة التنقّل. لقطع الغيار مخصص موحّد بسقف محدّد خارج المفاضلة.
+Evaluation rule~Lock mandatory tests, weights if used, rounding and the published tie procedure.~After mandatory gates, lowest evaluated basket wins. Break a tie by lower all-in call-out cost, then follow the published equal-tie procedure.|قاعدة التقييم~ثبّت شروط الاجتياز والأوزان إن وجدت والتقريب وطريقة فض التعادل المعلنة.~بعد الاجتياز تُفضّل السلة الأقل تكلفة، ثم الأقل في تكلفة الاستدعاء الشاملة عند التعادل، ثم يُطبّق إجراء استمرار التعادل المعلن.
+Test before release~Test a missing unit, an exact tie and an unauthorised edit. Identify the person clearing defects.~Finance tests a four-call tie. The tender owner confirms missing rates are flagged for review.|اختبار ما قبل الطرح~جرّب وحدة مفقودة وتعادلًا تامًا وتعديلًا دون صلاحية وسمّ من يتحقق من المعالجة.~تختبر المالية التعادل عند أربع حالات ويتحقق مسؤول المنافسة من إحالة السعر المفقود للمراجعة.
+=Release controls~Document~Check~Finding~Clearance|ضوابط الطرح~الوثيقة~الفحص~الملاحظة~المعالجة
+P3~Travel per call~Separate input~Included once|جدول السعر P3~تنقّل لكل بلاغ~حقل منفصل~يحتسب مرة
+C3~Clock start~Fault logged~Matches S3|العقد C3~بداية القياس~وقت تسجيل العطل~يطابق النطاق S3
+
+tender tender 4.1 integrity,exception
+Clarification and sealed receipt log|سجل الاستيضاحات واستلام العروض
+Give every eligible bidder the same material information and keep submissions sealed until authorised opening.|أتِح المعلومات الجوهرية نفسها لجميع المؤهلين واحفظ سرية العروض حتى فتحها بإذن.
+Release one anonymised answer on night access. Preserve the portal receipt trail separately from bid contents.|انشر ردًا موحّدًا دون تحديد صاحب السؤال عن الدخول الليلي. افصل سجل إيصالات المنصة عن محتويات العروض.
+Distribution list~Record portal event, permitted recipients, issue version, time zone and acknowledgement failures.~Event P17 distributes version 3 to all eligible bidders. The buyer checks delivery receipts.|نطاق التوزيع~سجّل رقم المنافسة والمستلمين المصرّح لهم والنسخة والمنطقة الزمنية وتعذّر التسليم.~توزع المنصة الإصدار 3 على جميع المؤهلين للمنافسة P17 ويتحقق المشتري من الإيصالات.
+Question handling~Assign a reference, remove identifiers and route the draft answer for technical clearance.~Question Q4 concerns night entry. The technical lead confirms the escort rule in the existing scope.|إدارة الاستفسارات~خصّص مرجعًا واحذف المعرّفات وأحِل مسودة الرد للمراجعة الفنية.~يتعلق السؤال Q4 بالدخول الليلي. يؤكد المسؤول الفني شرط المرافقة الوارد في النطاق.
+Amendment test~Record whether scope changed, who considered an extension and the final deadline with zone.~No change to scope. The authorised owner records the deadline decision with the shared reply.|فحص التعديل~بيّن أثر الرد على النطاق ومن درس التمديد والموعد النهائي ومنطقته الزمنية.~لم يتغيّر النطاق. يوثّق صاحب الصلاحية قرار الموعد مع الرد الموحّد.
+Custody~Identify the authoritative timestamp, restricted storage and opening authority. Quarantine exceptions.~Export the sealed register when the portal closes. Release the bids only to cleared panel members.|حفظ العروض~حدّد التوقيت المرجعي ومكان الحفظ المقيّد وصلاحية الفتح واعزل الحالات الاستثنائية.~صدّر سجل الاستلام عند إقفال المنصة واقصر إتاحة العروض على أعضاء اللجنة المصرّح لهم.
+=Event trail~Event~Riyadh time~Audience or custodian~Proof|تسلسل الأحداث~الحدث~توقيت الرياض~المستلم أو الأمين~الإثبات
+Answer Q4~4 Jan 10.00~All eligible firms~Dispatch D4|رد السؤال Q4~4 يناير 10 صباحًا~جميع المؤهلين~الإرسال D4
+Close P17~18 Jan noon~Opening officer~Receipt log T1|إقفال P17~18 يناير ظهرًا~مسؤول الفتح~سجل الاستلام T1
+
+evaluate evaluate 4.2 integrity,exception
+Comparable cost and evaluation record|سجل التقييم وتوحيد التكلفة
+Rank the published basket. Test other volumes without changing the award method.|رتّب العروض وفق السلة المعلنة وبيّن ما قد يعكس النتيجة دون تغيير قواعد المفاضلة.
+With six call-outs, B costs SAR 2,400 less. At four calls the offers tie. At two calls A costs SAR 2,400 less. Keep six as the published basis.|عند ستة استدعاءات يقل عرض ب بمقدار 2,400 ريال. يتعادل العرضان عند أربعة، ويقل عرض أ بمقدار 2,400 ريال عند اثنين. يبقى أساس المفاضلة ستة استدعاءات.
+Eligibility~Cite gate results, declared conflicts and panel clearance before opening prices.~Both bids pass the coverage test. A conflicted alternate takes no part in moderation.|الأهلية~أشر إلى نتائج الاجتياز وإفصاحات المصالح وإجازة اللجنة قبل فتح الأسعار.~اجتاز العرضان شرط التغطية ولم يشارك العضو الاحتياطي صاحب المصلحة في المداولة.
+Price correction~Reconcile unit, travel, currency and tax to the submitted lines. Flag missing amounts.~A adds SAR 700 travel to a SAR 1,300 call. B includes travel in SAR 800. All figures exclude tax.|توحيد الأسعار~طابق الوحدة والتنقّل والعملة والضريبة مع بنود العروض وارصد المبالغ الناقصة.~يضيف أ 700 ريال للتنقّل إلى 1,300 للاستدعاء، ويشمل سعر ب البالغ 800 ريال التنقّل. القيم قبل الضريبة.
+Independent check~Rebuild the total outside the scoring file. Preserve the source cells and second calculation.~A totals 43,200 plus 12,000. B totals 48,000 plus 4,800. Finance signs the independent recomputation.|التحقق المستقل~أعد الحساب خارج ملف التقييم واحفظ خلايا المصدر والحساب الثاني.~إجمالي أ يساوي 43,200 زائد 12,000 وإجمالي ب يساوي 48,000 زائد 4,800. توثّق المالية الحساب المستقل.
+Sensitivity~Solve for the volume where costs cross and record the approved handling of equal results.~Divide the SAR 4,800 fixed difference by SAR 1,200 per extra call. The crossing is four calls.|الحساسية~احسب حجم الطلب عند التعادل ودوّن طريقة التعامل المعتمدة مع تساوي النتائج.~بقسمة فرق التكلفة الثابتة البالغ 4,800 ريال على فرق الاستدعاء البالغ 1,200 ريال نحصل على أربعة استدعاءات.
+=Annual basket before tax~Bidder~Planned visits~Calls with travel~Total in SAR|السلة السنوية قبل الضريبة~المتنافس~زيارات مخططة~استدعاءات مع التنقّل~الإجمالي بالريال
+A~12 × 3,600~6 × 2,000~55,200|أ~12 × 3,600~6 × 2,000~55,200
+B~12 × 4,000~6 × 800~52,800|ب~12 × 4,000~6 × 800~52,800
+
+award award 4.3 exception,integrity
+Award conditions and release authority|شروط الترسية وصلاحية التبليغ
+Separate the panel recommendation, the authorised decision and permission to notify the market.|افصل توصية اللجنة عن قرار صاحب الصلاحية وعن الإذن بإبلاغ المتنافسين.
+Refer the proposed reduction in emergency cover. Proceed only once the valid original offer and permitted route are independently confirmed.|أحِل اقتراح تقليص تغطية الطوارئ للمراجعة. لا تتابع إلا بعد تأكيد سريان العرض الأصلي وجواز الإجراء من جهة مستقلة.
+Recommendation~Cite the evaluation version, ranked result, unresolved dissent and reasons.~Panel record E3 ranks B first on the announced six-call basket. The score file is locked.|التوصية~أشر إلى إصدار التقييم والترتيب وأي رأي مخالف لم يُحسم وأسبابه.~يضع سجل التقييم E3 المتنافس ب أولًا وفق سلة الاستدعاءات الستة المعلنة، مع تثبيت ملف التقييم.
+Qualification of offer~Compare any proposed change with mandatory terms. Document its effect on competition.~B asks to remove night cover at C. That would change a mandatory requirement.|تحفّظ على العرض~قارن أي تغيير مقترح بالشروط الإلزامية ووثّق أثره على المنافسة.~يطلب ب حذف التغطية الليلية في ج، ما يغيّر شرطًا إلزاميًا.
+Authority~Record decision maker, delegation reference, approved ceiling, duration and limits on release.~The delegated approver considers the full three-year potential. Only year one starts on signature. Each order uses part of its ceiling.|الصلاحية~سجّل صاحب القرار ومرجع التفويض والسقف والمدة والقيود على الإبلاغ.~يدرس صاحب الصلاحية كامل السنوات الثلاث المحتملة. تبدأ السنة الأولى وحدها عند التوقيع ويُخصم كل أمر من سقفها.
+Notice controls~Record bidder communication duties, challenge route, required wait and clearance proof.~The buyer holds notices pending review. The contract remains unsigned through any applicable waiting period.|ضوابط الإبلاغ~سجّل واجبات الإبلاغ ومسار الاعتراض وفترة التوقف الواجبة ودليل انقضائها.~يعلّق المشتري الإشعارات لحين المراجعة ولا يوقّع العقد أثناء أي فترة توقف واجبة.
+=Release conditions~Condition~Reviewer~Evidence~Disposition|شروط الإذن~الشرط~المراجع~الدليل~النتيجة
+Coverage intact~Legal counsel~Original offer B3~Confirmed unchanged|بقاء التغطية~المستشار القانوني~العرض B3~تأكد عدم التغيير
+Authority to notify~Approver~Decision D9~Release notice|إذن الإبلاغ~صاحب الصلاحية~القرار D9~إصدار الإشعار
+
+contract contract 5.1 service,cyber
+Contract reconciliation and obligations register|مطابقة العقد وسجل الالتزامات
+Trace every material promise from the evaluated offer to signed text, an operational owner and a test.|اربط كل تعهّد جوهري في العرض المقيّم بنص موقّع ومسؤول تنفيذ واختبار.
+Align the Arabic and English clocks before signature. Transfer the signed obligations and notice calendar to the contract manager.|وحّد بداية القياس في النصين العربي والإنجليزي قبل التوقيع. سلّم الالتزامات الموقّعة وتقويم الإشعارات لمدير العقد.
+Baseline~Identify award, scope, bid, schedules and negotiated clarifications authorised for incorporation.~Compare decision D9 with B3, schedule S3 and the final price appendix. Confirm the waiting period has cleared.|المرجع المعتمد~حدّد قرار الترسية والنطاق والعرض والجداول والإيضاحات المصرح بإدراجها.~طابق القرار D9 مع العرض B3 والنطاق S3 وملحق الأسعار النهائي، وتحقق من استيفاء فترة التوقف.
+Conflicting terms~Quote both clause references, business effect and agreed correction. Obtain legal review.~The signing draft changes clause 7 in English to dispatch. Restore fault logging in both texts as required by S3.|تعارض النصوص~أثبت مرجعي النصين والأثر والتصحيح المتفق عليه وأحله للمراجعة القانونية.~غيّرت مسودة التوقيع الإنجليزية بداية المهلة في البند 7 إلى تحرّك الفريق. أعد ربط النصين بتسجيل العطل وفق المواصفة S3.
+Commercial protections~Name the notice channel, service remedies, liability limits and change authority requiring review.~Assign the service notice mailbox and confirm whether a missed call triggers a remedy under the signed schedule.|الحماية التعاقدية~حدّد قناة الإشعار والمعالجات وحدود المسؤولية وصلاحية التعديل الخاضعة للمراجعة.~حدّد بريد الإشعارات وتحقّق مما يترتب على تأخر الاستجابة وفق الملحق الموقّع.
+Entry into force~Check both signatories, order of precedence, required securities, effective date and repository ID.~The authorised signatories execute both versions. The contract manager files version C4 and records the first review.|بدء النفاذ~تحقّق من صلاحية الموقّعين وأولوية الوثائق والضمانات والنفاذ ومرجع الحفظ.~يوقّع المفوّضان النسختين ويحفظ مدير العقد الإصدار C4 ويسجّل أول مراجعة.
+=Obligations to mobilise~Clause~Owner~Trigger and deadline~Proof|التزامات بدء التنفيذ~المادة~المسؤول~بداية الاستحقاق وأجله~الإثبات
+7 Attendance~Dispatcher~Logging plus 120 min~Gate record|7 الحضور~منسّق الإرسال~120 دقيقة من التسجيل~سجل البوابة
+12 Option~Contract manager~Before notice cut-off~Receipt of notice|12 التمديد~مدير العقد~قبل آخر موعد للإشعار~إيصال الإشعار
+
+mobilise mobilise 5.2 cyber,integrity
+Supplier activation and site readiness|تفعيل المورّد وجاهزية المواقع
+Separate supplier activation from permission to start work at each site.|افصل تفعيل سجل المورّد عن إذن بدء العمل في كل موقع.
+Check V7, test both dispatch routes and verify night entry at every site before release. Keep C on hold until the second escort test passes.|راجع سجل المورّد V7 واختبر مساري الإرسال والدخول ليلًا في كل موقع. علّق بدء العمل في ج حتى ينجح اختبار المرافق البديل.
+Identity check~Enter the verified legal entity ID, checker and verification record. Omit actual bank and identity details.~The master data officer links the legal entity to file V7. Finance checks the independent callback record.|فحص الهوية~أدخل مرجع المنشأة والمراجع وسجل التحقق دون إدراج بيانات بنكية أو وثائق هوية.~يربط مسؤول سجل المورّدين المنشأة بالملف V7 وتراجع المالية مرجع الاتصال المستقل.
+Access control~List the minimum access, sponsor, expiry and removal trigger for sites and systems.~Temporary passes cover A and B only. The sponsor must confirm how night entry at C works.|ضبط الدخول~حدّد الحد الأدنى للوصول والراعي وانتهاء الإذن وسبب إلغائه للمواقع والأنظمة.~تصاريح الدخول المؤقتة تخص أ وب فقط، وعلى راعي المشروع تأكيد آلية الدخول الليلي في ج.
+Readiness rehearsal~Run a realistic failure scenario. Log personnel, fallback, time and result.~Teams on roster R3 pass the primary and backup dispatch drills at all three sites. At C the first escort does not answer.|تجربة الجاهزية~اختبر سيناريو إخفاق واقعي وسجّل الفريق والبديل والوقت والنتيجة.~نجح فريقا الجدول R3 في اختبار الإرسال الأساسي والبديل في المواقع الثلاثة. لم يردّ المرافق الأول في ج.
+Go or hold~Name the person who can remove each block and the evidence needed before work starts.~The second escort admits the crew. The contract manager checks the witnessed entry log, the R3 drill results and V7 before clearing C.|البدء أو التعليق~عيّن من يملك رفع كل مانع والدليل المطلوب قبل بدء العمل.~أدخل المرافق البديل الفريق. راجع مدير العقد محضر الدخول الموثّق ونتائج اختبار R3 وسجل V7 قبل إجازة البدء في ج.
+=Readiness by site~Location~Control~Result~Owner and action|الجاهزية حسب الموقع~الموقع~الضابط~النتيجة~المسؤول والإجراء
+A and B~Passes and R3~Ready~Site leads file proof|أ وب~التصاريح وR3~جاهز~حفظ أدلة الاختبار
+C~R3 and second escort~Retest passed~Manager clears C|ج~R3 والمرافق البديل~نجحت الإعادة~المدير يجيز البدء
+
+order order 5.3 inventory,logistics
+Purchase order and ceiling reconciliation|مطابقة أمر الشراء وسقف الالتزام
+Track the remaining capacity after every approved release. Check units before multiplying the rate.|تتبّع الرصيد بعد كل أمر معتمد وتحقّق من وحدة الشراء قبل ضربها في السعر.
+Release three site visits for SAR 12,000 before tax. The annual ceiling then has SAR 48,000 uncommitted. Existing orders count even if unpaid.|أصدر أمرًا لثلاث زيارات بمبلغ 12,000 ريال قبل الضريبة. يتبقى من السقف السنوي 48,000 ريال غير ملتزمة. تُحسب الأوامر القائمة ولو لم تُسدّد.
+Source of authority~Link the approved request, agreement version, supplier status and release authority.~Request R1 and contract C4 cover three locations. The supplier and sites are cleared.|مرجع الصلاحية~اربط الطلب المعتمد ونسخة العقد وحالة المورّد وصلاحية إصدار الأمر.~يشمل الطلب R1 والعقد C4 ثلاثة مواقع بعد اكتمال جاهزية المورّد والمواقع.
+Order basis~Match the contract unit, order quantity, currency, tax basis and location. Check for duplicate requests.~One planned visit per site at SAR 4,000 each before tax. Travel is already included.|أساس الأمر~طابق الوحدة والكمية والعملة والأساس الضريبي والموقع وتحقق من عدم التكرار.~زيارة مخططة واحدة لكل موقع بسعر 4,000 ريال قبل الضريبة تشمل التنقّل.
+Headroom~Subtract earlier binding commitments and this order from the current ceiling. Count each release once.~SAR 60,000 minus zero previous commitments minus SAR 12,000 leaves SAR 48,000.|الرصيد المتبقي~اطرح الالتزامات السابقة والأمر الحالي من السقف الساري واحتسب كل أمر مرة واحدة.~من 60,000 ريال نطرح صفرًا للالتزامات السابقة و12,000 للأمر الحالي فيتبقى 48,000 ريال.
+Acknowledgement~Record the promised dates, buyer release reference, supplier response and any conflicting terms.~The supplier confirms all three lines under PO12 and accepts the visit inspection rule.|تأكيد الأمر~سجّل المواعيد الموعودة ومرجع الإصدار ورد المورّد وأي شروط متعارضة.~يؤكد المورّد بنود الأمر PO12 الثلاثة ويوافق على قاعدة فحص الزيارات.
+=Order lines before tax~Line and site~Quantity and unit~Rate in SAR~Value in SAR|بنود الأمر قبل الضريبة~البند والموقع~الكمية والوحدة~السعر بالريال~القيمة بالريال
+01 A~1 visit~4,000~4,000|01 أ~زيارة واحدة~4,000~4,000
+02 B~1 visit~4,000~4,000|02 ب~زيارة واحدة~4,000~4,000
+03 C~1 visit~4,000~4,000|03 ج~زيارة واحدة~4,000~4,000
+
+receive receive 6.1 quality,logistics
+Receipt and nonconformity report|محضر الاستلام وعدم المطابقة
+Separate delivery, acceptance and disputes. Keep the original inspection record.|افصل ما وصل عمّا اجتاز الفحص وما بقي محلّ اعتراض. احتفظ بنتيجة الفحص الأول.
+Record three visits performed, two accepted and one pending retest. Send the accepted quantities to Finance and assign the corrective action for C.|سجّل تنفيذ ثلاث زيارات وقبول اثنتين وتعليق الثالثة لإعادة الاختبار. أرسل الكميات المقبولة للمالية وحدّد مسؤول معالجة الخلل في ج.
+Arrival record~Identify order line, location, delivery time, quantity and receiver. Preserve any claim deadline.~The receiver logs completion slips for A, B and C against order PO12.|سجل التسليم~حدّد بند الأمر والموقع ووقت التسليم والكمية والمستلم واحفظ موعد المطالبة.~يسجّل مسؤول الاستلام محاضر تنفيذ المواقع أ وب وج على الأمر PO12.
+Acceptance test~Record the actual reading or witnessed event and the specified pass limit per line.~A and B restart under witness. The restart test at C fails under observation.|اختبار القبول~دوّن القراءة الفعلية أو الحدث المشهود وشرط النجاح لكل بند.~نجحت إعادة التشغيل بحضور الفاحص في أ وب وأخفقت في ج.
+Quantity reconciliation~Reconcile delivered units to accepted, pending and rejected units without overlap.~Three performed equals two accepted plus one pending plus zero finally rejected.|مطابقة الكميات~طابق المنفّذ مع المقبول والمعلّق والمرفوض نهائيًا دون تداخل.~ثلاث زيارات منفّذة تساوي اثنتين مقبولتين وواحدة معلّقة ولا توجد زيارة مرفوضة نهائيًا.
+Correction and retest~Set the defect reference, notification proof, correction owner and retest deadline.~Issue defect N3 under the notice clause. The technical lead witnesses the corrective visit at C.|التصحيح وإعادة الفحص~حدّد مرجع الخلل وإثبات الإشعار ومسؤول التصحيح وآخر موعد لإعادة الاختبار.~يُصدر إشعار الخلل N3 وفق بند الإشعارات ويشهد المسؤول الفني الزيارة التصحيحية في ج.
+=Receipt lines~Order line~Delivered~Accepted~Balance and cause|بنود الاستلام~بند الأمر~المنفّذ~المقبول~المتبقي وسببه
+01 A~1~1~0|01 أ~1~1~0
+02 B~1~1~0|02 ب~1~1~0
+03 C~1~0~1 failed restart|03 ج~1~0~1 تعذر التشغيل
+
+pay pay 6.2 integrity,exception
+Invoice match and dispute record|مطابقة الفاتورة وتوثيق الاعتراض
+An invoice is a claim. Match each line to the authorised order and accepted receipt before routing any amount to the payer.|الفاتورة مطالبة مالية. طابق كل بند مع الأمر المعتمد ومحضر القبول قبل إحالته للصرف.
+Refer SAR 8,000 before tax for independent review if partial payment is permitted. Dispute SAR 4,000 and protect the original due date. No funds move here.|أحِل 8,000 ريال قبل الضريبة للمراجعة المستقلة إذا جاز السداد الجزئي واعترض على 4,000 ريال مع حفظ موعد الاستحقاق الأصلي. لا يُنفّذ أي تحويل هنا.
+Invoice identity~Record invoice ID, entity, first receipt and original due date. Check duplicates and credit notes.~Invoice I14 claims three visits under PO12. The duplicate check finds no earlier claim.|هوية الفاتورة~سجّل مرجع الفاتورة والمنشأة وأول استلام والاستحقاق الأصلي وافحص التكرار والإشعارات الدائنة.~تطالب الفاتورة I14 بثلاث زيارات وفق الأمر PO12. لا تظهر مطالبة سابقة.
+Reconciliation~Show ordered, accepted, invoiced and previously paid quantities at contract rates.~Three billed at SAR 4,000. Two accepted and none previously paid. Verify tax separately.|المطابقة~بيّن المطلوب والمقبول والمفوتر والمسدد سابقًا بأسعار العقد.~فُوترت ثلاث زيارات بسعر 4,000 ريال للزيارة. قُبلت اثنتان ولم تُسدّد أي منهما. تُراجع الضريبة منفصلة.
+Disputed balance~Cite the clause, dispute amount, notification, correction and escalation dates.~Flag line 03 against defect N3. Ask for a correction or supporting retest evidence under the contract.|الرصيد محل الاعتراض~أدرج البند والمبلغ ومرجع الإشعار وموعدي التصحيح والتصعيد.~اربط البند 03 بالخلل N3 واطلب التصحيح أو دليل نجاح إعادة الاختبار وفق العقد.
+Payment safeguards~Verify authority and beneficiary through established channels. Record status and settlement reference only.~Finance confirms the payment route. The payment authoriser checks the undisputed amount. Settlement remains unconfirmed.|ضوابط السداد~تحقّق من الصلاحية والمستفيد بالقنوات المعتمدة وسجّل الحالة ومرجع التسوية فقط.~تؤكد المالية مسار السداد ويراجع معتمد الصرف المبلغ غير المتنازع عليه. لم يثبت السداد بعد.
+=Invoice amounts before tax~Lines~Claimed in SAR~Supported in SAR~Disputed in SAR|تسوية المطالبة قبل الضريبة~البنود~المطالب به بالريال~المؤيد بالريال~المعترض عليه بالريال
+A and B~8,000~8,000~0|أ وب~8,000~8,000~0
+C~4,000~0~4,000|ج~4,000~0~4,000
+Total~12,000~8,000~4,000|الإجمالي~12,000~8,000~4,000
+
+performance performance 6.3 service,continuity
+Service failure and corrective action|إخفاق الخدمة والإجراء التصحيحي
+Investigate the missed critical event even if the overall score looks acceptable.|حقّق في إخفاق الحدث الحرج حتى لو بدا المؤشر العام مقبولًا.
+Arrival was 12 minutes late. The restart met the eight-hour limit. Keep the tested roster R3 in force until the proposed R4 passes its night drill and is approved.|تأخّر الحضور 12 دقيقة ونجحت إعادة التشغيل خلال ثماني ساعات. يستمر العمل بالجدول المجرّب R3 حتى ينجح المقترح R4 في الاختبار الليلي ويُعتمد.
+Incident basis~Set the reporting window, minimum evidence, exclusions and denominator. Document any gaps.~Six emergency calls have both timestamps. Five met the attendance limit. One breach occurred at C.|أساس القياس~حدّد فترة التقرير والحد الأدنى للأدلة والاستثناءات والمقام ووثّق أي نقص.~توافرت أوقات ستة بلاغات طارئة. تحقّق هدف الحضور في خمسة وتأخر بلاغ واحد في ج.
+Reconstruction~Compare fault log, dispatch, arrival and restoration using one time zone.~Fault logged at 09.00, dispatch at 09.20 and arrival at 11.12 in Riyadh. Logging to arrival is 132 minutes.|إعادة بناء الحدث~قارن أوقات التسجيل والإرسال والوصول واستعادة الخدمة بمنطقة زمنية موحّدة.~سُجّل البلاغ في التاسعة صباحًا وأُرسل الفريق بعد 20 دقيقة ووصل في الحادية عشرة و12 دقيقة بتوقيت الرياض. المدة 132 دقيقة.
+Cause and remedy~Separate the supplier response, verified cause and any remedy allowed by the contract.~Dispatch waited for an off-duty technician. The contract manager checks the remedy schedule and invites factual correction.|السبب والمعالجة~افصل إفادة المورّد عن السبب المثبت والمعالجة التي يجيزها العقد.~انتظر المنسّق فنيًا خارج المناوبة. يراجع مدير العقد ملحق المعالجات ويتيح تصحيح الوقائع.
+Effectiveness check~Assign corrective owner, deadline, evidence and a repeat test with a clear pass condition.~The supplier proposes R4 after the delay. Test both dispatch routes at C overnight. Keep the action open until arrival and restart both pass.|فحص الفاعلية~عيّن مسؤول التصحيح والمهلة والدليل واختبارًا متكررًا بشرط نجاح واضح.~اقترح المورّد الجدول R4 بعد التأخّر. اختبر المسارين ليلًا في ج وأبقِ الإجراء مفتوحًا حتى يتحقق هدفا الحضور وإعادة التشغيل.
+=Incident measures~Measure~Limit~Observed~Result|مقاييس الواقعة~المقياس~الحد~الفعلي~النتيجة
+Arrival~120 min~132 min~12 min late|الوصول~120 دقيقة~132 دقيقة~تأخر 12 دقيقة
+Restart~8 hours~5 hours~Passed|التشغيل~8 ساعات~5 ساعات~اجتاز
+
+change change 7.1 exception,service
+Change entitlement and price review|استحقاق التغيير ومراجعة السعر
+A valid index movement applies only to the eligible cost and period named in the agreement.|لا يسري تغير المؤشر الصحيح إلا على بند التكلفة والفترة اللذين يحددهما العقد.
+Challenge a 6% increase on the whole rate. If the index, dates and clause are verified, the adjustment is 2.4% before any cap. Keep the signed rate until approval.|راجع طلب زيادة السعر كاملًا بنسبة 6٪. إذا صح المؤشر والتاريخ والبند، فالتعديل قبل تطبيق أي سقف يساوي 2.4٪. يستمر السعر الموقّع حتى الاعتماد.
+Entitlement~Enter the notice date, clause, scope affected and permitted effective period. Preserve objections.~The claim covers future planned visits. Finance checks the base month and review window in clause 10.|الاستحقاق~دوّن تاريخ الإشعار والبند والنطاق والفترة المسموحة واحفظ التحفظات.~تخص المطالبة الزيارات المخططة المقبلة. تراجع المالية شهر الأساس وفترة المراجعة في المادة 10.
+Index calculation~Record series, base and review values, eligible share, floor, cap and rounding order.~Illustrative index rises from 100 to 106. Labour is 40% of the SAR 4,000 visit rate.|تفصيل المؤشر~ثبّت السلسلة وقيمتي الأساس والمراجعة والحصة المشمولة والحدين الأدنى والأعلى وترتيب التقريب.~يرتفع المؤشر الافتراضي من 100 إلى 106. تمثّل العمالة 40٪ من سعر الزيارة البالغ 4,000 ريال.
+Cumulative effect~Test prior amendments, remaining volume, ceiling, budget and impact on the original competition.~Each eligible future visit would add SAR 96 before any cap. Check the remaining ceiling before agreeing.|الأثر التراكمي~اختبر التعديلات السابقة والحجم المتبقي والسقف والميزانية وأثر التغيير في المنافسة الأصلية.~تزيد الزيارة المستقبلية المشمولة 96 ريالًا قبل أي سقف. افحص رصيد العقد قبل الموافقة.
+Version control~List the amendment, effective date, impacted orders and parties who must confirm activation.~No amendment is signed. Keep PO12 at the original rate and hold any higher invoice for review.|ضبط الإصدارات~احصر رقم الملحق والنفاذ والأوامر المتأثرة والأطراف التي تؤكد التطبيق.~لم يوقّع أي ملحق. يبقى الأمر PO12 بسعره الأصلي وتُعلّق أي فاتورة أعلى للمراجعة.
+=Unit price calculation~Basis~Affected cost~Change~New rate in SAR|احتساب سعر الوحدة~الأساس~التكلفة المشمولة~التغيّر~السعر الجديد بالريال
+Claim~4,000~240~4,240|المطالبة~4,000~240~4,240
+Clause test~1,600~96~4,096|اختبار البند~1,600~96~4,096
+
+exit exit 7.2 continuity,cyber
+Renewal and exit readiness|جاهزية التجديد والخروج
+Start with the last safe notice date. Work backwards through replacement, transfer and approval time.|ابدأ بآخر موعد آمن للإشعار وارجع منه لحساب مدد البديل والانتقال والاعتماد.
+Prepare a replacement route before the notice deadline. Keep continuity cover, the disputed visit and residual duties open until the owner proves closure.|جهّز مسار البديل قبل مهلة الإشعار. تابع استمرارية الخدمة والزيارة محل الاعتراض والالتزامات المتبقية حتى يُثبت المسؤول إقفالها.
+Notice calculation~Record term end, notice convention, delivery method, proof of receipt and latest decision date.~The example term ends 31 December. The signed schedule sets 30 September as the last date to receive notice.|حساب مهلة الإشعار~دوّن نهاية المدة وقاعدة المهلة وقناة التسليم وإثبات الاستلام وآخر موعد للقرار.~تنتهي مدة المثال في 31 ديسمبر ويحدّد الملحق الموقّع 30 سبتمبر آخر موعد لاستلام الإشعار.
+Options and value~Compare renewal, competition and exit on the same demand and transition assumptions.~R3 remains active. B has yet to prove the proposed R4 at C. Include the cost of transition cover in both options.|الخيارات والقيمة~قارن التجديد وإعادة الطرح والخروج على أساس موحّد للطلب والانتقال.~يستمر العمل بالجدول R3. لم يُثبت المورّد ب جاهزية الجدول المقترح R4 في ج. احتسب كلفة التغطية الانتقالية في الخيارين.
+Transfer readiness~Assign the asset, access, data, knowledge and open-incident handover tests.~The incoming team must retrieve service logs and demonstrate night entry before the old rota is withdrawn.|جاهزية التسليم~وزّع اختبارات نقل الأصول والصلاحيات والبيانات والمعرفة والبلاغات المفتوحة.~على الفريق البديل استرجاع سجلات الخدمة وإثبات الدخول الليلي قبل إلغاء جدول المناوبات السابق.
+Final account~Reconcile balances, credits, claims, guarantees, retention and continuing obligations with named owners.~Keep the disputed SAR 4,000 assigned to Finance and the contract manager. Do not mark financial close yet.|الحساب الختامي~طابق الأرصدة والإشعارات الدائنة والمطالبات والضمانات والحفظ والالتزامات المستمرة مع أصحابها.~تابع مبلغ 4,000 ريال المعترض عليه لدى المالية ومدير العقد. لا يُثبت الإقفال المالي بعد.
+=Exit dependencies~Item~Custodian~Evidence needed~Status|متطلبات الخروج~البند~المسؤول~الدليل المطلوب~الحالة
+Site C · R4~Site lead~Witnessed night drill~Open|الموقع ج · R4~مسؤول الموقع~اختبار ليلي موثّق~مفتوح
+Data and access~Security lead~Return and removal log~Due at transfer|البيانات والصلاحيات~مسؤول الأمن~سجل الإعادة والإلغاء~عند الانتقال
+Final claim~Finance~Resolution or credit~Open|المطالبة الختامية~المالية~تسوية أو إشعار دائن~مفتوح

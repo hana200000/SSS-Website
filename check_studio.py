@@ -72,7 +72,8 @@ def check(browser, origin, ar, mobile):
 
     def switch(target, url, settings=''):
         verify()
-        link = loc('header a.language')
+        loc('header .w-lang > summary').click()
+        link = loc('header a.language:visible')
         expect(link).to_have_js_property('href', origin + url + settings)
         link.click()
         expect(page).to_have_url(origin + url)

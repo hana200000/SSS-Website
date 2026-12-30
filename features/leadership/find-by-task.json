@@ -1,0 +1,306 @@
+[
+  {
+    "url": "procurement-journey",
+    "terms": "journey process workflow raci responsibility accountability roles stakeholders procedures end-to-end p2p s2p lifecycle handoff دورة رحلة إجراءات مسؤوليات أصحاب مصلحة عملية مراحل خطوات تكليف",
+    "en": [
+      "Who owns each step?",
+      "Follow one purchase from first need to contract exit. Open a step for its owner, evidence, controls and timing.",
+      "What would stop the next handoff?",
+      "Explore the 17 steps"
+    ],
+    "ar": [
+      "من المسؤول عن كل خطوة؟",
+      "تتبّع عملية شراء من تحديد الحاجة إلى انتهاء العقد. افتح أي خطوة لتعرف مسؤولها وأدلتها وضوابطها ومدتها.",
+      "ما الذي يمنع انتقال الطلب إلى الخطوة التالية؟",
+      "استكشف الخطوات الـ17"
+    ]
+  },
+  {
+    "url": "templates/#policy",
+    "terms": "policy policies governance delegation authority approval exceptions threshold doa لائحة لوائح سياسة سياسات حوكمة تفويض صلاحيات صلاحية اعتماد استثناء استثناءات",
+    "en": [
+      "Write a purchasing policy",
+      "Define who may commit funds, who checks the decision and when an exception expires.",
+      "Which approval changes if you include all options and extensions?",
+      "Open the policy and Word template"
+    ],
+    "ar": [
+      "صياغة سياسة المشتريات",
+      "حدّد صاحب صلاحية الالتزام المالي ومن يراجع القرار ومتى ينتهي الاستثناء.",
+      "هل تتغيّر صلاحية الاعتماد عند احتساب الخيارات والتمديدات؟",
+      "افتح السياسة ونموذج وورد"
+    ]
+  },
+  {
+    "url": "templates",
+    "terms": "templates template documents forms workbooks download procurement نموذج نماذج قوالب قالب وثائق تحميل ملفات وورد اكسل",
+    "en": [
+      "Find an editable record",
+      "Choose a stage or a specialist check. Read the example first, then open a clean form.",
+      "Which decision must the record explain to the next reviewer?",
+      "Browse policy and templates"
+    ],
+    "ar": [
+      "البحث عن نموذج قابل للتعديل",
+      "اختر خطوة أو فحصًا متخصصًا. راجع المثال أولًا ثم افتح نموذجًا فارغًا.",
+      "أي قرار يحتاج المراجع التالي إلى فهمه من السجل؟",
+      "تصفّح السياسة والنماذج"
+    ]
+  },
+  {
+    "url": "procurement-maturity",
+    "terms": "maturity self-assessment competencies skills organisation organization individual gaps assessment readiness assessments نضج تقييم ذاتي مهارات قدرات جاهزية مؤسسي فردي مؤسسة منظمة جهة",
+    "en": [
+      "Assess procurement maturity",
+      "Choose the individual or organisational review. Back each rating with evidence and flag unknowns.",
+      "What would show that the next improvement worked?",
+      "Start a maturity review"
+    ],
+    "ar": [
+      "تقييم نضج المشتريات",
+      "اختر تقييم الفرد أو المنشأة. اربط كل تقدير بدليل وحدّد ما لا تعرفه بعد.",
+      "ما الدليل الذي سيُظهر أثر التحسين التالي؟",
+      "ابدأ تقييم النضج"
+    ]
+  },
+  {
+    "url": "procurement-agent",
+    "terms": "agent agentic automation automate agentic-ai agents chatbot chatbots bot autonomous وكيل وكلاء روبوت محادثة أتمتة مؤتمت ذكي ذكية",
+    "en": [
+      "Direct an AI purchasing agent",
+      "Follow a simulated maintenance purchase. See what the agent reads, what it drafts and where a person decides.",
+      "Which step needs a fresh approval before the system acts?",
+      "Watch or follow the exchange"
+    ],
+    "ar": [
+      "توجيه وكيل مشتريات بالذكاء الاصطناعي",
+      "تابع محاكاة لشراء خدمات صيانة. اطّلع على ما يقرؤه الوكيل وما يصوغه والقرارات التي تبقى للإنسان.",
+      "أي خطوة تحتاج إلى اعتماد جديد قبل التنفيذ؟",
+      "شاهد الفيلم أو تابع الحوار"
+    ]
+  },
+  {
+    "url": "procurement-decisions",
+    "terms": "scenario scenarios decision checks challenges economics sensitivity currency forex liquidity risk exercises exercise FX macroeconomic inflation simulations سيناريوهات قرارات سيناريو فرضيات اختبارات تجارب تمارين صرف عملة عملات اقتصادي حساسية",
+    "en": [
+      "Stress-test a recommendation",
+      "Change a price, timing assumption or control in a worked decision. Check when the proposed action stops making sense.",
+      "Which assumption could reverse your recommendation?",
+      "Try the 21 decision tests"
+    ],
+    "ar": [
+      "اختبار التوصية قبل اعتمادها",
+      "غيّر سعرًا أو موعدًا مفترضًا أو أحد الضوابط في مثال تطبيقي. راقب متى تتغيّر جدوى الإجراء.",
+      "أي افتراض قد يغيّر توصيتك؟",
+      "جرّب 21 اختبارًا للقرار"
+    ]
+  },
+  {
+    "url": "brief",
+    "terms": "planning plan brief need intake scope specification specifications requisition request demand business case annual خطة تخطيط طلب احتياج احتياجات نطاق متطلبات مواصفات سنوية شرائية",
+    "en": [
+      "Define a purchase",
+      "Turn a request into a sourcing brief with scope, timing and evidence gaps. Repeat for the priority items in your annual plan.",
+      "Could an alternative meet the same need with less lead time?",
+      "Draft a purchase brief"
+    ],
+    "ar": [
+      "تحديد احتياج الشراء",
+      "حوّل الطلب إلى موجز يحدّد النطاق والموعد والأدلة الناقصة. كرّر ذلك للبنود ذات الأولوية في الخطة السنوية.",
+      "هل يلبّي بديل آخر الحاجة نفسها في وقت أقصر؟",
+      "أعدّ موجز الشراء"
+    ]
+  },
+  {
+    "url": "dashboard/#local",
+    "terms": "localisation localization local content saudization iktva المحتوى المحلي محلي توطين اكتفاء سعودة",
+    "en": [
+      "Review local content",
+      "Separate eligible spend from spend with supporting evidence. Check the applicable programme before reporting a result.",
+      "Which amount still has no support?",
+      "Open the local content view"
+    ],
+    "ar": [
+      "مراجعة المحتوى المحلي",
+      "افصل الإنفاق المؤهل عن الإنفاق المدعوم بأدلة. راجع متطلبات البرنامج المعني قبل رفع النتيجة.",
+      "ما المبلغ الذي ما زال بلا مستندات تؤيده؟",
+      "افتح لوحة المحتوى المحلي"
+    ]
+  },
+  {
+    "url": "dashboard/#people",
+    "terms": "manpower workforce workload headcount capacity fte staffing labour hours employees teams أفراد بشرية عاملة كوادر عبء أحمال ملاك موظفين موارد",
+    "en": [
+      "Check team capacity",
+      "Review workload and capacity together before assigning more work. Check how much time is genuinely available.",
+      "Where would another assignment cause a delay?",
+      "Open the workforce view"
+    ],
+    "ar": [
+      "فحص قدرة الفريق",
+      "راجع عبء العمل والطاقة المتاحة معًا قبل توزيع أعمال إضافية وتحقّق من الوقت الفعلي المتاح.",
+      "أين سيؤدي تكليف إضافي إلى التأخير؟",
+      "افتح لوحة القوى العاملة"
+    ]
+  },
+  {
+    "url": "calculators/#tco",
+    "terms": "tco ownership lifecycle whole-life discounted disposal capex opex تكلفة كلفة كلية ملكية تملك دورة الحياة صافي القيمة الحالية",
+    "en": [
+      "Compare total cost of ownership",
+      "Add installation, operation and disposal to the purchase price. Compare alternatives over the same service life.",
+      "Do annual running costs outweigh the upfront saving?",
+      "Calculate ownership cost"
+    ],
+    "ar": [
+      "مقارنة التكلفة الكلية للملكية",
+      "أضف التركيب والتشغيل والتخلّص من الأصل إلى سعر الشراء. قارن البدائل على العمر التشغيلي نفسه.",
+      "هل تتجاوز نفقات التشغيل السنوية الوفر عند الشراء؟",
+      "احسب تكلفة التملّك"
+    ]
+  },
+  {
+    "url": "templates/#record-cyber",
+    "terms": "cybersecurity cyber security leakage breach personal confidential privacy access data vendor cloud permissions subcontractor cyberrisk DLP تسرب تسريب بيانات أمن سيبراني سيبرانية خصوصية وصول سحابية سرية اختراق",
+    "en": [
+      "Review data access",
+      "Before sharing a file or enabling a connection, document the data, recipient, minimum access and removal test.",
+      "Can the supplier deliver the outcome with less access?",
+      "Open the third-party data review"
+    ],
+    "ar": [
+      "مراجعة الوصول إلى البيانات",
+      "قبل مشاركة ملف أو تفعيل اتصال، وثّق البيانات والمستلم وأقل قدر من الصلاحيات وطريقة اختبار إلغائها.",
+      "هل يستطيع المورّد تحقيق المطلوب بصلاحيات أقل؟",
+      "افتح نموذج مراجعة وصول الطرف الثالث"
+    ]
+  },
+  {
+    "url": "procurement-decisions/#permissions",
+    "terms": "agent permissions authority deny allow controls write access guardrails override human approval delegation صلاحيات وكيل حدود إذن إشراف بشري منع تفويض كتابة ضوابط",
+    "en": [
+      "Test an agent’s authority",
+      "Try an allowed action and a prohibited one. Confirm that a technical control blocks the second action.",
+      "Can an agent prepare a recommendation without the right to award?",
+      "Test the stop rule"
+    ],
+    "ar": [
+      "اختبار حدود صلاحية الوكيل",
+      "جرّب إجراءً مسموحًا وآخر ممنوعًا. تحقّق من أن النظام يمنع الإجراء الثاني فعليًا.",
+      "هل يستطيع الوكيل إعداد توصية من دون امتلاك صلاحية الترسية؟",
+      "اختبر متى يجب أن يتوقف الوكيل"
+    ]
+  },
+  {
+    "url": "templates/#record-contract",
+    "terms": "contract obligations redline clause reconciliation register terms signature management drafting deviations versions التزامات عقد عقود بنود بند توقيع مطابقة صياغة انحرافات نسخ تعاقد",
+    "en": [
+      "Reconcile the contract",
+      "Trace each material promise from the offer to the signature copy and name the person who will track it.",
+      "Did a change in wording move the start of the service clock?",
+      "Open the obligations register"
+    ],
+    "ar": [
+      "مطابقة العقد قبل التوقيع",
+      "تتبّع كل التزام جوهري من العرض إلى نسخة التوقيع وحدّد من سيتابعه.",
+      "هل غيّر تعديل الصياغة وقت بدء احتساب مهلة الخدمة؟",
+      "افتح سجل الالتزامات"
+    ]
+  },
+  {
+    "url": "procurement-decisions/#shipment",
+    "terms": "shipment shipments freight transport logistics cargo loss packing carton delivery missing shortage trace warehouse سلسلة إمداد توريد شحن شحنة نقل لوجستيات طرود عهدة مستودع نقص فقد",
+    "en": [
+      "Trace a missing shipment",
+      "Compare dispatch, transfer and receipt counts using the same unit of measure. Locate the first unexplained difference.",
+      "At which handover did the counts last agree?",
+      "Follow the shipment"
+    ],
+    "ar": [
+      "تتبّع شحنة ناقصة",
+      "قارن كميات الإرسال والتسليم والاستلام بوحدة قياس واحدة. حدّد أول فرق بلا تفسير.",
+      "في أي نقطة تسليم تطابقت الأعداد للمرة الأخيرة؟",
+      "تتبّع الشحنة"
+    ]
+  },
+  {
+    "url": "procurement-decisions/#liquidity",
+    "terms": "liquidity solvency funding credit finance cashflow cash mobilisation mobilization working capital default viability سيولة ملاءة تمويل تعثر ائتمان مالي مالية تدفق نقدي تعبئة",
+    "en": [
+      "Test supplier liquidity",
+      "Check the cash needs of the entity signing the contract before its first receipt. Separate group figures from resources it can use.",
+      "When is the largest cash shortfall?",
+      "Test mobilisation funding"
+    ],
+    "ar": [
+      "فحص سيولة المورّد",
+      "تحقّق مما يحتاجه الكيان الموقّع من نقد قبل أول دفعة. افصل أرقام المجموعة عما يستطيع الكيان استخدامه فعليًا.",
+      "متى يبلغ العجز النقدي ذروته؟",
+      "اختبر تمويل بدء العمل"
+    ]
+  },
+  {
+    "url": "compare-software/ai-procurement-tools",
+    "terms": "copilots ai tools software generative gpt applications benchmark comparisons vendors LLM solutions Claude ChatGPT أدوات الذكاء اصطناعي حلول تطبيقات مقارنة شات جي بي تي كلود",
+    "en": [
+      "Choose an AI tool",
+      "Give each tool the same fictional bid pack and scoring task. Compare omissions, evidence and data handling.",
+      "Can a reviewer trace each claim to the right document?",
+      "Compare AI tools"
+    ],
+    "ar": [
+      "اختيار أداة ذكاء اصطناعي",
+      "اختبر الأدوات بملفات عروض افتراضية واحدة ومهمة تقييم موحّدة. قارن ما أغفلته كل أداة وكيف وثّقت النتائج وتعاملت مع البيانات.",
+      "هل يستطيع المراجع إسناد كل معلومة إلى مستندها الصحيح؟",
+      "قارن أدوات الذكاء الاصطناعي"
+    ]
+  },
+  {
+    "url": "compare-software/procurement-erp-systems",
+    "terms": "erp systems software procurement oracle SAP SAP-Ariba platform suite technology procure procure-to-pay integrations نظام أنظمة برامج منصات برنامج منصة تخطيط موارد المؤسسة تقنية تكامل ساب أوراكل",
+    "en": [
+      "Select a procurement system",
+      "Ask vendors to demonstrate the same purchase, including a failed control and a corrected invoice.",
+      "Which exception still needs an offline workaround?",
+      "Compare ERP systems"
+    ],
+    "ar": [
+      "اختيار نظام للمشتريات",
+      "اطلب من المورّدين تنفيذ عملية الشراء نفسها، بما فيها تعثّر أحد الضوابط وتصحيح فاتورة.",
+      "ما الاستثناء الذي ما زال يتطلب معالجة خارج النظام؟",
+      "قارن أنظمة تخطيط الموارد"
+    ]
+  },
+  {
+    "url": "procurement-principles",
+    "terms": "principles basics fundamentals ethics fairness integrity learning introduction impartiality accountability مبادئ أساسيات نزاهة أخلاقيات شفافية عدالة تعلم حياد",
+    "en": [
+      "Apply a procurement principle",
+      "Start with the conduct or decision in question. Match it to a control and the evidence that would demonstrate it.",
+      "Would another reviewer understand why the same rule applied to all bidders?",
+      "Explore ten principles"
+    ],
+    "ar": [
+      "تطبيق مبدأ من مبادئ المشتريات",
+      "ابدأ بالسلوك أو القرار محل السؤال ثم حدّد الضابط والدليل الذي يثبت تطبيقه.",
+      "هل يستطيع مراجع آخر فهم سبب تطبيق القاعدة نفسها على جميع المتنافسين؟",
+      "استكشف عشرة مبادئ"
+    ]
+  },
+  {
+    "url": "templates/#record-service",
+    "terms": "SLA SLAs levels service clock response deadline uptime penalty KPI measurement cure agreement dispatch arrival مهلة مؤشرات قياس مستوى خدمة اتفاقية استجابة مدة جزاءات وصول بلاغ احتساب",
+    "en": [
+      "Set a service level",
+      "Specify the event that starts the clock, what counts as completion, the evidence and the remedy.",
+      "Does dispatch count as arrival?",
+      "Open the SLA schedule"
+    ],
+    "ar": [
+      "تحديد مستوى الخدمة",
+      "حدّد واقعة بدء احتساب المهلة ومعيار الإنجاز ودليل الإثبات والإجراء عند الإخلال.",
+      "هل يُعدّ الإرسال وصولًا إلى الموقع؟",
+      "افتح جدول مستويات الخدمة"
+    ]
+  }
+]

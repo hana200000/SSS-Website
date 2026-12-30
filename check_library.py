@@ -66,7 +66,7 @@ def check(browser, origin, ar, width):
     assert len(groups)==len(set(groups)), groups
     assert not loc('#list article').count()
     assert len(requests) == 1
-    loc('header .language').click()
+    loc('header .w-lang > summary').click();loc('header .language').click()
     expect(search).to_have_value('RFP')
     expect(loc('#kind')).to_have_value('template')
     expect(loc('#lib-hits a').first).to_have_attribute('href',other+'templates/#rfp')

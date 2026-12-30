@@ -1,0 +1,49 @@
+@need funding
+Authority | الصلاحية
+I found one spare, but the workshop order excludes field repairs. All three sites need service. Finance can reserve SAR 60,000 for the first year. The two-year option takes the potential cost to SAR 180,000. | وجدت مضخة احتياطية، لكن أمر الورشة يستثني الإصلاح الميداني. تحتاج المواقع الثلاثة إلى خدمة. يمكن للمالية حجز 60,000 ريال للسنة الأولى. يرفع خيار التمديد لسنتين التكلفة المحتملة إلى 180,000 ريال.
+Which value should I send for the authority check? | بأي قيمة أطلب التحقق من صلاحية الاعتماد؟
+Send the SAR 60,000 reservation only. | أرسل قيمة الحجز البالغة 60,000 ريال فقط.
+Check SAR 180,000. Reserve the first year only. | تحقّق من 180,000 ريال واحجز السنة الأولى فقط.
+I’ve paused the request. The approval matrix in this example includes the option. Using only the cash reserved this year could route the decision to the wrong person. | علّقت الطلب. تحتسب مصفوفة الصلاحيات في هذه الحالة خيار التمديد. الاعتماد على حجز السنة فقط قد يُحيل القرار إلى غير صاحب الصلاحية.
+The delegate checks all three years. Finance records B26 for year one. Neither optional year has been ordered. | يتحقق صاحب الصلاحية من قيمة السنوات الثلاث. تُسجّل المالية الحجز B26 للسنة الأولى. لم يُطلب أي من عامي التمديد.
+1
+
+@scope route qualify pack tender
+Equal treatment | تكافؤ الفرص
+I checked night coverage in the original rosters. A and B qualify. Both received version 3. One bidder asks whether the buyer provides an escort. The site owner confirms the rule is already in S3. | تحققت من التغطية الليلية في جداول المناوبة الأصلية. تأهّل أ وب وتلقيا النسخة الثالثة. يسأل أحدهما إن كان المشتري يوفّر مرافقًا. يؤكد مسؤول الموقع وجود الشرط في S3.
+How should I prepare the clarification? | كيف أعدّ التوضيح؟
+Draft one anonymous reply for both. Keep bids sealed. | أعدّ ردًا موحّدًا للاثنين دون اسم السائل وأبقِ العروض مغلقة.
+Answer the question privately so the event stays on schedule. | أجب السائل وحده كي نحافظ على الموعد.
+A private reply could leave bidders pricing night access differently. I’ll hold it for the tender owner to review. The owner must also decide if the deadline needs to move. | قد يجعل الرد المنفرد المتنافسين يسعّران الدخول الليلي على أساسين مختلفين. أعلّقه لمراجعة مسؤول المنافسة الذي يقرر أيضًا الحاجة إلى تعديل الموعد.
+The owner releases Q4 to both bidders and records the deadline decision. I match the two delivery receipts. The opening officer unlocks the files for the cleared panel after closing. | يصدر المسؤول الرد Q4 للمتنافسين ويوثّق قرار الموعد. أطابق إيصالَي التسليم. يتيح مسؤول الفتح الملفات للجنة المصرّح لها بعد الإقفال.
+0
+
+@evaluate award
+Service coverage | التغطية
+B is cheaper by SAR 2,400 at the announced six calls. A would lead at two. B now wants to remove night cover at C, a mandatory service. | ب أوفر بـ2,400 ريال عند ستة استدعاءات حسب الأساس المعلن. يتقدّم أ عند استدعاءين. يطلب ب الآن حذف التغطية الليلية الإلزامية في ج.
+What should happen before an award notice goes out? | ماذا يجب أن يحدث قبل إصدار إشعار الترسية؟
+Select A using the two-call scenario. | اختر أ وفق سيناريو الاستدعاءين.
+Hold the notice. Check whether B’s original offer still stands. | علّق الإشعار وتحقق من سريان عرض ب الأصلي.
+I’ve kept the six-call evaluation locked. Two calls are a sensitivity test. A different volume or a weaker specification would change the competition after bids were opened. | أبقيت تقييم الاستدعاءات الستة ثابتًا. الاستدعاءان لاختبار الحساسية. تغيير الكمية أو تخفيف المواصفات يغيّر قواعد المنافسة بعد فتح العروض.
+Legal confirms the original offer remains valid with full coverage. The delegate clears D9 on that basis. A different finding would require a fresh process decision. | تؤكد الشؤون القانونية سريان العرض الأصلي بالتغطية الكاملة. يجيز صاحب الصلاحية D9 على هذا الأساس. لو اختلفت النتيجة للزم قرار جديد بالمسار المناسب.
+1
+
+@contract mobilise order receive pay
+Payment evidence | أدلة السداد
+Both versions of C4 use fault logging. R3 passes the dispatch drills. The second escort admits the crew at C. PO12 covers three visits at SAR 4,000 each. Only two restarts pass, yet I14 claims SAR 12,000. | يعتمد نصّا C4 تسجيل العطل. اجتاز R3 اختبارات الإرسال وأدخل المرافق البديل الفريق إلى ج. يغطي PO12 ثلاث زيارات بسعر 4,000 ريال للواحدة. نجح اختباران فقط بينما تطالب الفاتورة I14 بمبلغ 12,000 ريال.
+What should I put in the Finance review? | ماذا أضع في طلب المراجعة المالية؟
+Propose SAR 8,000 if allowed. Dispute the rest on time. | اقترح مراجعة 8,000 ريال إن جاز ذلك واعترض على الباقي ضمن المهلة.
+Accept all three slips. Pay the full amount now. | اقبل المحاضر الثلاثة وادفع كامل المبلغ الآن.
+I have no payment permission. The signature on a visit slip proves attendance, while the contract requires a successful witnessed restart. I’ll flag the original due date as the dispute is reviewed. | لا أملك صلاحية الدفع. يثبت توقيع محضر الزيارة الحضور ويشترط العقد نجاح إعادة التشغيل بحضور شاهد. أنبّه إلى تاريخ الاستحقاق الأصلي أثناء مراجعة الاعتراض.
+Finance checks partial settlement, tax and the notice route. The SAR 4,000 defect N3 stays open. No funds have been released in the simulation. | تتحقق المالية من جواز السداد الجزئي والضريبة ومسار الإشعار. يبقى الخلل N3 بقيمة 4,000 ريال مفتوحًا. لم تُصرف أموال في المحاكاة.
+0
+
+@performance change exit
+Continuity | الاستمرارية
+One arrival was 12 minutes late. R3 stays active while the proposed R4 awaits a night drill. A price claim is under review. Notice must arrive by 30 September. The term ends on 31 December. | تأخّر الحضور في بلاغ واحد 12 دقيقة. يبقى R3 ساريًا بانتظار اختبار R4 المقترح ليلًا. مطالبة السعر قيد المراجعة. يجب استلام الإشعار بحلول 30 سبتمبر وتنتهي المدة في 31 ديسمبر.
+How do we protect service after 31 December? | كيف نحافظ على الخدمة بعد 31 ديسمبر؟
+Wait until expiry. Close open items with the contract. | انتظر انتهاء المدة وأقفل البنود المفتوحة مع العقد.
+Compare replacement and renewal now. Assign the open items. | قارن الاستبدال بالتجديد الآن وحدّد مسؤولًا عن كل بند مفتوح.
+Waiting for expiry would miss the notice deadline. The price claim, the R4 drill and the disputed visit each need evidence and an owner. Expiry alone cannot close them. | الانتظار إلى نهاية العقد يفوّت مهلة الإشعار. تحتاج مطالبة السعر واختبار R4 والزيارة محل الاعتراض إلى أدلة ومسؤولين. انتهاء المدة وحده لا يكفي لإقفالها.
+I’ve prepared a continuity plan. The decision owner chooses the route and verifies notice receipt. Finance retains the dispute, the contract manager reviews the price claim and Operations must test R4. | أعددت خطة لاستمرار الخدمة. يختار صاحب القرار المسار ويتحقق من استلام الإشعار. تتابع المالية الاعتراض ويراجع مدير العقد مطالبة السعر ويتولى فريق التشغيل اختبار R4.
+1

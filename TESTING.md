@@ -25,7 +25,7 @@ The publication build reads the pre-rendered JPEGs under `cards/`. It does not r
 
 The optional checks require Node.js for the model tests, lxml, Playwright with installed Chromium, WebKit and Firefox, and a local copy of axe-core. Keep dependencies and reports outside the published directory. Use synthetic examples only. A browser test must intercept inquiries and block external requests.
 
-These POSIX shell commands assume a fresh output directory and the assembled local build. Replace the axe-core path with the installed file. Run all 15 JavaScript checks and the spreadsheet and model checks first. The memo check below completes the 18 non-matrix checks. The loop discovers 57 browser checks per engine in this revision. Keep the browser binaries matched to the installed Playwright version.
+These POSIX shell commands assume a fresh output directory and the assembled local build. Replace the axe-core path with the installed file. Start with the 16 JavaScript suites, the workbooks and the model checks. The browser list below covers the current navigation, touch controls, document previews, sourcing studio, dashboard and contact form. Use the feature-specific scripts for additional coverage. Some older scripts exercise historical layouts. Do not pass browser arguments to every Python file. The separate production verifier makes public network requests.
 
 ```sh
 set -eu
@@ -41,15 +41,16 @@ do
 done
 python3 check_sheets.py ss-public
 python3 check_models.py ss-public --out "$proof/models.json" --count 1000
+python3 check_profile_film.py
+python3 check_research.py
+python3 check_methods.py
 for engine in chromium webkit firefox
 do
-    for test in check_*.py
+    for test in journeys navigation resilience calculators large_type studio contact playback previews
     do
-        case "$test" in
-            check_site.py|check_sheets.py|check_models.py|check_memo.py) continue ;;
-        esac
-        python3 "$test" ss-public --engines "$engine"
+        python3 "check_${test}.py" ss-public --engines "$engine"
     done
+    python3 check_operating.py ss-public --engine "$engine"
 done
 python3 -m http.server 8080 --bind 127.0.0.1 --directory ss-public
 ```
@@ -132,8 +133,47 @@ Use a fresh build and the same Python environment as the other Playwright checks
 * Check the eight dashboard links at desktop and narrow widths. Compare the 9-column and 20-column imports, including a blank baseline, missing evidence, a documented zero, more than one order for the same event and missing effort. Unknown values must stay unknown. Confirm the view, filters and selected orders after changing language. Try an invalid replacement and confirm the previous data remains available.
 * Try print preview, keyboard navigation, no scripting, reduced motion, a failed language change and recovery. Export, clear, cancel and restore a local progress file. Verify the printed journey, one-stage handover, score report, CSV downloads and safe treatment of spreadsheet formulas. Never test with actual bids or identifying records.
 
+## Following purchase decisions and finding a task
+
+After generating the site, run `python -B check_case_integrity.py ss-public`. This offline check compares reference codes in both languages, checks every RACI assignment and recalculates the fictional maintenance case. It reconciles the 17-stage trace with the 5 linked amounts and verifies that all 60 bundled Word files match their direct downloads. Fault injections change only in-memory copies.
+
+- The keyboard check also puts the maturity options at the bottom of a 720 × 388 viewport. In both languages the last response must wrap. Use the down and up arrows to select every score and the uncertain response. The selection, visible outline and displayed count must agree.
+- With Playwright installed, run `python -B check_keyboard_actions.py ss-public` to exercise Chromium, Firefox and WebKit. Use `--engines webkit` for a single engine. Verify first focus on the selected resources panel after both arrival and reload. Press Tab to reach the invoice document. Compare that download with the file obtained by searching for R١٤, then follow the first renewal recommendation from the decision guide. Expand the financial milestones, tab across all five links and check that each amount and explanation are in view. Press Enter on the last link to open its evidence. Repeat the path in Arabic and English at 390 and 1360 pixels.
+- Try `/procurement-journey/#sx-pay-example` and its Arabic counterpart. Open a different step, copy a branch URL and load it in a fresh tab. The selected view should appear with no private entries in the link. Check that the five amounts lead to open examples even when scripts are off.
+- Use `python -B check_design.py ss-public ../design-proof --all-pages` with a new output directory. Check the compact language editions separately from the two full editions. On the English and Arabic homepages, confirm the four shortcuts, the profile link and the optional full cost example.
+- Use `python -B check_intelligence.py ss-public ../studio-proof --engines chromium --compact` with a new output directory, then repeat in Firefox and WebKit. Pass an installed axe-core script with `--axe` for automated accessibility checks. Verify both versions of the 42 procurement questions in `adviser-questions.json`, the six topic filters and the row and table views of spend and supplier results. These are regression tests, not a field measurement of how users search.
+- Run `check_brand.py`, `check_landing.py`, `check_help.py`, `check_pathways.py` and `check_excellence.py` against `ss-public` in the same browsers. Each requires a local Playwright installation. For each release keep test output separate from the published directory.
+
+## Operating procedures, templates and the AI case
+
+Start with `python -B check_site.py ss-public --out ../site-audit --static-only` and `python -B check_sheets.py ss-public`. Complete a clean export and compare the results with the files from the working checkout. The build uses the standard library. Word, Excel and a browser are for testing the distributed files and their behaviour. Keep private inputs, test reports and source film materials outside the deploy folder.
+
+1. Check the nine homepages at narrow and wide widths. The risk radar belongs in the supplier risk field note only. Follow the English and Arabic links to the journey, browse all stages, then follow the procedure, policy, example and file links. Check the return paths as well as the initial route.
+2. Try the template finder with Arabic digits, a document code, a file type, an industry, an unmatched word, Enter, Escape, arrow keys and the skip link. Open the finder without scripts. Match the 96 choices with 121 distinct Word and Excel files in each language, including the blank and worked pairs. Verify suggested filenames, saved bytes and the return position. Exercise direct links in a new tab.
+3. Use fictional values to start a policy, change languages, download it, and reopen it in Word. Check mixed scripts, empty fields, validation, restricted choices, clearing and cancelling. Withhold a required resource or replace it with invalid test bytes. The page should retain the draft and offer a retry. Check page breaks, type size and print direction in Office. Verify the supplier pack excludes the buyer evaluation and internal release records.
+4. Check the exercise on price sensitivity at the four-call tie and at six calls. Compare the case, agreement, invoice and award workbook. Try changing weights, omitting evidence and entering an invalid text value. Compare answers and failure states in the two languages. Run desktop Excel recalculation before changing formulas or examples. The sample scoring and service periods are editable examples.
+5. Try all decision tests with missing, impossible and valid inputs. Use the chapter controls and transcript on the agent film. Confirm the player does not request video before interaction, seeking survives a language change, and fallback sources are available. Check captions, reduced motion, focus, sound and readable text on each cut. The case simulates approvals. It should never send a message, make a real AI request, issue an order or release funds.
+
+### Preview and language checks
+
+The preview test delays two local images and supplies a malformed preview. It checks the workbook download, keyboard retry and six page reversals. A late image must never overwrite another page. The four pages in each of the seven shorter editions must link to the main collections in both English and Arabic. Check the static amounts before enabling scripts and compare them with the first calculation. The 17-stage journey and the AI case use illustrative data.
+
 ### Check the public release
 
-Once the production build reports success, run `python check_published.py` from the same checkout after building locally. It makes read-only requests to ss-sphere.com and stops at the first mismatch. It compares the sitemap, both homepages, the journey, dashboard, maturity review and both handover workbooks byte for byte. The smoke test complements a full link audit and browser checks.
+Once the production build reports success, run `python check_published.py` from the same checkout after building locally. It makes read-only requests to ss-sphere.com and stops at the first mismatch. It compares 44 resources byte for byte, including the sitemap, all nine homepages and both editions of the main tools. It also checks representative policy, tender, training and handover documents, posters and subtitles. The smoke test complements a full link audit and browser checks.
 
 If the test fails, check the published revision and deployment log against the tip of the production branch. A successful Git push alone does not confirm publication. If a build was skipped, look for a newer queued or running deployment before deciding whether to retry. Preserve the last working release and avoid repeated pushes.
+
+### Printing the analysis and handover workbooks
+
+Run `python check_sheets.py ss-public` after building. The check verifies the four linked model files and their sheet direction, A4 setup, print ranges, repeating headings and 17 groups of three activities. Keep the workbook's existing tab names and formula references together.
+
+For a layout change, open disposable copies in desktop Excel with external updates off, recalculate and export the sheets to PDF. Compare the output with the native sheets. Check the Arabic direction, the end of each heading and the visual width of negative and large values. A value can be present in the cell and in extracted PDF text while the printed figure is cut off. Try a SAR 120,000 unit cost with 600 units in the six-period analysis. The first line should show SAR 72,000,000 and the sample total should be SAR 72,075,000.
+
+Check the handover calendar with Friday and Saturday as nonworking days. A two-day target starting Thursday 7 January 2027 should fall on Monday 11 January. Excluding Sunday should move it to Tuesday 12 January. A duplicate exclusion should request correction. Confirm that a hold on one task takes priority over the step's review status, and that one person cannot satisfy the independent role check by entering the same name twice.
+
+### Field names and film history
+
+The Word checks require a distinct title and stable tag for every editable control within a file. When a heading recurs, use a title that tells an operator which record or action is involved. In the contract record, fill the record owner and first clause owner with different values. Save, close and reopen the file. Check both titles, tags and values. Repeat for Arabic. The supplier return must distinguish a submission milestone from a signature date.
+
+The English and Arabic agent films have a fixed first-publication date in their VideoObject data. Preserve it on later deployments of these cuts. Verify both poster formats, the video URLs and the 19 chapter links on each page. Confirm that opening a timestamp in the other language preserves the selected point.

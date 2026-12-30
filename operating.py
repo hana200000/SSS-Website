@@ -5,6 +5,7 @@ import math
 from operating_data import JOURNEY, MATURITY, KEYS, STEPS, PHASES
 from capability_data import DOMAINS
 from journey import journey
+import continuum as cx
 from capability import capability
 
 ROOT = Path(__file__).resolve().parent
@@ -118,13 +119,14 @@ def page(lang,key,route,svg,person):
         'An original self-review. The frameworks below informed the topics. The scale is specific to this tool and carries no certification or external percentile.',
         'تقييم ذاتي مستقل تسترشد محاوره بالمراجع أدناه. المقياس خاص بهذه الأداة ولا يمنح شهادة أو ترتيبًا مقارنة بجهات أخرى.')
     body = journey(lang,route,svg,BOOKS[lang]) if j else capability(lang,route,svg)
-    return f'''<article class="op" id="op-{'journey' if j else 'maturity'}">
-    <div class="op-top"><div class="w-max op-in">
-      <nav class="op-nav" aria-label="{t('Procurement tools','أدوات المشتريات')}">{links}</nav>
-      <div class="op-title"><div><h1>{TITLES[key][ar]}</h1><p>{summary}</p>
+    intro = cx.journey_intro(lang,route,svg,person,TITLES[key][ar]) if j else f'''<div class="op-title"><div><h1>{TITLES[key][ar]}</h1><p>{summary}</p>
       <a class="op-by" href="{route(lang,'about')}">{person}{svg("arrow",15)}</a> <a class="op-by op-file-jump op-only" href="#op-files">{svg("download",15)}{t("Save or resume","حفظ أو استئناف")}</a></div>
       <div class="op-meter" aria-hidden="true">{diagram(total)}
-      <div><b dir="ltr"><span id="op-count">0</span><small> / {total}</small></b><span>{label}</span></div></div></div></div></div>
+      <div><b dir="ltr"><span id="op-count">0</span><small> / {total}</small></b><span>{label}</span></div></div></div>'''
+    return f'''<article class="op" id="op-{'journey' if j else 'maturity'}">
+    <div class="op-top"><div class="w-max op-in">
+      {cx.rownav(lang,key,route,svg)}
+      {intro}</div></div>
     <div class="w-max op-content">
     <noscript><p>{t('Read the steps below or print this page. Enable JavaScript for calculations and file exports.', 'اقرأ التفاصيل أدناه أو اطبع الصفحة. فعّل جافاسكربت للحساب وتصدير الملفات.')}</p></noscript>
     {body}
@@ -149,8 +151,8 @@ def feature(lang,route,svg):
     t=lambda a,b:b if lang=='ar' else a
     links=''
     for path,icon,name,subtitle in [
-        (JOURNEY,'compass',t("Follow a purchase","تتبّع عملية شراء"),t("17 steps, roles and templates","17 خطوة مع الأدوار والنماذج")),
-        ('dashboard','chart',t("Review performance","راجع الأداء"),t("Eight dashboards, one set of orders","ثماني لوحات لمجموعة طلبات واحدة")),
+        ('sourcing-studio/rfp','bid',t("Build an RFP","أعدّ طلب عروض"),t("Define scope and scoring","حدّد النطاق ومعايير التقييم")),
+        ('procurement-decisions','fork',t("Test a decision","اختبر قرارًا"),t("21 scenarios from finance to supply","21 حالة من التمويل إلى الإمداد")),
         (MATURITY,'check',t("Assess maturity","قيّم النضج"),t("A 90-day plan for you or your team","خطة 90 يومًا لك أو لفريقك"))
     ]:
         links+=f'<a href="{route(lang,path)}"><i>{svg(icon,26)}</i><span><strong>{name}</strong><small>{subtitle}</small></span>{svg("arrow",18)}</a>'
@@ -163,11 +165,6 @@ def integrate(text,lang,key,route,svg,assets):
         js='journey.js' if key==JOURNEY else 'maturity.js'
         text=text.replace('</head>',assets['operating.css']+'</head>',1)
         text=text.replace('</body>',assets[js]+'</body>',1)
-    if key=='toolkit':
-        anchor='<div class="ux-launch">'
-        extra=''.join(f'<a href="{route(lang,k)}">{svg(ico,19)}{t(*TITLES[k])}{svg("arrow",16)}</a>' for k,ico in zip(KEYS,['compass','check']))
-        assert anchor in text
-        text=text.replace(anchor,anchor+extra,1)
     related={
         'assessment': ('<nav class="sp-cross"', t("Prefer a full review?","تفضّل تقييمًا شاملًا؟"),
                        [(MATURITY+'#individual',t('Assess my skills','قيّم مهاراتي')),(MATURITY+'#organisation',t('Assess my organisation','قيّم مؤسستي'))]),
@@ -175,8 +172,6 @@ def integrate(text,lang,key,route,svg,assets):
                      [('dashboard#people',t('Capacity by buyer','الطاقة حسب المشتري')),(JOURNEY+'#need',t('Who owns each step?','من يتولّى كل خطوة؟'))]),
         'learn': ('<div class="wrap lwrap">', t("Put this into practice","طبّق ما تعلّمت"),
                   [(JOURNEY,t(*TITLES[JOURNEY])),(MATURITY+'#individual',t('Assess my skills','قيّم مهاراتي'))]),
-        'excellence': ('<div class="ux-bar">',t("Work with these templates","طبّق هذه النماذج"),
-                       [(JOURNEY,t(*TITLES[JOURNEY])),(MATURITY+'#organisation',t('Assess my organisation','قيّم مؤسستي'))])
     }
     if key in related:
         mark,head,dest=related[key]

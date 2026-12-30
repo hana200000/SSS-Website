@@ -115,7 +115,7 @@ def run(browser,origin):
         record('resale midpoint',vals,vals==['-0.03','-0.02'])
         L('#dl-sync').check()
         record('no negative price scoring',L('#dl-score-results').inner_text()[:65],L('#dl-score-csv').is_disabled())
-        L('header .language').click()
+        L('header .w-lang > summary').click();L('header .language').click()
         expect(L('html')).to_have_attribute('lang','en' if ar else 'ar')
         L('#dl-sync').uncheck()
         record('manual price restored',L('#dl-quote0').input_value(),L('#dl-quote0').input_value()=='99994999999.99')

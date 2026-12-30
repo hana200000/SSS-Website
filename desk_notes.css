@@ -1,0 +1,34 @@
+#main .dk-text{border-inline-start:3px solid #07836b;background:#f0f8f5;color:#113b45;border-radius:0 10px 10px 0;margin:.9rem 0;padding:1rem 1.05rem;font-size:1rem;line-height:1.57;overflow-wrap:anywhere;font-weight:400}
+[dir=rtl] #main .dk-text{border-radius:10px 0 0 10px;line-height:1.85}
+#main .dk-text strong,#main .dk-text p{display:block;margin:0 0 .6rem;line-height:inherit;color:inherit;font-size:inherit;font-weight:400}
+#main .dk-text strong,#main .dk-review{font-weight:700;color:#073b43}
+#main .dk-review{display:flex;align-items:flex-start;gap:.55rem}
+#main .dk-text svg,#main .dk-prompt summary svg{flex:none;align-self:center}
+#main .dk-text .dk-path{display:flex;align-items:flex-start;gap:0 1.3rem;flex-wrap:wrap;margin:.5rem 0 0;border-top:1px solid #b6d7cc;padding-top:.35rem}
+#main .dk-text .dk-path a{border:none;background:none;align-items:center;display:inline-flex;width:auto;max-width:100%;min-height:42px;margin:0;text-underline-offset:.2rem;text-decoration:underline;text-decoration-thickness:1px;font-weight:700;font-size:.96rem;gap:.3rem;line-height:1.5;color:#00544d;padding:.35rem 0}
+#main .dk-text .dk-path a:hover{text-decoration-thickness:2px}
+#main .dk-text .dk-path a bdi{white-space:nowrap}
+#main .dk-prompt{padding:0;border-block:1px solid #dbe8e5;margin:.8rem 0 .9rem}
+#main .dk-prompt summary{display:flex;align-items:center;min-height:46px;cursor:pointer;list-style:none;color:#005e55;font-weight:700;gap:.48rem;font-size:.96rem}
+#main .dk-prompt summary::-webkit-details-marker{display:none}
+#main .dk-prompt summary svg:last-child{margin-inline-start:auto}
+#main .dk-prompt[open] svg:last-child:is(summary>svg){transform:rotate(180deg)}
+[dir=rtl] #main .dk-path svg{transform:scaleX(-1)}
+#main .dk-prompt[open] .dk-text{margin:0 0 .85rem;font-size:.97rem}
+#main :is(.dk-prompt summary,.dk-path a):focus-visible{outline:3px solid #005e65;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){#main .dk-prompt summary svg{transition:transform .22s}#main details[open] .dk-text{animation:dk-show .25s ease-out both}}
+@keyframes dk-show{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media print{#main .dk-text{break-inside:avoid;background:none}}
+#main article a.dk-policy-route{display:inline-flex;align-items:center;align-self:flex-start;gap:.45rem;min-height:41px;max-width:100%;font:700 .95rem/1.5 var(--wf);text-decoration:underline;text-underline-offset:.25rem;color:#00544c;padding:.4rem 0;margin:.12rem 0;border:0;background:transparent}
+#main article .dk-policy-route svg{flex:none}
+[dir=rtl] #main article .dk-policy-route .wi-arrow{transform:scaleX(-1)}
+#main article .dk-policy-route:focus-visible{outline:3px solid #075258;outline-offset:.25rem}
+#main .v3-book:has(.dk-prompt) .v3-files a{min-height:42px;display:inline-flex;align-items:center}
+#main .dk-group{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin:1.25rem 0 .25rem}
+#main .dk-group>a{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;min-height:48px;padding:.65rem 1rem;border-radius:.6rem;color:white;background:#006459;font-weight:700;font-size:1rem;line-height:1.5;text-decoration:none}
+#main .dk-group>a:hover{background:#07444a;text-decoration:underline;text-underline-offset:.2em}
+#main .dk-group>a svg{color:#cffb9e;flex-shrink:0}
+#main .dk-group>a bdi{white-space:nowrap;color:#dcf9f4;font-size:.89rem}
+#main .dk-group small{color:inherit;font:inherit;font-size:.95rem;line-height:1.6;overflow-wrap:anywhere}
+#main .dk-group>a:focus-visible{outline:3px solid #0e72a8;outline-offset:3px}
+@media print{#main .dk-group{display:none}}

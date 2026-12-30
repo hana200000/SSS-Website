@@ -201,19 +201,6 @@
     $('ds-value-'+key).textContent=fmt.format(val);
     return val;
   }
-  function risk(){
-    const vals=[0,1,2,3].map(i=>read('exp'+i)),[u,r,d,l]=vals.map(v=>v*20);
-    $('ds-polygon').setAttribute('points','100,'+(100-u)+' '+(100+r)+',100 100,'+(100+d)+' '+(100-l)+',100');
-    const stop=Math.max(...vals);
-    const names=vals.map((v,i)=>v===stop?$('ds-exp'+i).labels[0].textContent:'').filter(Boolean).join(t(', ','، '));
-    const actions=[
-      t('Verify an alternate supply route.','تحقّق من مسار توريد بديل.'),
-      t('Agree a sample acceptance test.','اتفق على اختبار لقبول العينات.'),
-      t('Request evidence of available capacity.','اطلب دليلًا على الطاقة الإنتاجية المتاحة.'),
-      t('Confirm the delivery buffer.','تحقّق من هامش التأخير المتاح.')
-    ];
-    say('exposure',stop===0?t('All ratings are low. Verify the underlying evidence.','جميع التقديرات منخفضة. تحقّق من الأدلة الداعمة.'):names+' · '+fmt.format(stop)+t(' of 4. ',' من ٤. ')+actions.filter((a,i)=>vals[i]===stop).join(' '));
-  }
   function bar(key,amt,cap,offset=0){
     $(key+'-amt').textContent=sar(amt);
     const el=$(key+'-bar');
@@ -233,11 +220,64 @@
     bar('netprice',net,12000,Math.min(3000,3000+net));
     say('bridge',net===0?t('Break-even. The fee consumes the entire saving.','نقطة التعادل. استهلكت الرسوم كامل الوفر.'):sar(Math.abs(net))+(net>0?t(' net saving. Check the actual invoices.',' صافي الوفر. تحقّق من الفواتير الفعلية.'):t(' extra cost. Revisit the fee.',' تكلفة إضافية. راجع الرسوم.')));
   }
-  for(const [id,update] of [['exposure',risk],['trade',trade],['bridge',bridge]]){
+  for(const [id,update] of [['trade',trade],['bridge',bridge]]){
     const group=$(id);
-    group.addEventListener('input',update);update();
+    group.addEventListener('input',update);update();group.classList.add('ds-working');
     group.querySelectorAll('input').forEach(i=>i.disabled=false);
   }
-  function open(){const key=location.hash.slice(1);if(['exposure','trade','bridge'].includes(key))$(key).open=true}
+  function open(){const key=location.hash.slice(1);if(['trade','bridge'].includes(key))$(key).open=true}
   window.addEventListener('hashchange',open);open();
+})();
+
+// The gate opens only on a local rehearsal. The text and onward links never wait for the artwork.
+(() => {
+ const root=document.querySelector('#gate.gx');
+ if(!root)return;
+ const scene=root.querySelector('.gx-scene'),still=scene.querySelector('img'),canvas=scene.querySelector('canvas');
+ const control=root.querySelector('#gx-check'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const original=still.getAttribute('src'),end=scene.dataset.end;
+ let turn=0,frame=0,loaded;
+ const read=async url=>{const img=new Image();img.src=url;await img.decode();return img};
+ function show(url){
+   still.src=url;
+   canvas.hidden=true;
+   still.hidden=false;
+ }
+ function leave(){
+    turn++;cancelAnimationFrame(frame);show(control.open?end:original);
+ }
+ function change(){
+   const current=++turn;
+   cancelAnimationFrame(frame);
+   if(!control.open){show(original);return}
+   if(motion.matches||navigator.connection?.saveData||document.hidden||!canvas.getContext){show(end);return}
+   const paint=canvas.getContext('2d');
+   if(!paint){show(end);return}
+   const timeout=setTimeout(()=>{if(turn===current)leave()},1500);
+   if(!loaded)loaded=read(scene.dataset.sequence);
+   loaded.then(img=>{
+     clearTimeout(timeout);
+     if(turn!==current||!control.open)return;
+     if(img.naturalWidth!==3312||img.naturalHeight!==2280){show(end);return}
+     const ready=read(end).catch(()=>null);
+     const started=performance.now();
+     let last=-1;
+     function draw(time){
+       if(turn!==current||!control.open)return;
+       const index=Math.min(31,Math.max(0,Math.floor((time-started)/72)));
+       if(index!==last){
+         paint.clearRect(0,0,552,380);paint.drawImage(img,index%6*552,Math.floor(index/6)*380,552,380,0,0,552,380);
+         if(last<0){still.hidden=true;canvas.hidden=false}
+         last=index;
+       }
+       if(index<31)frame=requestAnimationFrame(draw);
+       else ready.then(ok=>{if(ok&&turn===current)show(end)});
+     }
+     frame=requestAnimationFrame(draw);
+   }).catch(()=>{clearTimeout(timeout);loaded=null;if(turn===current)show(end)});
+ }
+ control.addEventListener('toggle',change);
+ motion.addEventListener('change',leave);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&control.open)leave()});
+ if(control.open)leave();
 })();

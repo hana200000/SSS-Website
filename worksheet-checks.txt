@@ -1,0 +1,75 @@
+@ annual-plan funding
+Which delayed dependency would move the service start first? | أي متطلب متأخر سيؤثر أولًا في بداية الخدمة؟
+40 printers at four visits each mean 160 visits. At SAR 64,000 the budget allows SAR 400 per visit if the same costs are included. Confirm the asset count and coverage before setting a purchase limit. | 40 طابعة وأربع زيارات لكل منها تعني 160 زيارة. تتيح ميزانية 64,000 ريال 400 ريال للزيارة إذا تماثلت عناصر التكلفة. ثبّت عدد الأصول ونطاق الخدمة قبل تحديد سقف الشراء.
+
+@ award award
+Which signed delivery term supports the number of freight charges? | أي شرط تسليم موقّع يثبت عدد مرات احتساب الشحن؟
+Two shipments put B ahead by SAR 600. If one delivery is feasible and the rules permit that basis, A leads by SAR 300. Record delivery confirmation and the approved comparison before recommending either offer. | يتقدم ب بمقدار 600 ريال عند شحنتين. إذا أمكن التسليم مرة واحدة وسمحت قواعد التقييم بذلك يتقدم أ بمقدار 300 ريال. وثّق تأكيد التسليم وأساس المقارنة المعتمد قبل التوصية.
+
+@ business-case funding
+What additional cost would eliminate the benefit in year one? | ما التكلفة الإضافية التي تلغي المنفعة في السنة الأولى؟
+The plan costs SAR 76,000 including setup. The SAR 10,000 gap disappears if uncovered parts and call-outs reach that amount. Check maintenance tickets against exclusions before using this as a budget case. | تبلغ الخطة مع التأسيس 76,000 ريال. يختفي فرق 10,000 ريال إذا بلغته تكلفة القطع والاستدعاءات المستثناة. طابق تذاكر الصيانة مع الاستثناءات قبل الاستناد إلى التقدير.
+
+@ category-plan route
+Would adding a supplier actually remove the concentration? | هل تؤدي إضافة مورّد إلى الحد من التركز الفعلي؟
+The incumbent supplies about 18,000 of the 20,000 cartons. Check shared paper sources and tooling before shifting volume. Compare damage per thousand units on like-for-like shipments after the trial. | يورّد المورّد الحالي نحو 18,000 من 20,000 كرتون. افحص مصادر الورق والأدوات المشتركة قبل نقل الكميات. قارن التلف لكل ألف وحدة في شحنات متماثلة بعد التجربة.
+
+@ contract-plan contract
+Can the invoice reviewer reproduce each period’s accepted quantity? | هل يستطيع مراجع الفاتورة التحقق من الكمية المقبولة في كل فترة؟
+40 visits a quarter imply 160 a year. Count unique asset and visit IDs. Resolve skipped or repeated visits before invoicing and check the notice clause before scheduling the March renewal review. | تعني 40 زيارة ربع سنوية 160 زيارة سنويًا. راجع تفرّد معرّفات الأصول والزيارات. عالج الزيارات المفقودة أو المكررة قبل الفوترة وافحص بند الإشعار قبل تحديد مراجعة مارس.
+
+@ due-diligence qualify
+Will the evidence remain valid when the supplier first enters the site? | هل يظل الإثبات ساريًا عند أول دخول للمورّد إلى الموقع؟
+Identity was checked on 12 March. Insurance lapses before work starts. Obtain the renewal, verify the named insured, limits and activities, then assign a reminder for the next expiry. | تم التحقق من الهوية في 12 مارس. ينتهي التأمين قبل بدء العمل. اطلب التجديد وطابق اسم المؤمَّن له والحدود والأنشطة وعيّن مسؤولًا لمتابعة تاريخ الانتهاء المقبل.
+
+@ market-intelligence route
+How much independent, usable capacity remains after removing overlap? | ما القدرة الفعلية المستقلة بعد استبعاد التداخل؟
+A and B report 190 visits. More than 30 overlapping slots would leave fewer than 160. Compare named crews and dates before treating the apparent surplus as available. Confirm the travel basis separately. | أفاد المورّدان بتوافر 190 زيارة. إذا زاد التداخل على 30 موعدًا ينخفض المتاح عن 160. طابق فرق العمل والتواريخ قبل الاعتماد على الفائض الظاهر وتحقق من أساس تكلفة الانتقال.
+
+@ negotiation evaluate
+What would we concede and what measurable value would we receive? | ما التنازل المقترح وما المقابل القابل للقياس؟
+Two more days in exchange for SAR 100 lowers the offer to SAR 2,050. The alternative costs SAR 50 more. Check the cost of delay and obtain the revised terms before accepting any exchange. | تخفض مهلة يومين إضافيين مقابل 100 ريال العرض إلى 2,050 ريالًا. يزيد البديل 50 ريالًا. قيّم تكلفة التأخر واحصل على الشروط المعدلة قبل قبول المقايضة.
+
+@ policy need
+Does this rule have an owner, exception process and retrievable evidence? | هل للقاعدة مسؤول ومسار استثناء وإثبات يسهل استرجاعه؟
+Try an urgent warehouse order without a funding reference. Identify who may allow the exception, when it expires and who reviews it afterwards. Transfer the agreed rule into the full policy before approval. | اختبر أمر مستودع عاجلًا بلا مرجع للتمويل. حدّد من يعتمد الاستثناء وموعد انتهائه ومن يراجعه لاحقًا. انقل القاعدة المتفق عليها إلى السياسة الكاملة قبل الاعتماد.
+
+@ pqq qualify
+Can the panel show how it applied the same threshold to every applicant? | هل تستطيع اللجنة إثبات تطبيق الحد نفسه على كل متقدم؟
+The two work records address experience. Confirm the roster covers the required dates and record the independent review of the disclosure. Keep the result pending until each mandatory check has an outcome. | يعالج السجلان شرط الخبرة. تحقّق من تغطية المناوبات للتواريخ المطلوبة ووثّق مراجعة الإفصاح بشكل مستقل. أبقِ النتيجة معلّقة حتى يُحسم كل شرط إلزامي.
+
+@ pr need
+Is the estimated amount complete, and can an existing order cover the need? | هل التقدير مكتمل وهل يغطي أمر قائم هذا الاحتياج؟
+500 cartons at SAR 4 plus one SAR 100 freight charge cost SAR 2,100 before tax. Attach the drawing, check available stock and obtain the budget reference before routing the request. | تبلغ قيمة 500 كرتون بسعر 4 ريالات مع شحن 100 ريال مرة واحدة 2,100 ريال قبل الضريبة. أرفق الرسم وافحص المخزون واحصل على مرجع الميزانية قبل الإحالة.
+
+@ procedure order
+What event starts the clock and which evidence allows work to resume? | ما الحدث الذي يبدأ المهلة وما الإثبات الذي يسمح باستئناف العمل؟
+A request may include covered labour and excluded parts. Record both lines under one request, route the parts for review and confirm who can release the covered work separately. Keep the two decisions linked. | قد يجمع الطلب عمالة مشمولة وقطعًا مستثناة. سجّل البندين تحت مرجع واحد وأحِل القطع للمراجعة وحدّد من يملك إصدار العمل المشمول منفصلًا. اربط القرارين.
+
+@ raci scope
+Is exactly one role accountable for each output, with clear separation of duties? | هل لكل مخرج مسؤول مساءلة واحد مع فصل واضح للمهام؟
+The panel reviews bids and its chair owns that review. Award approval belongs to the role in the delegation schedule. Check conflicts, deputisation and any required collective decision before adopting the map. | تقيّم اللجنة العروض ويتحمل رئيسها مسؤولية المراجعة. يعتمد الترسية صاحب الصلاحية وفق المصفوفة. افحص التعارضات والإنابة وأي قرار جماعي لازم قبل تبني التوزيع.
+
+@ rfi route
+Will the replies distinguish actual capacity from general interest? | هل تميّز الردود القدرة الفعلية عن مجرد إبداء الاهتمام؟
+Ask suppliers to allocate technicians across both sites for the same July week. A shared team may appear twice. Record travel charges separately and use responses only for the stated planning purpose. | اطلب توزيع الفنيين على الموقعين في الأسبوع نفسه من يوليو. قد يظهر الفريق المشترك مرتين. سجّل الانتقال منفصلًا واقصر استخدام الردود على غرض التخطيط المعلن.
+
+@ rfp pack
+Can a bidder reproduce the score and identify every rejection condition? | هل يستطيع المتنافس إعادة حساب الدرجة ومعرفة جميع أسباب الاستبعاد؟
+If the lowest eligible annual fee is SAR 54,000 and the bid is SAR 60,000, price earns 36 of 40. Confirm coverage first. Attach the technical anchors, tie rule and complete terms before issue. | إذا كان أدنى رسم سنوي مؤهل 54,000 ريال والعرض 60,000 ريال ينال السعر 36 من 40. تحقّق من التغطية أولًا وأرفق أوصاف الدرجات الفنية وقاعدة التعادل والشروط الكاملة قبل الطرح.
+
+@ rfq pack
+Which offer terms would make delivered prices incomparable? | ما الشروط التي قد تفسد مقارنة الأسعار مع التسليم؟
+At one delivery, SAR 2,100 over 500 cartons is SAR 4.20 per carton before tax. Check the drawing, clock start for the ten days and any split-shipment fees before comparing. | عند تسليم واحد يبلغ متوسط الكرتون 4.20 ريال قبل الضريبة بقسمة 2,100 على 500. تحقّق من الرسم وبداية الأيام العشرة ورسوم التجزئة إن وجدت قبل المقارنة.
+
+@ scope scope
+What observable test unlocks each milestone payment? | ما الاختبار القابل للملاحظة الذي يتيح كل دفعة مرحلية؟
+Reconcile all 40 asset IDs once per quarter. A duplicate cannot replace a missing asset. Return omissions through the correction process before certifying the quarterly report and 25% payment. | طابق معرّفات الأصول الأربعين مرة كل ربع سنة. لا يعوّض التكرار أصلًا مفقودًا. أعد النواقص عبر مسار التصحيح قبل تصديق التقرير الربع سنوي ودفعة 25%.
+
+@ sourcing-plan route
+Would a supplier know whether coverage is mandatory or separately scored? | هل يعلم المورّد هل التغطية شرط إلزامي أم معيارًا له درجات؟
+The RFQ uses compliance first and annual cost second. Name issue, query and closing times on 1, 8 and 15 April. A different, weighted RFP would require its own approved rules before issue. | يفحص طلب التسعير المطابقة أولًا ثم التكلفة السنوية. حدّد ساعات الطرح والاستفسارات والإقفال في 1 و8 و15 أبريل. يتطلب طلب عروض بأوزان مختلفة قواعد مستقلة معتمدة قبل الطرح.
+
+@ stakeholders need
+Can those who operate the shift confirm the proposed access window? | هل يستطيع العاملون في المناوبة تأكيد نافذة الدخول المقترحة؟
+Saturday service needs access approval and a cost check. Obtain both site confirmations before using it as the base schedule. Record an alternative if one gate remains closed. | تتطلب خدمة السبت اعتماد الدخول وفحص التكلفة. احصل على تأكيد الموقعين قبل إدراجها في الجدول الأساسي. وثّق بديلًا إذا بقيت إحدى البوابات مغلقة.

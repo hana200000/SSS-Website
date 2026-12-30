@@ -80,7 +80,12 @@ class PublishedResearch(unittest.TestCase):
                 url = BASE+prefix+key+"/"
                 self.assertEqual(urls.count(url), 1)
                 html = (ROOT/prefix[1:]/key/"index.html").read_text("utf8")
-                graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])["@graph"][-1]
+                # JSON-LD graphs are unordered and may also include the publisher and breadcrumbs.
+                entities = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1])["@graph"]
+                pages = [obj for obj in entities if obj.get("@id") == url+"#page"]
+                self.assertEqual(len(pages), 1, url)
+                graph = pages[0]
+                self.assertEqual(graph["@type"], "CollectionPage" if key == research.HUB else "Article")
                 self.assertEqual(graph["url"], url)
                 self.assertEqual(graph["inLanguage"], lang)
                 self.assertEqual(graph["author"]["@id"], BASE+"/#person")

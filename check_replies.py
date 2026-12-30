@@ -28,7 +28,7 @@ def run(browser,origin):
                 assert p.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
                 assert p.evaluate('''m=>!JSON.stringify([localStorage,sessionStorage,location.href,history.state,window.name]).includes(m)''',marker)
             def switch(ar):
-                p.locator('header a.language').click()
+                p.locator('header .w-lang > summary').click();p.locator('header a.language').click()
                 expect(p.locator('html')).to_have_attribute('lang','ar' if ar else 'en')
                 expect(el('reply')).to_be_visible()
                 expect(el('ref')).to_have_value(marker)

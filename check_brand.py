@@ -42,20 +42,40 @@ def run(browser,origin):
                   return [h.height,m.width,m.height,document.documentElement.scrollWidth<=innerWidth+1,el.currentSrc.split('/').pop()]}"""
                 a=pic.evaluate(read)
                 initial=list(urls)
+                # Guide illustrations may already have loaded the same globe. Use a
+                # distinct request for that source so even WebKit's image cache
+                # exercises the delayed swap. The bytes and media query are unchanged.
+                fresh=current=='Globe' and any(x.endswith('Globe.svg') for x in initial)
+                suffix='?swap=header' if fresh else ''
+                if fresh:
+                    pic.evaluate("""a=>{const src=a.parentElement.querySelector('source');
+                        src.srcset=src.srcset+'?swap=header'}""")
                 def hold(route):pending.append(route)
-                p.route('**/identity/SS-Sphere-'+current+'.svg',hold)
+                match=lambda u:u.endswith('/identity/SS-Sphere-'+current+'.svg'+suffix)
+                p.route(match,hold)
                 p.set_viewport_size({'width':wide,'height':844})
+                for _ in range(40):
+                    if pending:break
+                    p.wait_for_timeout(50)
                 before=pic.evaluate(read)
                 for route in pending:route.continue_()
-                p.unroute('**/identity/SS-Sphere-'+current+'.svg',hold)
-                p.wait_for_function("name=>{const e=document.querySelector('header .mark8 img');return e.complete&&e.naturalWidth&&e.currentSrc.endsWith(name+'.svg')}",arg=current)
+                p.unroute(match,hold)
+                p.wait_for_function("name=>{const e=document.querySelector('header .mark8 img');return e.complete&&e.naturalWidth&&e.currentSrc.endsWith(name)}",arg=current+'.svg'+suffix)
                 after=pic.evaluate(read)
                 bad=[]
                 for key,x,w in [('first',a,small),('pending',before,wide),('complete',after,wide)]:
                     ideal=x[1]*(1 if w<=359 else 472/1516)
                     if abs(x[2]-ideal)>1 or x[0]>86 or not x[3]:bad.append(key)
                 if abs(before[0]-after[0])>1:bad.append('jump')
-                if any(x.endswith(current+'.svg')for x in initial):bad.append('unused-preload')
+                # The homepage and library also paint the globe on illustrated guide tiles.
+                # Count that explicit CSS request, without allowing a wrong header preload.
+                preloads=p.locator('link[rel="preload"][as="image"][href*="/identity/"]').evaluate_all(
+                    "links=>links.filter(a=>matchMedia(a.media).matches).map(a=>a.href.split('/').pop())")
+                if any(x.endswith(prior+'.svg') for x in preloads):bad.append('unused-preload')
+                if any(x.endswith(current+'.svg')for x in initial):
+                    if current!='Globe' or not p.locator('.sg-tiles .sg-tile').first.evaluate(
+                        "a=>getComputedStyle(a,'::before').backgroundImage.includes('SS-Sphere-Globe.svg')"):
+                        bad.append('unreferenced-variant')
                 if not a[-1].endswith(prior+'.svg'):bad.append('initial-image')
                 if errors:bad.append('page-error')
                 print('FAIL'if bad else'PASS',browser.browser_type.name,lang,page or 'home',small,wide,len(pending),
@@ -70,11 +90,16 @@ def short_screen(page,route):
     """At double text the full Arabic AI practice label occupies three lines."""
     page.set_viewport_size(dict(width=568,height=320))
     page.evaluate("()=>{document.documentElement.style.fontSize='200%';scrollTo(0,0)}")
-    page.wait_for_function("()=>document.fonts.status==='loaded'",polling=90)
+    # With scripting disabled the page timer used by wait_for_function
+    # may not fire. Poll the same condition from the browser driver.
+    for _ in range(100):
+        if page.evaluate('document.fonts.status')=='loaded':break
+        page.wait_for_timeout(100)
+    assert page.evaluate('document.fonts.status')=='loaded'
     page.wait_for_timeout(150)
     nav=page.locator('body > header #nav')
     assert nav.locator('details[open]').count()==0
-    target=nav.locator('a[href$="/practice/"]')
+    target=nav.locator('a[href$="/procurement-agent/"]')
     assert target.count()==1
     group=target.locator('xpath=ancestor::details[1]')
     summary=group.locator(':scope > summary')
@@ -92,7 +117,7 @@ def short_screen(page,route):
         if page.context.browser.browser_type.name=='webkit':a.focus()
         else:page.keyboard.press('Tab')
         expect(a).to_be_focused()
-        if a.get_attribute('href').endswith('/practice/'):
+        if a.get_attribute('href').endswith('/procurement-agent/'):
             if not a.evaluate(check):page.wait_for_timeout(180)
             assert a.evaluate(check),(route,a.bounding_box())
             reached=True
@@ -103,7 +128,7 @@ def short_screen(page,route):
     expect(group).not_to_have_attribute('open','')
 
 def menu_labels(browser, origin):
-    """The wordmark, five labels and every destination must fit at the text-size boundary."""
+    """The wordmark, four labels and every destination must fit at the text-size boundary."""
     seen=counts=native=0
     failures=[]
     for route in ('/ar/contact/', '/contact/', '/ar/', '/'):
@@ -145,21 +170,21 @@ def menu_labels(browser, origin):
                        return !!ys.length&&Math.max(...ys)-Math.min(...ys)<1&&b.height>=43.9&&b.width>=24&&
                          e.contains(hit)&&b.x>=-1&&b.right<=innerWidth+1;
                      });
-                     const reach=['.brand','.language','.actions .btn.small','#nav > a.compact','button.menu'].map(
+                     const reach=['.brand','.w-lang > summary','.actions .btn.small','#nav > a.compact','button.menu'].map(
                        s=>!!visible(q('header '+s)));
                      return {size:parseFloat(getComputedStyle(root).fontSize),labels,reach,
                        ready:root.classList.contains('nav-ready'),over:root.scrollWidth-root.clientWidth,
                        destinations:q('#nav').querySelectorAll('a[href]').length};
                     }""")
-                    assert abs(state['size']-scale*.16)<.2 and state['over']<=1 and state['destinations']==33,state
+                    assert abs(state['size']-scale*.16)<.2 and state['over']<=1 and state['destinations']==29,state
                     assert state['ready']==(mode=='ready')and bool(blocked)==(mode=='missing')
                     logo,language,cta,contact,toggle=state['reach']
                     assert logo and language and (cta or contact),state
                     if toggle:
                         assert mode=='ready' and not state['labels'],state
                     else:
-                        assert state['labels']==[True]*5,(route,mode,width,scale,state)
-                        counts+=5
+                        assert state['labels']==[True]*4,(route,mode,width,scale,state)
+                        counts+=4
                     seen+=1
                 if mode=='off':
                     for width,scale in ((320,100),(320,150),(320,200),(390,100),(390,200),(768,200)):
@@ -198,7 +223,7 @@ def menu_labels(browser, origin):
                           d.forEach(e=>e.open=false);
                           return report;
                         }""")
-                        assert mobile['links']==38 and mobile['words']>=38,mobile
+                        assert mobile['links']==33 and mobile['words']>=33,mobile
                         assert mobile['aligned'] and mobile['nav']<=1,(route,width,scale,mobile)
                         assert not mobile['bad'] and mobile['over']<=1,(route,width,scale,mobile)
                         native+=1

@@ -82,7 +82,7 @@ def flow(browser,base):
             saved=download('save')
             case=json.loads(saved)
             assert case['order']['bids'][0]['price']==78341125
-            L('header .language').click()
+            L('header .w-lang > summary').click();L('header .language').click()
             expect(L('html')).to_have_attribute('lang','en' if ar else 'ar')
             expect(E('price0')).to_have_value('783411.25')
             expect(E('mode')).to_have_value('own')

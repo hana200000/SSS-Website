@@ -1,6 +1,6 @@
 """Check an assembled SS Sphere site without sending any requests outside loopback.
 
-Requires Python 3.10+, lxml and Playwright. Example from the checkout root:
+Requires Python 3.10+, lxml, Pillow and Playwright. Example from the checkout root:
 python3 check_site.py ss-public --out /tmp/ss-review --axe path/to/axe.min.js
 Use --chromium to choose a Chromium executable, or let Playwright use its own.
 """
@@ -20,10 +20,29 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from lxml import html
+from PIL import Image
 
 SITE = 'https://ss-sphere.com'
 WCAG = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 SMOKE = ['/ai/','/practice/','/audit/','/roadmap/','/desk/','/insights/', '/', '/hub/', '/decision/', '/lab/', '/templates/', '/contact/', '/toolkit/']
+
+
+# The four international routes have their own independent alternate-language matrix.
+LOCALES = {'en':'en_US','ar':'ar_SA','de':'de_DE','zh-Hans':'zh_CN','es':'es_ES',
+           'fr':'fr_FR','pt-BR':'pt_BR','hi':'hi_IN','ja':'ja_JP'}
+def edition(path):
+    language = next((k for k in LOCALES if k!='en' and path.startswith('/'+k.lower()+'/')), 'en')
+    source = path if language=='en' else path[len(language)+1:]
+    available = LOCALES if source in ('/','/about/','/compare/','/field-guide/') else ('en','ar')
+    versions = {lang:('' if lang=='en' else '/'+lang.lower())+source for lang in available}
+    return language,source,{**versions,'x-default':source}
+
+
+def valid_digest(file, lengths):
+    if not file.is_file():
+        return False
+    suffix = file.stem.rsplit('-',1)[-1]
+    return len(suffix) in lengths and sha256(file.read_bytes()).hexdigest().startswith(suffix)
 
 
 def save(path, data):
@@ -144,11 +163,74 @@ def reference_languages(doc, page, scope, issues):
             issues.append([scope, 'English organization names', len(names), 14])
 
 
+def check_finder(page, doc, files, issues, totals):
+    """Require every Word and Excel download to be reachable from a single localized search."""
+    lang = 'ar' if page.startswith('/ar/') else 'en'
+    wanted = {path for path in files if path.endswith(('.docx','.xlsx')) and
+              re.search(r'-'+lang+r'(?:-(?:[a-f0-9]{18}|blank|example))?\.[^.]+$',path)}
+    found, names = set(), {}
+    anchors = {el.get('id'): el for el in doc.xpath('//*[@id]')}
+    options = doc.xpath('//*[@id="sx-results"]//a[@data-kind and @href]')
+    ids = [a.get('href')[1:] for a in options]
+    listings = [obj.get('mainEntity',{}) for raw in doc.xpath('//script[@type="application/ld+json"]/text()')
+                for obj in json.loads(raw).get('@graph',[]) if obj.get('@type')=='CollectionPage']
+    if (len(listings)!=1 or len(ids)!=len(set(ids)) or listings[0].get('numberOfItems')!=len(ids) or
+        [x['url'] for x in listings[0].get('itemListElement',[])]!=[SITE+page+'#'+k for k in ids]):
+        issues.append([page,'template choices and structured search list differ'])
+    for key in ids:
+        if key not in anchors:
+            issues.append([page,'missing template choice',key])
+            continue
+        linked = []
+        for a in anchors[key].xpath('.//a[@href and @download]'):
+            uri = a.get('href')
+            if uri not in wanted:continue
+            name = (a.get('download') or Path(uri).name).casefold()
+            if name in names and names[name]!=uri:
+                issues.append([page,'two downloads have the same suggested file name',name])
+            names[name]=uri
+            linked.append(uri)
+            found.add(uri)
+        if len(linked)!=(2 if key.startswith('practice-') else 1):
+            issues.append([page,'unexpected number of template files',key,linked])
+    if found!=wanted or not wanted:
+        issues.append([page,'template search coverage',sorted(wanted-found),sorted(found-wanted)])
+    totals['file_choices']+=len(options)
+    totals['searchable_files']+=len(found)
+
+
+def check_word_fields(package, name, issues, totals):
+    w='{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+    root=ET.fromstring(package.read('word/document.xml'))
+    fields=root.findall('.//'+w+'sdtPr')
+    if name.endswith('-example.docx'):
+        totals['worked_word_examples']+=1
+        return
+    if not fields:
+        issues.append([name,'no editable fields'])
+        return
+    glossary=ET.fromstring(package.read('word/glossary/document.xml'))
+    prompts={item.get(w+'val') for item in glossary.findall('.//'+w+'docPartPr/'+w+'name')}
+    for k in ('tag','id','alias'):
+        values=[f.find(w+k).get(w+'val') for f in fields if f.find(w+k) is not None]
+        if len(set(values))!=len(fields) or not all(values):
+            issues.append([name,'missing or repeated field',k])
+    for f in fields:
+        hint=f.find(w+'placeholder/'+w+'docPart')
+        if (hint is None or hint.get(w+'val') not in prompts or f.find(w+'alias') is None
+            or f.find(w+'showingPlcHdr') is None or f.find(w+'lock') is not None):
+            issues.append([name,'missing or locked input prompt'])
+            break
+    totals['word_forms']+=1
+    totals['word_controls']+=len(fields)
+
+
 def static(root, rules):
     files = {'/'+f.relative_to(root).as_posix() for f in root.rglob('*') if f.is_file()}
     indexable, ids, refs, edges = set(), {}, [], defaultdict(set)
     issues, offsite, totals = [], set(), Counter()
-    share_images = set()
+    share_images, share_digests = set(), set()
+    suggested_downloads = {}
     metadata = {'title':defaultdict(list),'description':defaultdict(list)}
     catalogs = {}
     for lang in ('en','ar'):
@@ -191,7 +273,7 @@ def static(root, rules):
     for name in sorted(files):
         file = root/name[1:]
         if name.startswith('/assets/v/'):
-            if not file.stem.endswith('-'+sha256(file.read_bytes()).hexdigest()[:20]):
+            if not valid_digest(file,(18,20)):
                 issues.append([name,'cache key does not match contents'])
             totals['versioned_assets'] += 1
         if file.suffix == '.zip':
@@ -231,6 +313,8 @@ def static(root, rules):
                 for part in z.namelist():
                     if part.endswith(('.xml','.rels')):
                         ET.fromstring(z.read(part))
+                if file.suffix=='.docx':
+                    check_word_fields(z,name,issues,totals)
             totals['office_packages'] += 1
         if file.suffix == '.css':
             css = re.sub(r'/\*.*?\*/','',file.read_text(encoding='utf8'),flags=re.S)
@@ -240,8 +324,11 @@ def static(root, rules):
         if file.suffix != '.html':
             continue
         page = name.removesuffix('index.html')
+        language, en, alternate = edition(page)
         doc = html.fromstring(file.read_text(encoding='utf8'))
         download_sizes(root, page, doc, files, issues, totals)
+        if page in ('/templates/','/ar/templates/'):
+            check_finder(page,doc,files,issues,totals)
         if doc.xpath('//a[not(@href) or not(normalize-space(@href))]'):
             issues.append([page,'link without a destination'])
         if doc.xpath('//input[@type="search" and not(@dir="auto")]'):
@@ -253,6 +340,13 @@ def static(root, rules):
         if doc.xpath('//link[@rel="stylesheet" and not(starts-with(@href,"/assets/v/"))]'
                      '|//script[@src and not(starts-with(@src,"/assets/v/"))]'):
             issues.append([page,'unversioned script or stylesheet'])
+        for a in doc.xpath('//a[@download and @href]'):
+            uri=a.get('href')
+            if uri.endswith(('.docx','.xlsx')):
+                fname=(a.get('download') or Path(uri).name).casefold()
+                previous=suggested_downloads.setdefault(fname,uri)
+                if previous!=uri:
+                    issues.append([page,'conflicting browser download names',fname,uri,previous])
         allids = doc.xpath('//@id')
         ids[page] = set(allids)
         if len(allids)!=len(ids[page]):
@@ -275,28 +369,55 @@ def static(root, rules):
         robots=' '.join(doc.xpath('//meta[@name="robots"]/@content')).lower()
         if 'noindex' not in robots:
             indexable.add(page)
+            contact = ('/ar/contact/' if language == 'ar' else '/contact/')
+            if not doc.xpath('//a[starts-with(@href,$href)]',href=contact):
+                issues.append([page,'missing contact route'])
+            if en == '/':
+                if doc.xpath('//*[@id="risk-radar" or @id="exposure" or contains(@class,"ds-radar")]'):
+                    issues.append([page,'supplier risk tool belongs in the field note'])
+                totals['home_editions'] += 1
+            if language not in ('en','ar'):
+                labels = doc.xpath('//footer//div[@class="il-groups"]//a')
+                if len(labels)!=30 or len({a.get('href') for a in labels})!=30:
+                    issues.append([page,'expected fifteen paired destinations'])
+                for a in labels:
+                    refs2 = (a.get('aria-labelledby') or '').split()
+                    if (len(refs2)!=2 or refs2[1]!=a.get('id') or a.get('lang')!=a.get('hreflang')
+                            or not doc.xpath('//*[@id=$label and normalize-space()]',label=refs2[0])):
+                        issues.append([page,'missing target or language in link name',a.get('href')])
+                    totals['international_links'] += 1
             def meta_value(tag):
                 return doc.xpath('//meta[@property=$key or @name=$key]/@content',key=tag)
             url = meta_value('og:image')
-            if (len(url) != 1 or not url[0].startswith(SITE+'/assets/share/') or
+            if (len(url) != 1 or not url[0].startswith((SITE+'/assets/share/',SITE+'/assets/v/')) or
                     url != meta_value('og:image:secure_url') or url != meta_value('twitter:image') or
                     meta_value('og:image:type') != ['image/jpeg'] or
                     meta_value('og:image:width') != ['1200'] or meta_value('og:image:height') != ['630'] or
-                    not meta_value('og:image:alt') or meta_value('og:image:alt') != meta_value('twitter:image:alt')):
+                    len(meta_value('og:image:alt'))!=1 or not meta_value('og:image:alt')[0].strip() or
+                    meta_value('og:image:alt') != meta_value('twitter:image:alt')):
                 issues.append([page,'missing or inconsistent link preview'])
             elif url[0] in share_images:
                 issues.append([page,'duplicate link preview'])
             else:
                 share_images.add(url[0])
                 preview = root / url[0][len(SITE)+1:]
-                if not preview.is_file() or not preview.name.endswith(
-                        '-'+sha256(preview.read_bytes()).hexdigest()[:16]+'.jpg'):
+                keys=(16,) if preview.parent==root/'assets/share' else (18,20)
+                if preview.suffix!='.jpg' or not valid_digest(preview,keys):
                     issues.append([page,'incorrect preview fingerprint'])
-                totals['link_previews'] += 1
+                else:
+                    digest=sha256(preview.read_bytes()).digest()
+                    if digest in share_digests:
+                        issues.append([page,'duplicate preview content'])
+                    share_digests.add(digest)
+                    with Image.open(preview) as im:
+                        im.load()
+                        if im.format!='JPEG' or im.size!=(1200,630):
+                            issues.append([page,'incorrect preview dimensions or type'])
+                    totals['link_previews'] += 1
             if (meta_value('og:url') != [SITE+page] or
-                    meta_value('og:locale') != ['ar_SA' if page.startswith('/ar/') else 'en_US']):
+                    meta_value('og:locale') != [LOCALES[language]]):
                 issues.append([page,'incorrect social URL or locale'])
-            for key,vals in [('title',doc.xpath('//title/text()')),('description',doc.xpath('//meta[@name="description"]/@content'))]:
+            for key,vals in [('title',doc.xpath('//head/title/text()')),('description',doc.xpath('//meta[@name="description"]/@content'))]:
                 if any(meta_value(prefix+key) != vals for prefix in ('og:', 'twitter:')):
                     issues.append([page,'inconsistent social '+key])
                 if len(vals)!=1 or not vals[0].strip():
@@ -305,19 +426,21 @@ def static(root, rules):
                     metadata[key][vals[0].strip()].append(page)
         if page=='/404.html':
             continue
-        ar=page.startswith('/ar/')
-        en=page[3:] if ar else page
+        ar=language=='ar'
         if ar:
             reference_languages(doc, en, page, issues)
         for key,actual,expected in [
-            ('lang',doc.get('lang'),'ar' if ar else 'en'),
+            ('lang',doc.get('lang'),language),
             ('dir',doc.get('dir'),'rtl' if ar else 'ltr'),
             ('h1 count',len(doc.xpath('//h1')),1),
             ('canonical',doc.xpath('//link[@rel="canonical"]/@href'),[SITE+page])
         ]:
             if actual!=expected:
                 issues.append([page,key,actual,expected])
-        for lang,path in [('en',en),('ar','/ar'+en),('x-default',en)]:
+        tags=doc.xpath('//link[@rel="alternate"]/@hreflang')
+        if language not in alternate or sorted(tags)!=sorted(alternate):
+            issues.append([page,'hreflang set',tags,sorted(alternate)])
+        for lang,path in alternate.items():
             alt=doc.xpath('//link[@rel="alternate" and @hreflang=$lang]/@href',lang=lang)
             if alt!=[SITE+path]:
                 issues.append([page,'hreflang '+lang,alt,SITE+path])
@@ -460,7 +583,7 @@ async def audit(browser, todo, base, axe, args, rows):
                     errors.append('blocked header control')
                 if metrics['h1']!=1:
                     errors.append('h1 count')
-                if (metrics['lang'],metrics['dir'])!=(('ar','rtl') if path.startswith('/ar/') else ('en','ltr')):
+                if (metrics['lang'],metrics['dir'])!=(edition(path)[0],'rtl' if path.startswith('/ar/') else 'ltr'):
                     errors.append('language or direction')
                 if axe:
                     await page.evaluate(axe+'\n;void 0;')

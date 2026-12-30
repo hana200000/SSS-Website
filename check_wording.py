@@ -45,7 +45,7 @@ def run(browser,base):
                 assert not p.evaluate('m=>JSON.stringify([localStorage,sessionStorage,history.state,location.href,document.cookie]).includes(m)',MARK)
                 assert not errors,errors
             def switch(other):
-                l('header a.language').click()
+                l('header .w-lang > summary').click();l('header a.language').click()
                 expect(p).to_have_url(base+('/ar/' if other else '/')+'wording/')
                 expect(l('html')).to_have_attribute('lang','ar' if other else 'en')
                 privacy()

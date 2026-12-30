@@ -1,0 +1,23 @@
+@ commercial evaluate
+Offer C totals SAR 17,300 on paper. Can it enter the ranking? | يبلغ العرض C حسابيًا 17,300 ريال. هل يدخل الترتيب؟
+400 × 39 plus 1,200 freight and 500 other cost gives 17,300. C still lacks a scope check. Keep the offer pending. Of the two verified offers B costs SAR 600 less on the two-shipment basis. | تكلفة العرض C تساوي 400 × 39 زائد 1,200 للشحن و500 للتكاليف الأخرى. يظل العرض معلّقًا لنقص التحقق من النطاق. بين العرضين المتحقق منهما يوفّر العرض B مبلغ 600 ريال عند شحنتين.
+
+@ kpi performance
+How many additional complete requests would meet the 85% target? | كم طلبًا مكتملًا إضافيًا يلزم لتحقيق مستهدف 85%؟
+48 of 60 gives 80%. With the same 60 cases, 51 need to be complete. Review the three most common gaps with requesters and retest the next comparable period. | اكتمال 48 من 60 يعادل 80%. عند ثبات عدد الحالات يلزم اكتمال 51 طلبًا. راجع أكثر ثلاث نواقص شيوعًا مع مقدمي الطلبات وأعد القياس في فترة مماثلة.
+
+@ risk-register performance
+Does an exposure of 12 always take priority over 10? | هل تتقدم درجة الخطر 12 دائمًا على 10؟
+Access delay scores 3 × 4. A single supplier scores 2 × 5. A severe impact may need its own escalation regardless of the product. Ask the service owner what would stop and how long recovery takes. | يحصل تأخر الدخول على 3 × 4 والمورّد الوحيد على 2 × 5. قد يتطلب الأثر الشديد تصعيدًا مستقلًا بصرف النظر عن حاصل الضرب. اسأل مالك الخدمة عما قد يتعطل ومدة التعافي.
+
+@ savings performance
+What is the net result if one invoice exceeds its baseline? | ما النتيجة الصافية إذا تجاوزت فاتورة سعرها المرجعي؟
+The first invoice saves SAR 100 less a one-time SAR 20 cost. The second costs SAR 40 more. The third is unchanged. The combined net is SAR 40. Link every line to a distinct claim before reporting. | توفّر الفاتورة الأولى 100 ريال يخصم منها 20 ريالًا مرة واحدة. تزيد الثانية 40 ريالًا وتبقى الثالثة دون تغيير. يبلغ الصافي الإجمالي 40 ريالًا. اربط كل بند بمطالبة مستقلة قبل التقرير.
+
+@ scorecard performance
+How many deliveries must be on time to meet 95% of 50? | كم تسليمًا في الموعد يلزم لتحقيق 95% من 50؟
+47 of 50 gives 94%. Half a delivery is impossible, so the smallest passing count is 48, or 96%. Check dispatch and receipt timestamps for the three misses before agreeing corrective action. | تبلغ نسبة 47 من 50 نحو 94%. لا يمكن احتساب نصف تسليم، فأدنى عدد ناجح 48 بنسبة 96%. طابق أوقات الإرسال والاستلام للحالات الثلاث قبل إقرار المعالجة.
+
+@ technical evaluate
+Can the panel use the total when an eligibility check is missing? | هل يمكن للجنة الاعتماد على المجموع إذا غاب فحص أهلية؟
+The four weighted contributions are 32, 18, 20 and 8 points out of 100. They total 78 only after the mandatory conditions are verified. Preserve the separate reviewer evidence and the reason for each score. | القيم الموزونة 32 و18 و20 و8 نقاط من 100. يعتمد مجموع 78 بعد التحقق من الشروط الإلزامية. احفظ أدلة كل مقيّم ومبررات الدرجات منفصلة.

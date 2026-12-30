@@ -176,18 +176,16 @@ def render(k,ar):
         speak=callout(t('Speaking & published work','المشاركات والمؤلفات'),t('I write in English and Arabic and have published two reference works. For an event, choose a talk and send the audience, language and proposed date.','أكتب بالعربية والإنجليزية ونشرت مرجعين. لتنظيم لقاء، اختر الموضوع وحدد الجمهور واللغة والموعد المقترح.'),link('/assets/cv/Speaker-'+lang.upper()+'.pdf',t('Speaker sheet · PDF','بطاقة المتحدث · PDF'),'ls-btn',True)+link('speaking',t('Talks and recordings','اللقاءات والتسجيلات'))+link('books',t('Books','الكتب'))+link('about',t('Full career history','السيرة الكاملة')))
         body=intro+panel(records+more+speak)
     else:
-        intro=hero(t('English & Arabic · On-device search','العربية والإنجليزية · بحث على جهازك'))
+        from task_guide import entry as task_entry
+        intro=task_entry(title,ar)
         cases=json.loads((studio.SRC/'routes.json').read_text(encoding='utf8'))
+        cases.extend(json.loads((SRC/'find-by-task.json').read_text(encoding='utf8')))
+        assert len(cases)==len({c['url']for c in cases})==36
         routecards=''
         for entry in cases:
             label,body,q,action=entry[lang]
             routecards+=f'<section class="ls-answer" data-keys="{e(entry["terms"])}"><h3>{e(label)}</h3><p>{e(body)}</p><p><strong>{e(q)}</strong></p>'+link(entry['url'],action)+'</section>'
-        body=intro+panel(f'''<form id="ls-match" role="search" hidden><label for="ls-query">{t("What are you deciding?","ما القرار الذي تدرسه؟")}</label>
-        <div><input id="ls-query" type="search" dir="auto" autocomplete="off" spellcheck="false" maxlength="250" placeholder="{t("e.g. Should we renew our supplier contract?","مثلًا، هل نجدد عقد المورد؟")}">
-        <button type="submit" class="ls-btn">{t("Find a check","ابحث عن خطوة")}</button>
-        <button type="reset">{t("Show all","عرض الكل")}</button></div>
-        <p>{t("Use general terms only. This page matches keywords in English and Arabic on your device. It does not send the question to an AI service or make a purchasing decision.","استخدم كلمات عامة فقط. تطابق الصفحة الكلمات العربية والإنجليزية على جهازك، ولا ترسل سؤالك إلى خدمة ذكاء اصطناعي أو تتخذ قرار الشراء.")}</p></form>
-        <h2 id="ls-response" role="status" aria-live="polite">{t("All decision checks","كل خطوات المراجعة")}</h2><div id="ls-list" class="ls-grid">{routecards}</div>'''+
+        body=intro+panel(f'''<div class="ls-selected"><h2 id="ls-response" tabindex="-1" role="status" aria-live="polite">{t("All decision checks","كل خطوات المراجعة")}</h2><button type="button" hidden id="ls-revise">{t("Change question","تعديل السؤال")}</button></div><div id="ls-list" class="ls-grid">{routecards}</div>'''+
         callout(t('Take the question to AI','جهّز سؤالك للذكاء الاصطناعي'),t('Prepare a prompt using fictional or approved material. Verify any response against your own documents.','جهّز أمرًا باستخدام بيانات افتراضية أو مصرح بها، وراجع الرد بالرجوع إلى مستنداتك.'),cta('ai',t('Open AI Prompt Studio','افتح استوديو الأوامر'))))
     return '<div class="ls">'+body+nav()+'</div>'
 

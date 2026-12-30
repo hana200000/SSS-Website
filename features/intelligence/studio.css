@@ -66,3 +66,15 @@ body:has(.iq-work) .ls{background:#f4f8f8}
 #iq-tool:has(#iq-result:not([hidden]) .iq-follow[href$="/sourcing-studio/onboarding/"])+.ls-act a[href$="/sourcing-studio/onboarding/"]{display:none}
 @media(max-width:44em){#iq-tool .iq-next .iq-actions>*{flex:1 1 100%}}
 @media print{#iq-tool .iq-next{display:none}}
+
+#iq-tool .iq-read-rows{margin-block:.25rem .6rem;min-height:44px;line-height:1.5}
+#iq-tool .iq-read-rows[aria-pressed=true]{background:#075c55;color:white;box-shadow:inset 0 -4px #bbec80;text-decoration:underline;text-underline-offset:.2em}
+#iq-tool :is(.iq-read-rows,.iq-row-list,.iq-table)[hidden]{display:none!important}
+#iq-tool .iq-row-list{margin:0;padding-inline-start:1.55rem;line-height:1.55}
+#iq-tool .iq-row-list li{background:#fff;border:1px solid #bfd8d3;border-radius:.65rem;padding:.85rem;margin-block:.66rem}
+#iq-tool .iq-row-list :is(dd,dt,dl){margin:0}
+#iq-tool .iq-row-list dt{color:#245956;font-size:.9rem;font-weight:700}
+#iq-tool .iq-row-list dd+dt{margin-block-start:.42rem}
+#iq-tool .iq-row-list dd{font-variant-numeric:tabular-nums}
+#iq-tool .iq-table:focus-visible{outline:3px solid #ac5200;outline-offset:3px}
+@media print{#iq-tool .iq-row-list li{break-inside:avoid}#iq-tool .iq-read-rows{display:none!important}}

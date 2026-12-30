@@ -66,7 +66,7 @@ def test(browser, origin, ar, width):
         assert not errors,errors
         fit()
     def switch(target):
-        p.locator('header a.language').click()
+        p.locator('header .w-lang > summary').click();p.locator('header a.language').click()
         expect(p.locator('html')).to_have_attribute('lang','ar' if target else 'en')
         expect(el('app')).to_be_visible()
         privacy()

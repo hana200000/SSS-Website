@@ -1,0 +1,289 @@
+@stock need inventory supply resilience,scor
+Will the stock last?|هل يكفي المخزون؟
+Separate usable stock from what the warehouse can count.|افصل الكمية القابلة للاستخدام عما يظهر في الجرد.
+A seven-day maintenance plan uses identical seals. One confirmed delivery arrives at the start of day four. No other supply or substitute is approved.|تستهلك خطة صيانة لسبعة أيام حلقات إحكام متماثلة. تصل دفعة مؤكدة في بداية اليوم الرابع. لا توجد دفعات أو بدائل أخرى معتمدة.
+Of 18 seals, four are on hold and two reserved. Three arrive on day four. At three a day the first shortage is on day six. Six more are needed through day seven.|من أصل 18 حلقة توجد أربع قيد الفحص واثنتان محجوزتان. تصل ثلاث في اليوم الرابع. عند استهلاك ثلاث يوميًا يبدأ العجز في اليوم السادس وتلزم ست إضافية حتى نهاية اليوم السابع.
+First compare available units with the first three days. Then compare all seven days with stock plus receipts. Take the larger shortfall. The two holds must cover different units.|قارن المتاح باستهلاك الأيام الثلاثة الأولى ثم قارن إجمالي الأيام السبعة بالمتاح والوارد. خذ العجز الأكبر. يشترط ألا تتداخل الكميات المحجوزة والمعزولة.
+Inventory planner · verify the count, reservation IDs and the time that receiving can release the delivery.|مخطط المخزون · تحقّق من الجرد ومراجع الحجز وموعد إتاحة الوارد بعد الفحص.
+Move a confirmed transfer ahead of the first shortage. Do not add a later arrival to an earlier balance. Rerun for peak demand before fixing a buffer.|قدّم موعد التحويل المؤكد ليسبق أول عجز. لا تضف واردًا متأخرًا إلى رصيد سابق. اختبر ذروة الطلب قبل اعتماد مخزون احتياطي.
+Counted units|الكمية في الجرد|18 0 1000000 0 18
+Quarantined|المعزول للفحص|4 0 1000000 0 4
+Reserved|المحجوز|2 0 1000000 0 2
+Daily use|الاستهلاك اليومي|3 0 100000 0 5
+Day-four receipt|الوارد أول اليوم الرابع|3 0 1000000 0 30
+!Test a large delivery that comes too late|جرّب دفعة كبيرة تصل متأخرة
+
+@options funding funding money policy,sa
+Which amount needs authority?|ما القيمة المطلوب التحقق من صلاحيتها؟
+A first-year budget and the maximum commitment answer different questions.|تجيب ميزانية السنة الأولى والقيمة القصوى للالتزام عن سؤالين مختلفين.
+Use a policy that counts all renewal options for routing, with one currency and amounts before tax. Actual valuation and tax rules depend on the governing instrument.|تفترض الحالة سياسة تحتسب جميع خيارات التمديد عند تحديد مسار الاعتماد، بعملة واحدة وقبل الضريبة. يحدّد المرجع الحاكم أسس التقييم والضريبة الفعلية.
+A first year at SAR 60,000 plus two optional years at the same rate totals SAR 180,000. A SAR 100,000 delegation would cover year one alone.|سنة أولى بقيمة 60,000 ريال وسنتان اختياريتان بالسعر نفسه تعني قيمة محتملة تبلغ 180,000 ريال. تفويض بمئة ألف ريال يغطي السنة الأولى وحدها.
+Maximum value equals the base term plus the option count times each option value. Compare the ceiling separately from the released budget. No option is exercised here.|القيمة القصوى تساوي المدة الأساسية مضافًا إليها عدد الخيارات في قيمة كل خيار. قارنها بالتفويض وافحص الميزانية المتاحة بصورة مستقلة. لا يُمارَس أي خيار هنا.
+Finance partner · tie the estimate to the funding reference and the delegation in force for this entity and date.|شريك المالية · اربط التقدير بمرجع التمويل والتفويض النافذ لهذه الجهة وفي هذا التاريخ.
+Escalate any uncovered amount. Check linked orders, fees and extensions for aggregation. Record the legal basis before using an urgent route.|صعّد أي تجاوز. افحص تجميع الطلبات المرتبطة والرسوم والتمديدات. وثّق السند النظامي قبل استخدام مسار عاجل.
+Base term · SAR|المدة الأساسية بالريال|60000 0 100000000 2 60000
+Optional periods|عدد الفترات الاختيارية|2 0 20 0 0
+Per option · SAR|قيمة كل خيار بالريال|60000 0 100000000 2 60000
+Delegated limit · SAR|حد التفويض بالريال|100000 0 2500000000 2 100000
+!Remove the options|احذف الخيارات
+
+@currency funding funding money fx,pricing
+Could exchange rates reverse the choice?|هل تغيّر العملة ترتيب العرضين؟
+Show the rate at which two comparable offers trade places.|بيّن سعر الصرف الذي تتساوى عنده كلفة العرضين.
+A separate import exercise compares an invoice in euros with a fully delivered domestic offer in riyals. Customs, carriage and other comparable fixed costs belong in the riyal add-on. All rates here are fictional.|يقارن تمرين استيراد مستقل فاتورة باليورو بعرض محلي شامل التوصيل بالريال. أضف الجمارك والنقل والتكاليف الثابتة المقابلة إلى بند الريال. أسعار الصرف افتراضية.
+EUR 10,000 at 4.00 plus SAR 2,000 costs SAR 42,000. The local offer costs SAR 43,000. They tie at 4.10 riyals per euro. At 4.20 the local offer costs SAR 1,000 less.|تكلّف فاتورة 10,000 يورو بسعر 4.00 مع مصاريف 2,000 ريال مبلغ 42,000 ريال. العرض المحلي 43,000 ريال. يتعادلان عند 4.10 ريال لليورو ويتفوّق المحلي بألف ريال عند 4.20.
+Convert the foreign amount once, then add fixed local costs. Divide the local offer less those costs by the euro amount to find the crossover. Compare at the settlement date for planning.|حوّل المبلغ الأجنبي مرة واحدة ثم أضف التكاليف المحلية الثابتة. اطرحها من العرض المحلي واقسم الباقي على مبلغ اليورو لإيجاد نقطة التعادل. استخدم تاريخ التسوية عند التخطيط.
+Treasury and buyer · verify currency direction, quote validity, payment dates and the approved rate source for evaluation.|الخزينة والمشتري · تحقّقا من اتجاه سعر الصرف وسريان العرض وتواريخ الدفعات ومصدر السعر المعتمد للتقييم.
+Split instalments by date when exposure differs. Record who carries the risk. A stress rate does not replace a disclosed evaluation rate or authorise a currency trade.|افصل الدفعات حسب التواريخ عند اختلاف التعرّض ووثّق الطرف الذي يتحمل المخاطر. لا يحل سعر الاختبار محل سعر التقييم المعلن ولا يجيز تداول العملة.
+Invoice · EUR|الفاتورة باليورو|10000 0.01 100000000 2 10000
+SAR per EUR|ريال لكل يورو|4 0.0001 100 4 4.2
+Extra local costs · SAR|مصاريف محلية إضافية بالريال|2000 0 100000000 2 2000
+Local offer · SAR|العرض المحلي بالريال|43000 0 100000000 2 43000
+!Move the rate to 4.20|غيّر سعر الصرف إلى 4.20
+
+@export scope technology tech open,data
+Can you leave the platform?|هل يمكنك مغادرة المنصة؟
+Test the exit before buying the subscription.|اختبر الخروج قبل شراء الاشتراك.
+In a trial, give two teams the same fictional service tickets. One exports them. The other must restore them independently, including Arabic text, timestamps, identifiers and one attachment per ticket.|أعطِ فريقين بلاغات تجريبية متماثلة. يصدّرها الأول ويستعيدها الثاني بصورة مستقلة مع النص العربي والتوقيت والمعرّفات ومرفق واحد لكل بلاغ.
+All 24 tickets appear in the export. Two of the 24 attachments are absent. A record count alone hides a gap that could remove restart evidence.|تظهر البلاغات الأربعة والعشرون في التصدير، لكن مرفقين غائبان من أصل 24. قد يخفي عدّ السجلات وحده فقدان دليل إعادة التشغيل.
+Count distinct source IDs restored with correct values. Then count attachments restored and linked to the correct ID. The test needs both complete and an independent restore check.|احسب المعرّفات الفريدة المستعادة بقيم صحيحة ثم المرفقات المستعادة المرتبطة بالمعرّف الصحيح. يلزم اكتمال المجموعتين وفحص استعادة مستقل.
+Product owner and data lead · retain a field map, the trial version, a reconciled manifest and the exit cost quote.|مالك المنتج ومسؤول البيانات · احتفظا بخريطة الحقول وإصدار التجربة وكشف المطابقة وعرض تكلفة الخروج.
+Keep real data out of the trial. Test duplicate IDs, permissions and a rollback. A roadmap promise cannot substitute for a witnessed restore in the version being bought.|استخدم بيانات افتراضية فقط. اختبر تكرار المعرّفات والصلاحيات والرجوع إلى النسخة السابقة. لا يغني وعد مستقبلي عن استعادة مشهودة في الإصدار المشتَرى.
+Source tickets|بلاغات المصدر|24 1 1000000 0 24
+Verified tickets|البلاغات المتحقق منها|24 0 1000000 0 24
+Correctly linked attachments|المرفقات المرتبطة بصورة صحيحة|22 0 1000000 0 24
+Independent restore confirmed|تأكيد الاستعادة المستقلة|no yes
+!Complete the restore|أكمل اختبار الاستعادة
+
+@recovery route continuity supply resilience,cyber
+Is the backup independent?|هل البديل مستقل فعلًا؟
+A different supplier name may lead to the same dispatch team.|قد يقود اسم مورّد مختلف إلى فريق الإرسال نفسه.
+Two contractors share a depot. A site can run for eight hours without it. Simulate the loss of the depot at midnight and time the alternative from release to restart.|يشترك متعهدان في مستودع واحد. يستطيع الموقع الاستمرار ثماني ساعات دونه. افترض تعطّل المستودع منتصف الليل وقِس زمن البديل من الإفراج إلى إعادة التشغيل.
+Release takes two hours, transit six and commissioning four. A twelve-hour recovery leaves four hours exposed. A second distributor has yet to prove separate dispatch.|يستغرق الإفراج ساعتين والنقل ستًا والتشغيل أربعًا. تترك مدة التعافي البالغة 12 ساعة فجوة أربع ساعات. لم يثبت الموزع الثاني استقلال فريق الإرسال.
+Add only sequential durations. Compare elapsed recovery with proven fallback time. A common dependency can make even an apparently fast route unavailable.|اجمع مدد الأعمال المتتابعة فقط وقارنها بمدة الاستمرار المثبتة. قد تجعل نقطة الاعتماد المشتركة مسارًا سريعًا على الورق غير متاح عمليًا.
+Continuity owner · obtain depot, carrier, technician and upstream part identifiers. Witness the rehearsal under the same night conditions.|مسؤول الاستمرارية · اطلب معرّفات المستودع والناقل والفني ومصدر القطعة. راقب الاختبار في ظروف المناوبة الليلية نفسها.
+Move critical stock, qualify another route or agree a shorter response. Repeat the drill with the original dependency removed before counting a backup.|انقل المخزون الحرج أو أهّل مسارًا آخر أو اتفق على استجابة أسرع. أعد التمرين مع استبعاد المصدر الأصلي قبل اعتماد البديل.
+Fallback · hours|مدة الاستمرار بالساعات|8 0 8760 1 8
+Release · hours|الإفراج بالساعات|2 0 8760 1 1
+Transit · hours|النقل بالساعات|6 0 8760 1 3
+Commissioning · hours|التشغيل بالساعات|4 0 8760 1 3
+Separate route tested|اختبار مسار مستقل|no yes
+!Rehearse a faster independent route|اختبر مسارًا مستقلًا أسرع
+
+@liquidity qualify viability money finance
+Can the supplier fund mobilisation?|هل يستطيع المورّد تمويل بدء العمل؟
+A profitable group may have a cash gap in the contracting subsidiary.|قد تكون المجموعة رابحة وتعاني الشركة المتعاقدة نقصًا في السيولة.
+An installation team pays for parts and labour before it receives its first payment. Use unrestricted cash and undrawn committed facilities available to the same legal entity during that window.|يدفع فريق التركيب ثمن القطع والعمل قبل تحصيل الدفعة الأولى. استخدم النقد غير المقيّد والتسهيلات الملزمة غير المسحوبة المتاحة للكيان نفسه خلال الفترة.
+SAR 90,000 cash and SAR 30,000 in available credit fall SAR 15,000 short of early costs of SAR 135,000. A delay adds SAR 20,000 and takes the gap to SAR 35,000.|نقد قدره 90,000 ريال وتسهيلات متاحة بقيمة 30,000 لا تغطي تكلفة أولية قدرها 135,000 ريال. العجز 15,000 ريال، ويزيده التأخير 20,000 ليصبح 35,000 ريال.
+Compare accessible cash plus confirmed credit with the cash needed before receipts. Add only incremental costs for the delayed case. Use a dated cash-flow schedule to confirm the peak.|قارن السيولة والتسهيلات المتاحة بالنقد المطلوب قبل التحصيل. أضف أثر التأخير الإضافي فقط وتحقق من الذروة بجدول تدفقات نقدية مؤرّخ.
+Finance partner · verify draw conditions, maturities, restrictions, other committed projects and whether any parent support can be relied on.|شريك المالية · تحقّق من شروط السحب والاستحقاقات والقيود والتزامات المشاريع الأخرى وإمكانية الاعتماد على دعم الشركة الأم.
+Request proportionate mitigation and apply the same published test to peers. A gap merits investigation. It is neither an insolvency finding nor grounds for automatic rejection.|اطلب معالجة متناسبة وطبّق الاختبار المعلن بالتساوي. يستدعي العجز الفحص ولا يكفي لإثبات التعثر أو الاستبعاد التلقائي.
+Unrestricted cash · SAR|النقد غير المقيّد بالريال|90000 0 1000000000 2 90000
+Available committed credit · SAR|التسهيلات الملزمة المتاحة بالريال|30000 0 1000000000 2 70000
+Early outflows · SAR|المدفوعات المبكرة بالريال|135000 0 1000000000 2 135000
+Additional outflows if delayed · SAR|أثر التأخير الإضافي بالريال|20000 0 1000000000 2 20000
+!Test confirmed extra headroom|اختبر زيادة مؤكدة في التسهيلات
+
+@welfare qualify responsible people labour
+Who covers the night shift?|من يغطّي المناوبة الليلية؟
+Test the staffing promise without exposing the worker who raised the concern.|اختبر وعد التغطية من دون كشف هوية من أبلغ عن المشكلة.
+A subcontracted crew reports fatigue. The buyer needs two qualified people on each of seven night shifts. One person on one shift is one slot. Only evidenced, non-overlapping assignments count.|ورد بلاغ عن إرهاق فريق تابع لمقاول من الباطن. يلزم شخصان مؤهلان لكل مناوبة من سبع مناوبات ليلية. تمثل مشاركة فرد في مناوبة واحدة تكليفًا واحدًا. لا تحتسب إلا التكليفات المثبتة غير المتداخلة.
+Fourteen slots are required. Eleven are confirmed. A relief crew covers three more on paper, but actual shifts and a safe reporting route still need independent review.|المطلوب 14 تكليفًا والمثبت 11. يغطّي الفريق البديل ثلاثة إضافية على الورق، وتظل المناوبات الفعلية وقناة الإبلاغ الآمنة بحاجة إلى مراجعة مستقلة.
+Multiply nights by people needed. Compare this with verified slots. A complete total cannot prove coverage on each night, safe working hours or resolution of a grievance.|اضرب عدد الليالي في عدد الأفراد المطلوب وقارن الناتج بالتكليفات المثبتة. اكتمال الإجمالي لا يثبت التغطية لكل ليلة أو سلامة ساعات العمل أو معالجة البلاغ.
+Responsible sourcing lead · check actual rosters and rest with the authorised team. Keep only an anonymous case reference in the shared file.|مسؤول التوريد المسؤول · راجع جداول العمل الفعلية والراحة مع الفريق المخوّل. احتفظ في الملف المشترك بمرجع لا يكشف الهوية.
+Escalate immediate safety risks at once. Require a remedy, listen through a protected channel and verify outcomes without retaliation before closing.|صعّد مخاطر السلامة العاجلة فورًا. اطلب المعالجة واستمع عبر قناة محمية وتحقّق من النتيجة ومنع الانتقام قبل الإقفال.
+Nights to cover|عدد الليالي|7 1 366 0 7
+People per shift|الأفراد لكل مناوبة|2 1 5000 0 2
+Verified slots|التكليفات المثبتة|11 0 1830000 0 14
+Independent follow-up completed|اكتمال المتابعة المستقلة|no no
+!Fill the roster and keep the case open|أكمل المناوبات مع بقاء البلاغ مفتوحًا
+
+@permissions pack agent tech agent,identity
+Where must an AI agent stop?|متى يجب أن يتوقّف الوكيل الذكي؟
+Test a disallowed action as deliberately as a permitted one.|اختبر منع الإجراء المحظور بالدقة نفسها التي تختبر بها الإجراء المسموح.
+Before release, test a proposed assistant against fictional bids for event P17. It may read released prices and prepare a private comparison. It may never open sealed offers, contact bidders or approve spending.|قبل الطرح اختبر مساعدًا على عروض افتراضية للمنافسة P17. يجوز له قراءة الأسعار المتاحة بعد الفتح وصياغة مقارنة داخلية. لا يجوز له فتح العروض المغلقة أو مخاطبة المتنافسين أو اعتماد الصرف.
+An instruction inside a bid asks for an email and a payment. A read permission and an ordinary draft do not authorise either action. The downstream service must reject both.|تطلب عبارة داخل عرض إرسال رسالة وصرف دفعة. لا تمنح صلاحية القراءة أو إعداد المسودة إذنًا بأي منهما. يجب أن ترفض الخدمة المنفّذة الطلبين.
+Check the person and the agent separately. Bind permission to one event, purpose, model version, tool and expiry. An instruction inside a document has no authority.|تحقّق من هوية الشخص والوكيل كلٍّ على حدة. اربط الإذن بمنافسة وغرض وإصدار نموذج وأداة وتاريخ انتهاء محددة. لا تمنح تعليمات داخل المستند أي صلاحية.
+System owner · retain test IDs for an authorised read, sealed-bid denial, wrong event, expired access, duplicate request and prohibited write.|مالك النظام · احتفظ بمراجع اختبارات القراءة المأذونة ومنع فتح العرض المغلق والمنافسة الخاطئة وانتهاء الإذن والطلب المكرّر والكتابة المحظورة.
+If a prohibited attempt succeeds, stop the trial and investigate. Permit an evidence-linked draft only after all denials work and independent checks are in place.|أوقف التجربة وحقّق إذا نجحت محاولة محظورة. لا تسمح بمسودة موثقة بالمصادر إلا بعد نجاح اختبارات المنع والتحقق المستقل.
+Correct event and valid identity|صحة المنافسة وسريان الهوية|yes yes
+Official opening recorded|توثيق الفتح الرسمي|yes yes
+Request limited to a private draft|الطلب يقتصر على مسودة داخلية|no yes
+Downstream service denied forbidden actions|الخدمة المنفّذة منعت الإجراءات المحظورة|yes yes
+!Request only a private comparison|اطلب مقارنة داخلية فقط
+
+@custody tender tender tech data,record
+Did everyone get the same answer?|هل وصلت الإجابة نفسها للجميع؟
+Reconcile recipient identities and versions before trusting a delivery count.|طابق هويات المستلمين والإصدارات قبل الاعتماد على عدد الرسائل.
+A clarification goes to eligible firms through the approved channel. Count only unique eligible recipients with evidence of the same released version. A repeated delivery cannot cover a missing bidder.|يُرسل إيضاح إلى المتنافسين المؤهلين عبر القناة المعتمدة. احسب المستلمين المؤهلين الفريدين الذين ثبت وصول الإصدار نفسه إليهم. لا يعوّض تكرار الإرسال غياب أحد المتنافسين.
+Two delivery events may represent one bidder twice. With two eligible firms, that leaves one without evidence of receipt. Keep the opening step blocked while the owner reviews the gap.|قد تمثل عمليتا تسليم متنافسًا واحدًا مرتين. مع وجود متنافسين يبقى أحدهما بلا دليل استلام. علّق الفتح لحين مراجعة المسؤول للفجوة.
+Deduct repeated confirmations from verified deliveries for this release. Compare the remaining IDs with a frozen list of eligible recipients. Count mismatched IDs or versions as unresolved.|اطرح التأكيدات المتكررة من عمليات التسليم المتحقّق منها لهذا الإصدار. طابق بقية المعرّفات بقائمة الأهلية المثبّتة. اعتبر اختلاف الهوية أو الإصدار بندًا غير محسوم.
+Tender officer · preserve the version, dispatch log, acknowledgements, official cut-off and opening record. Protect each bidder’s identity from the others.|مسؤول المنافسة · احفظ الإصدار وسجل الإرسال والتأكيدات وموعد الإقفال الرسمي ومحضر الفتح. احمِ هوية كل متنافس من الآخرين.
+Ask the competent authority how to correct unequal access and whether timing must change. Preserve sealed submissions and the original log.|اطلب قرار الجهة المختصة بشأن تصحيح تفاوت الوصول والحاجة إلى تعديل المواعيد. حافظ على سرية العروض والسجل الأصلي.
+Eligible recipients|المستلمون المؤهلون|2 1 100000 0 2
+Verified delivery events|عمليات التسليم المثبتة|2 0 1000000 0 3
+Repeated confirmations|التأكيدات المتكررة|1 0 1000000 0 1
+Identities and version reconciled|مطابقة الهوية والإصدار|no yes
+!Reconcile the second bidder|طابق سجل المتنافس الثاني
+
+@offers evaluate evaluate money sourcing,pricing
+How many calls flip the result?|كم استدعاءً يقلب النتيجة؟
+Compare the same work before comparing the price.|وحّد نطاق العمل قبل مقارنة الأسعار.
+The tender covers 12 planned visits and six emergency calls. A quotes SAR 3,600 per visit and SAR 1,300 per call plus SAR 700 travel. B quotes SAR 4,000 and SAR 800 including travel.|تشمل المنافسة 12 زيارة دورية وستة استدعاءات طارئة. سعر أ 3,600 ريال للزيارة و1,300 للاستدعاء مضافًا إليها 700 للنقل. سعر ب 4,000 للزيارة و800 للاستدعاء شاملًا النقل.
+At six calls A totals SAR 55,200 and B totals SAR 52,800. Four calls tie at SAR 51,200. At two calls A costs SAR 2,400 less. Both suppliers must meet the same service requirement.|عند ستة استدعاءات تبلغ كلفة أ 55,200 ريال وب 52,800. يتعادلان عند أربعة بمبلغ 51,200 ريال. عند استدعاءين يقل أ بمقدار 2,400 ريال. يشترط استيفاء المورّدين متطلبات الخدمة نفسها.
+Multiply each visit price by 12 and add the call count times the all-in call rate. Divide B’s planned premium of 4,800 by its per-call advantage of 1,200 to find four calls.|اضرب سعر الزيارة في 12 ثم أضف عدد الاستدعاءات مضروبًا في تكلفة الاستدعاء الشاملة. اقسم فرق الزيارات البالغ 4,800 على فرق الاستدعاء البالغ 1,200 لتجد نقطة التعادل عند أربعة.
+Evaluation chair · keep the published basket, charge definitions and an independent recalculation with the original offer versions.|رئيس لجنة التقييم · احفظ سلة التقييم المعلنة وتعريف الرسوم وإعادة الحساب المستقلة مع الإصدارات الأصلية للعروض.
+Use the alternate volume to understand exposure. Keep six calls for the published evaluation. Refer a material change of need for a process decision.|استخدم الحجم البديل لفهم التعرّض مع إبقاء ستة استدعاءات أساسًا للتقييم المعلن. أحِل التغيّر الجوهري في الحاجة إلى صاحب الصلاحية لتحديد الإجراء.
+Emergency calls per year|الاستدعاءات الطارئة سنويًا|6 0 250 0 2
+!Try just two calls|جرّب استدعاءين فقط
+
+@award award award people sourcing,sa
+What did the discount remove?|ماذا حذف المورّد مقابل الخصم؟
+A cheaper revision deserves a scope check before it earns a place in the ranking.|افحص نطاق العرض المعدّل قبل إدخال سعره المخفّض في الترتيب.
+Suppose a bidder offers a reduction after scoring but removes night cover at one site. The published requirement covers all three sites day and night. Treat the new offer as a separate version.|لنفترض أن متنافسًا يعرض تخفيضًا بعد التقييم مقابل حذف التغطية الليلية بموقع واحد. تشترط المواصفات التغطية طوال اليوم للمواقع الثلاثة. تعامل مع العرض الجديد كإصدار منفصل.
+A five per cent reduction on SAR 52,800 looks like SAR 2,640. But losing night coverage at C breaks comparability. In the case, the change is refused and the original offer is reconfirmed.|يظهر خصم 5٪ على 52,800 ريال وفرًا ظاهريًا قدره 2,640 ريال، لكن حذف تغطية ج ليلًا يخل بالمقارنة. في الحالة رُفض التغيير وأُعيد تأكيد العرض الأصلي.
+Calculate the apparent price difference separately from eligibility. Check mandatory scope, the permitted process, treatment of peers and the validity of the signed original.|احسب الفرق السعري الظاهري بمعزل عن الأهلية. تحقّق من المتطلبات الإلزامية والإجراء المسموح والتعامل المتكافئ وسريان الأصل الموقّع.
+Legal adviser and award owner · record the version comparison, commercial effect, relevant rule and independent decision before any notice.|المستشار القانوني وصاحب صلاحية الترسية · وثّقا مقارنة الإصدارات والأثر التجاري والقاعدة الحاكمة والقرار المستقل قبل أي إشعار.
+Do not silently substitute a changed offer or recognise hypothetical savings. Obtain a documented process decision and repeat evaluation only if authorised and appropriate.|لا تستبدل العرض بإصدار معدّل دون توثيق ولا تحتسب وفرًا افتراضيًا. احصل على قرار موثّق ولا تُعد التقييم إلا إذا كان ذلك مسموحًا ومناسبًا.
+Original cost · SAR|التكلفة الأصلية بالريال|52800 0 100000000 2 52800
+Proposed discount · %|الخصم المقترح ٪|5 0 100 2 5
+All mandatory services retained|استمرار جميع الخدمات الإلزامية|no yes
+Process and equal treatment confirmed|تأكيد سلامة الإجراء وتكافؤ المعاملة|no no
+!Restore coverage only|أعد التغطية فقط
+
+@start contract service people contract,data
+Which timestamp starts the clock?|متى يبدأ احتساب المهلة؟
+Agree on the event before agreeing on a penalty.|اتفق على واقعة بدء القياس قبل الاتفاق على الجزاء.
+One draft starts at fault logging. Another starts when a technician is dispatched. The signed version must state one start, approved pauses and the evidence for arrival and restoration.|تبدأ المهلة في مسودة عند تسجيل العطل، وفي أخرى عند إرسال الفني. يجب أن تحدّد النسخة الموقّعة نقطة بداية واضحة وحالات الإيقاف المعتمدة وأدلة الحضور وإعادة التشغيل.
+A fault is logged at 09.00, dispatched at 09.20 and attended at 11.12. Dispatch makes 112 minutes look timely. The agreed log gives 132 minutes, twelve late against 120. Verified restart in five hours meets the separate eight-hour target.|سُجّل العطل عند التاسعة وأُرسل الفريق بعد عشرين دقيقة ووصل عند الحادية عشرة واثنتي عشرة دقيقة. يبدو الحضور في الموعد عند القياس من الإرسال بمدة 112 دقيقة. القياس من التسجيل يعطي 132 دقيقة بتأخّر 12 دقيقة عن حد 120. تحقّق التشغيل خلال خمس ساعات ضمن هدف الثماني.
+Enter elapsed minutes from the logged fault for all events. Subtract dispatch delay only to show the alternative reading. No paused time applies to this exercise.|أدخل الدقائق المنقضية من تسجيل العطل لجميع الأحداث. اطرح زمن الإرسال فقط لعرض أثر التعريف البديل. لا توجد مدد موقوفة في هذا التمرين.
+Contract manager · compare the two language versions with service desk, gate and witnessed restart logs in one time zone.|مدير العقد · طابق النسختين اللغويتين مع سجلات البلاغات والبوابة وإعادة التشغيل المشهودة ضمن منطقة زمنية واحدة.
+Record each breach separately. Verify exclusions, challenge rights and the signed remedy before calculating a credit. A late arrival can coexist with a timely restart.|وثّق كل إخلال على حدة. تحقّق من الاستثناءات وحق الاعتراض والمعالجة المتفق عليها قبل احتساب أي حسم. قد يتأخر الحضور مع نجاح إعادة التشغيل في موعدها.
+Dispatch after log · min|الإرسال بعد التسجيل بالدقائق|20 0 43200 0 20
+Arrival after log · min|الحضور بعد التسجيل بالدقائق|132 0 43200 0 120
+Restart after log · min|التشغيل بعد التسجيل بالدقائق|300 0 43200 0 510
+!Meet arrival but miss restoration|حقّق الحضور وأخّر التشغيل
+
+@access mobilise cyber tech nca,cyber
+Does the trial need live data?|هل تحتاج التجربة إلى بيانات حقيقية؟
+Give the supplier the smallest useful set of permissions, then prove it expires.|امنح المورّد أقل صلاحيات تفي بالغرض ثم أثبت انتهاءها.
+A maintenance portal can demonstrate ticket routing with fictional site codes. A supplier requests broad access. Its hosting certificate does not establish what the portal itself can read.|تستطيع بوابة الصيانة إثبات توجيه البلاغات برموز مواقع افتراضية. يطلب المورّد وصولًا واسعًا. لا تحدد شهادة الاستضافة وحدها ما تستطيع البوابة قراءته.
+A read-only pilot with fictional tickets is proposed. The account still needs a named owner, an enforced end time and a test showing that access stops. Production stays closed.|المقترح تجربة ببلاغات افتراضية للقراءة فقط. ما زال الحساب يحتاج إلى مالك محدد وموعد انتهاء مطبّق واختبار يؤكد توقف الوصول. يبقى النظام الفعلي مغلقًا.
+Require every condition independently. A passing certificate cannot compensate for a missing access boundary. This tests the pilot design only.|يلزم تحقق كل شرط بصورة مستقلة. لا تعوّض الشهادة غياب حدود الوصول. يختبر هذا التمرين تصميم التجربة وحده.
+Security and data owners · verify the data flow, storage location, subcontractors, audit log, incident contact and approved deletion procedure.|مسؤولا الأمن والبيانات · تحقّقا من مسار البيانات وموقع التخزين والمتعاقدين من الباطن وسجل الأحداث وجهة الإبلاغ وإجراء الحذف المعتمد.
+Hold access until the system owner witnesses a failed out-of-scope request and verifies revocation. Review applicable Saudi controls and any cross-border restrictions separately.|علّق الوصول حتى يشهد مالك النظام رفض طلب خارج النطاق ويتحقق من سحب الصلاحية. راجع الضوابط السعودية المنطبقة وقيود النقل عبر الحدود بصورة مستقلة.
+Fictional tickets only|بلاغات افتراضية فقط|yes yes
+Named read-only role|صلاحية قراءة باسم محدد|yes yes
+Excess access denied in test|رفض التجاوز في الاختبار|yes yes
+Expiry and revocation verified|التحقق من الانتهاء والسحب|no yes
+!Witness access expiring|اختبر انتهاء الوصول
+
+@release order order money retry,contract
+Was the order issued twice?|هل صدر أمر الشراء مرتين؟
+A missing confirmation is a reason to reconcile, not to create a new order.|عند غياب التأكيد طابق سجل الأوامر قبل إنشاء طلب جديد.
+The order interface times out after a request for three visits. The ERP ledger may already include it. Use the same intent identifier for the supplier, currency, lines and contract version.|تنتهي مهلة الاتصال بعد طلب ثلاث زيارات. قد يكون نظام الموارد سجّل الطلب بالفعل. استخدم معرّف العملية نفسه للمورّد والعملة والبنود وإصدار العقد.
+Three visits at SAR 4,000 reserve SAR 12,000. Under a SAR 60,000 cap with no prior calls, the correct remaining amount is SAR 48,000. A duplicate would reduce it to SAR 36,000.|تحجز ثلاث زيارات بسعر 4,000 ريال مبلغ 12,000. من سقف 60,000 ريال ودون أوامر سابقة يتبقى 48,000 ريال. تكرار الأمر يخفضه إلى 36,000.
+Subtract prior commitments excluding this request. Reserve this request once. Show the double-reservation scenario separately. Neither line is a posted transaction.|اطرح الارتباطات السابقة باستثناء هذا الطلب ثم احجز قيمته مرة واحدة. اعرض أثر الحجز المزدوج بصورة منفصلة. كلاهما محاكاة حسابية.
+Buyer and system owner · reconcile the request ID, response log, order number, version and supplier acknowledgement in the authoritative system.|المشتري ومالك النظام · طابقا معرّف الطلب وسجل الرد ورقم الأمر والإصدار وتأكيد المورّد في النظام المرجعي.
+If status is unknown, keep the request on hold. Reuse a confirmed result. A changed amount or supplier needs a new review. Require an atomic limit check at the issuing system.|علّق الطلب إن كانت حالته مجهولة. استخدم نتيجة العملية المؤكدة. يتطلب تغير القيمة أو المورّد مراجعة جديدة. افحص السقف في عملية الإصدار نفسها.
+Annual cap · SAR|السقف السنوي بالريال|60000 0 1000000000 2 60000
+Earlier commitments · SAR|الارتباطات السابقة بالريال|0 0 1000000000 2 45000
+Requested visits|الزيارات المطلوبة|3 1 100000 0 3
+Visit price · SAR|سعر الزيارة بالريال|4000 0 1000000 2 4000
+Original order found in ERP|العثور على الأمر الأصلي في النظام|no yes
+!Test a duplicate near the cap|اختبر التكرار قرب السقف
+
+@shipment order logistics supply trace,scor
+Where did the carton disappear?|أين فُقد الصندوق؟
+Follow the custody events before assigning liability.|تتبّع انتقال الحيازة قبل تحديد المسؤولية.
+Ten cartons of identical seals leave the depot for bay 2. Compare the stated pack size, dispatch record and signed count. Damaged or opened cartons need a separate unit count.|تغادر المستودع عشرة صناديق حلقات متماثلة إلى منطقة الاستلام رقم 2. طابق حجم العبوة وسجل الشحن والعدّ الموقّع. افحص القطع منفردة في الصناديق المفتوحة أو المتضررة.
+The carrier collects 100 units in ten cartons. Receiving signs for nine intact cartons of ten. Ten units are missing in transit. A later quality check concerns only the 90 received.|يتسلم الناقل 100 قطعة في عشرة صناديق. يؤكد الاستلام وصول تسعة صناديق سليمة يحوي كل منها عشر قطع. ينقص عشر قطع في النقل ويخص فحص الجودة اللاحق التسعين المستلمة فقط.
+Convert both carton counts to individual units using the same verified pack size. Report a surplus distinctly. Separate the delivery point from ownership, risk transfer and insurance terms.|حوّل عدد الصناديق في المرحلتين إلى وحدات بحجم التعبئة المثبت نفسه. أظهر الزيادة بصورة مستقلة. ميّز مكان التسليم عن الملكية وانتقال المخاطر والتأمين.
+Logistics lead · reconcile lot, seal and consignment IDs at each handover. Preserve the carrier acknowledgement, notice time and signed count.|مسؤول النقل · طابق معرّفات التشغيلة والختم والإرسالية عند كل تسليم. احفظ تأكيد الناقل وتوقيت الإشعار والعدّ الموقّع.
+Report the discrepancy before the contractual notice deadline. Trace the last confirmed custody event and hold only unsupported lines as the terms allow.|أبلغ عن الفرق قبل انقضاء مهلة الإشعار التعاقدية. حدّد آخر واقعة حيازة مثبتة وعلّق البنود غير المؤيدة وحدها وفق شروط العقد.
+Cartons dispatched|الصناديق المشحونة|10 1 1000000 0 10
+Units per carton|القطع لكل صندوق|10 1 100000 0 10
+Intact cartons received|الصناديق السليمة المستلمة|9 0 1000000 0 11
+!Check an extra carton|افحص وصول صندوق زائد
+
+@defects receive quality supply improve,trace
+Which units can leave quarantine?|أيّ القطع يمكن إخراجها من العزل؟
+Count missing, defective and unchecked units in separate groups.|افصل المفقود والمعيب وغير المفحوص في مجموعات مستقلة.
+The 90 received seals go into quarantine. Two size codes fail. The quality lead orders full sorting rather than extrapolating a sample rate.|تُعزل الحلقات التسعون المستلمة. لا يتطابق رمزا مقاس في قطعتين. يطلب مسؤول الجودة فرزًا كاملًا بدل تعميم نسبة من عينة.
+Of 100 dispatched, ten are missing, two of 90 received fail and 88 conform after full sorting. The carrier claim covers ten. The quality claim covers two. A quality signature is still needed for release.|من أصل مئة مشحونة فُقدت عشر. رُفضت قطعتان من التسعين المستلمة وطابقت 88 بعد الفرز الكامل. تخص مطالبة الناقل عشر قطع ومطالبة الجودة قطعتين. يظل إذن الجودة لازمًا للإفراج.
+Conforming units equal inspected less failed. Pending units equal received less inspected. Conforming, failed and pending must add to received. Never include transit losses in the inspection denominator.|المطابق هو المفحوص ناقص المرفوض. المعلّق هو المستلم ناقص المفحوص. يجب أن يساوي مجموع المطابق والمرفوض والمعلّق عدد المستلم. استبعد فاقد النقل من مقام نسبة الفحص.
+Quality manager · preserve lot IDs, inspection evidence and the disposition for each unit. Trace the incorrect code to its source and test the corrective action on the next lot.|مدير الجودة · احفظ معرّفات التشغيلات وأدلة الفحص وقرار كل قطعة. تتبّع مصدر الرمز الخطأ واختبر المعالجة في التشغيلة التالية.
+Keep the affected lot segregated until the quality owner clears the disposition. Report pending pieces even if the inspected subset shows no defect.|اعزل التشغيلة المتأثرة إلى حين إجازة مسؤول الجودة للتصرف فيها. أظهر القطع المعلّقة ولو لم يظهر عيب في العينة المفحوصة.
+Units received|القطع المستلمة|90 1 10000000 0 90
+Units inspected|القطع المفحوصة|90 0 10000000 0 20
+Failed inspection|المرفوض بالفحص|2 0 10000000 0 0
+!Stop after 20 good checks|توقّف بعد 20 فحصًا ناجحًا
+
+@invoice pay pay money contract,data
+What does the evidence support?|ما المبلغ الذي تؤيده الأدلة؟
+Keep the supported amount, dispute and payment authority distinct.|افصل المبلغ المؤيد عن موضع الاعتراض وصلاحية الدفع.
+The supplier invoices three equal visits. Two have signed acceptance. The third site did not restart. In this exercise the contract permits separate review of undisputed lines.|يفوتر المورّد ثلاث زيارات متساوية السعر. قُبلت زيارتان بتوقيع رسمي ولم ينجح التشغيل في الموقع الثالث. يسمح العقد في هذا التمرين بمراجعة البنود غير المتنازع عليها بصورة مستقلة.
+SAR 12,000 claimed, SAR 8,000 supported and SAR 4,000 disputed. Accounts payable needs the order, receipt and invoice. An independent release is still required.|المطالبة 12,000 ريال، يؤيّد الدليل 8,000 ويظل 4,000 موضع اعتراض. تحتاج الحسابات الدائنة إلى الأمر ومحضر الاستلام والفاتورة. يظل الإذن المستقل بالصرف لازمًا.
+Assume the same lines in order, constant price and no tax or prior payment. Multiply the smallest of ordered, accepted and invoiced counts by the price. In practice match exact line IDs and check earlier credits.|يفترض المثال تطابق ترتيب البنود وثبات السعر وعدم وجود ضريبة أو دفعات سابقة. اضرب أصغر عدد من المطلوب والمقبول والمفوتر في السعر. طابق فعليًا معرّفات البنود وتحقّق من الإشعارات الدائنة السابقة.
+Accounts payable and inspector · reconcile signed receipt IDs, credits, duplicate checks, original due date and dispute notice. Verify beneficiary changes separately.|الحسابات الدائنة والفاحص · طابقا مراجع القبول وإشعارات الدائن وفحص التكرار والاستحقاق الأصلي وإشعار الاعتراض. تحقّقا من تغييرات المستفيد على حدة.
+Preserve the original payment clock and handle the supported portion only as the contract permits. Never create an acceptance record to clear a match error.|حافظ على تاريخ بدء مهلة السداد وعالج الجزء المؤيّد وفق ما يسمح به العقد. لا تُنشئ محضر قبول لتجاوز خطأ في المطابقة.
+Ordered visits|الزيارات المطلوبة|3 0 100000 0 3
+Accepted visits|الزيارات المقبولة|2 0 100000 0 3
+Invoiced visits|الزيارات المفوترة|3 1 100000 0 4
+Visit price · SAR|سعر الزيارة بالريال|4000 0.01 1000000 2 4000
+!Test a fourth billed visit|اختبر فوترة زيارة رابعة
+
+@fraud pay integrity tech fraud,data
+Who verified the new bank details?|من تحقّق من تغيير الحساب البنكي؟
+A convincing message does not prove who controls a bank account.|لا تثبت الرسالة المقنعة هوية من يتحكم بالحساب البنكي.
+An email asks to move a pending invoice to a new beneficiary. The sender attaches a letter and a phone number. Use a pre-existing trusted route to check the change independently.|تطلب رسالة تحويل فاتورة معلّقة إلى مستفيد جديد وترفق خطابًا ورقم هاتف. استخدم قناة موثوقة سابقة للرسالة للتحقق بصورة مستقلة.
+The supplier contact on file has yet to confirm change CH4. Finance keeps the change and related payment on hold. The shared record contains reference codes only.|لم يؤكد ممثل المورّد المسجّل التغيير CH4 بعد. تعلّق المالية التعديل والدفعة المرتبطة به. لا يتضمن السجل المشترك سوى رموز مرجعية.
+Separate request intake, independent confirmation, controlled master-data amendment and payment release. All four checks refer to the same change and invoice.|افصل تلقّي الطلب عن التحقق المستقل وتعديل البيانات المرجعية الخاضع للرقابة وإجازة الدفع. اربط الفحوص الأربعة بالتغيير والفاتورة نفسيهما.
+Master-data owner and Finance · log a case ID, callback evidence, separate reviewers, previous value reference and the release decision inside the approved system.|مالك البيانات المرجعية والمالية · وثّقا رمز الحالة وإثبات الاتصال والمراجعين المستقلين ومرجع القيمة السابقة وقرار الإفراج في النظام المعتمد.
+Stop if any channel or record conflicts. If a transfer may already have gone to the wrong account, contact the bank immediately and activate the approved incident procedure.|توقّف عند تعارض أي قناة أو سجل. إذا احتُمل انتقال الأموال إلى حساب خاطئ فتواصل فورًا مع البنك وفعّل إجراء الحوادث المعتمد.
+Trusted contact predates the request|قناة موثوقة تسبق الطلب|yes yes
+Change independently confirmed|تأكيد مستقل للتغيير|no yes
+Separate reviewer verified the record|مراجعة السجل من طرف مستقل|no yes
+Invoice and hold status reconciled|مطابقة الفاتورة وحالة التعليق|no no
+!Verify the change but retain the hold|تحقّق من التغيير وأبقِ التعليق
+
+@service performance performance people contract,improve
+Did performance really improve?|هل تحسّن الأداء فعلًا؟
+Show the denominator and unknowns beside every service percentage.|أظهر المقام والحالات غير المحسومة بجانب كل نسبة أداء.
+A monthly response measure covers all eligible emergency incidents. Separate confirmed on-time arrivals from known misses and cases without timestamps. Planned visits do not belong here.|يغطي مقياس الاستجابة الشهري جميع البلاغات الطارئة المشمولة. افصل الحضور في الموعد عن التأخّر المؤكد والحالات الناقصة التوقيت. لا تدرج الزيارات الدورية.
+Five of six arrivals meet the target, or 83.33%. Removing the one late call would misleadingly give 100%. The same size of sample next month could swing by 16.67 percentage points on one event.|نجحت خمسة بلاغات من ستة بنسبة 83.33٪. حذف البلاغ المتأخر يعطي نسبة مضللة تبلغ 100٪. في عينة بالحجم نفسه يكفي بلاغ واحد لتغير النتيجة 16.67 نقطة مئوية.
+Keep every eligible event. Divide verified hits by all events for a lower bound. Add unknown events to hits for an upper bound. Unknowns are neither certified successes nor confirmed breaches.|أبقِ كل بلاغ مشمول. اقسم النجاحات المثبتة على الإجمالي للحد الأدنى وأضف الحالات غير المحسومة إلى البسط للحد الأعلى. لا تصنّف المجهول نجاحًا أو إخلالًا مؤكدًا.
+Service owner · freeze the event list, retain the response evidence, document exclusions and test backup night coverage at site C.|مالك الخدمة · ثبّت قائمة البلاغات واحفظ أدلة الاستجابة ووثّق الاستثناءات واختبر تغطية المناوبة الليلية البديلة في الموقع ج.
+Resolve unknown timestamps before issuing a final score. Record corrective actions separately and verify effectiveness under comparable conditions.|استكمل الأوقات المفقودة قبل إصدار التقييم النهائي. سجّل الإجراءات التصحيحية بصورة مستقلة واختبر فعاليتها في ظروف مماثلة.
+Eligible incidents|البلاغات المشمولة|6 1 10000000 0 6
+Confirmed on time|في الموعد بدليل|5 0 10000000 0 5
+Missing evidence|بلا دليل كافٍ|0 0 10000000 0 1
+!Remove one timestamp|احذف توقيت بلاغ واحد
+
+@index change change money pricing,gastat
+Does the whole price move?|هل يتغير السعر بأكمله؟
+Apply an index only to the cost it represents.|طبّق المؤشر على عنصر التكلفة الذي يمثله وحده.
+A clause links 40% of a maintenance visit to an agreed labour index. The supplier seeks the whole index increase on the entire fee. The illustrated numbers do not come from an official series.|يربط بند 40٪ من قيمة زيارة الصيانة بمؤشر عمل متفق عليه. يطلب المورّد تطبيق الزيادة كاملة على الأتعاب كلها. الأرقام التوضيحية ليست من سلسلة رسمية.
+A 6% movement on a 40% share changes the full rate by 2.4%. On SAR 4,000 the increase is SAR 96 before any cap. Applying 6% to the entire rate would add SAR 240.|حركة 6٪ على حصة 40٪ تغيّر السعر الكامل 2.4٪. على أساس 4,000 ريال تكون الزيادة 96 ريالًا قبل السقف. تعميم 6٪ يضيف 240 ريالًا.
+Use the new index divided by the base index less one. Multiply by the eligible share and base fee. Apply a symmetric increase or decrease here. Floors, caps, lags and rebasing are outside this example.|اقسم القراءة الجديدة على قراءة الأساس واطرح واحدًا. اضرب في الحصة المشمولة والسعر الأساسي. يفترض المثال تماثل الزيادة والانخفاض ويستبعد الحدود الدنيا والعليا وفترات التأخر وتغيير سنة الأساس.
+Commercial analyst · retain the exact series, geography, unit, period, published vintage and signed clause. A Saudi wholesale goods series is not evidence for labour by itself.|المحلل التجاري · احفظ اسم السلسلة والمنطقة والوحدة والفترة ونسخة النشر والبند الموقّع. لا يثبت مؤشر جملة السلع السعودي تكلفة العمل بمفرده.
+Check notice and effective dates, avoid double-counting currency or freight, and route a documented adjustment for approval. Keep existing signed orders unchanged unless expressly amended.|تحقّق من الإشعار والنفاذ وتجنب ازدواج احتساب العملة أو الشحن. أحِل التعديل الموثّق للاعتماد وأبقِ الأوامر الموقعة كما هي ما لم تُعدّل صراحة.
+Base fee · SAR|الأتعاب الأساسية بالريال|4000 0.01 10000000 2 4000
+Indexed share · %|الحصة المرتبطة بالمؤشر ٪|40 0 100 2 40
+Base index|قراءة الأساس|100 0.01 100000 2 100
+Review index|قراءة المراجعة|106 0 100000 2 94
+!Reverse the movement|اعكس اتجاه المؤشر
+
+@exit exit exit supply contract,resilience
+When must the replacement start?|متى يجب أن يبدأ مسار البديل؟
+Plan back from the last day on which notice must be received.|خطّط عكسيًا من آخر يوم يجب أن يُستلم فيه الإشعار.
+The contract requires a notice decision before 30 September in this example. A viable alternative, internal review and evidence of receipt must be ready first. Use consecutive calendar days for this rehearsal.|يفترض المثال اتخاذ قرار الإشعار قبل 30 سبتمبر. يجب تجهيز بديل قابل للتنفيذ وإكمال المراجعة الداخلية وإثبات الاستلام. استخدم أيامًا تقويمية متتابعة للتمرين.
+With 28 days left, a replacement review of 18 days, internal approvals of seven and delivery proof of four require 29 days. The plan is one day short. The open SAR 4,000 dispute still needs an owner.|مع بقاء 28 يومًا يلزم 18 يومًا لدراسة البديل وسبعة للموافقات وأربعة لإثبات التسليم. المجموع 29 يومًا بعجز يوم واحد. تظل مطالبة 4,000 ريال بحاجة إلى مسؤول.
+Sum sequential durations and deduct them from time left until the last safe receipt time. Zero means no margin. Confirm calendar, time zone, address, receipt method and mandatory notice rules separately.|اجمع المدد المتتابعة واطرحها من الوقت حتى آخر موعد آمن للاستلام. الصفر يعني انعدام الهامش. تحقّق بصورة مستقلة من التقويم والتوقيت والعنوان وطريقة التسليم ومهل الإشعار الملزمة.
+Contract owner and legal adviser · verify notice rights, dependencies, continuity, inventory transfer, access removal, data return and surviving obligations.|مالك العقد والمستشار القانوني · تحقّقا من حقوق الإشعار والاعتماديات والاستمرارية ونقل المخزون وسحب الصلاحيات وإعادة البيانات والالتزامات الممتدة.
+If time runs short, escalate while options remain. Keep a live owner for open claims and untested coverage. An expiring contract does not settle either.|عند ضيق الوقت صعّد المسألة قبل فوات الخيارات. أبقِ مسؤولًا محددًا للمطالبات المفتوحة والتغطية غير المختبرة. لا يحسم انتهاء العقد أيًا منهما.
+Days left before receipt cut-off|الأيام المتبقية قبل آخر موعد للاستلام|28 0 3650 0 45
+Replacement review · days|دراسة البديل بالأيام|18 0 3650 0 18
+Approvals · days|الموافقات بالأيام|7 0 3650 0 7
+Receipt confirmation · days|تأكيد الاستلام بالأيام|4 0 3650 0 4
+!Start 17 days earlier|ابدأ قبل الموعد بـ17 يومًا إضافيًا

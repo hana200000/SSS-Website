@@ -50,11 +50,21 @@ def styles(original):
         if len(rules) != 2:
             raise ValueError('Missing font coverage for '+alias)
         return '\n'.join(rules)
-    # A late swap can change the number of Arabic lines after a buyer starts
-    # reading. Prefer the already downloaded face, then stick with the local
-    # fallback for this view if the connection stalls.
     rendered = re.sub(r'@font-face\s*\{[^}]*\}', replace, original.decode())
-    return rendered.replace('font-display:swap','font-display:optional').encode()
+    # A brief fallback window gives Firefox time for a busy navigation.
+    # Avoid a text reflow if the network remains slow for several seconds.
+    return family_names(rendered.replace('font-display:swap','font-display:fallback').encode())
+
+
+def family_names(data):
+    """Keep all unicode ranges while using one family per typeface in the shell."""
+    css = data.decode('utf8')
+    css = re.sub(r'''@font-face\s*\{[^}]*font-family:\s*['"](?:DM Sans|Noto Sans Arabic)['"][^}]*\}''','',css)
+    for name, alias in [('DM Sans', 'DM'), ('Noto Sans Arabic', 'NA')]:
+        for quote in ('"', "'"):
+            css = css.replace(quote + name + quote, alias)
+        css = css.replace(alias+','+alias+',', alias+',')
+    return css.encode('utf8')
 
 
 def typography_hints(source,path):

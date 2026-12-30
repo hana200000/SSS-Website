@@ -12,7 +12,7 @@ FALLBACKS = {
     'hub': ('.guide-basic a', '.guide-grid'),
     'staffing': ('#sp-method', '#sp-form'),
     'careers': ('.cr-role', '#cr-controls'),
-    'playbooks': ('.pb13-entry a', '.pb13-tools'),
+    'playbooks': ('.pb13-entry a[href$=".docx"]', '.pb13-tools'),
     'value': ('.sv13-nav a', '.sv13-compact'),
     'industries': ('.sv13-prose h2', '.sv13-filters'),
     'calculators': ('#bids', '.c13-picker'),
@@ -44,6 +44,18 @@ def check(browser, origin):
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), page.url
                     if route in ('decision','workbench'):
                         expect(page.locator(usable).first).to_have_attribute('href', prefix+'templates/')
+                    if route == 'playbooks':
+                        # The example links live in a disclosure. The native file must work with it closed.
+                        expect(page.locator(usable)).to_have_count(24)
+                        for entry in page.locator('.pb13-entry').all():
+                            expect(entry.locator('a[href$=".docx"]')).to_be_visible()
+                            if entry.get_attribute('id') == 'play-policy':
+                                expect(entry.locator(f'a[href="{prefix}templates/#policy"]')).to_be_visible()
+                            entry.locator('summary').click()
+                            for dest in ('procurement-journey/', 'templates/'):
+                                link = entry.locator(f'a[href^="{prefix}{dest}#"]')
+                                expect(link).to_be_visible()
+                            entry.locator('summary').click()
                     if route == 'library':
                         page.locator('#archive-rest summary').click()
                         expect(page.locator('#archive-rest a').last).to_be_visible()

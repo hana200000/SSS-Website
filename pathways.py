@@ -22,7 +22,7 @@ FAMILIES=(
  )),
  ('Document options','خيارات المستندات',(
   ('brief','Plan a purchase','خطّط للشراء','Check the need and market, then draft a sourcing brief in Word.','راجع الاحتياج والسوق ثم أعدّ موجز التوريد في وورد.'),
-  ('templates','Everyday templates','النماذج الأساسية','Nine template sets in English and Arabic, including Word forms, Excel tools and job descriptions.','تسع مجموعات بالعربية والإنجليزية، تشمل نماذج وورد وأدوات إكسل وأوصافًا وظيفية.'),
+  ('templates','Policy and templates','السياسة والنماذج','Open the editable policy, tender pack and decision forms in English and Arabic.','تصفّح السياسة القابلة للتعديل وحزمة المنافسة ونماذج القرار باللغتين.'),
   ('workbooks','Blank files and examples','نماذج فارغة وأمثلة مكتملة','Choose from 25 documents. Compare a blank copy with a completed example.','اختر من ٢٥ مستندًا وقارن النسخة الفارغة بمثال مكتمل.'),
   ('playbooks','Industry playbooks','أدلّة القطاعات','Adapt 24 editable Word worksheets with examples across 14 industries.','خصّص ٢٤ ورقة عمل من وورد بأمثلة من ١٤ قطاعًا.'),
  )),

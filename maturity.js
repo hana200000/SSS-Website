@@ -126,7 +126,14 @@ function mount(initial){
  }
  function switchTo(i,scroll=false){
    state.mode=i;url(mode[i]);render();
-   if(scroll)jump(tabs[i]);
+   // When the reader returns from the report, bring the selected track
+   // and its first inputs into view. Keep an already visible track steady.
+   const selected=tabs[i].getBoundingClientRect();
+   const top=document.querySelector('body>header')?.getBoundingClientRect().bottom||0;
+   if(scroll||selected.bottom>innerHeight*.55||selected.top<top){
+     tabs[i].focus({preventScroll:true});
+     $('.op-scope').scrollIntoView({block:'start',behavior:'instant'});
+   }
  }
  tabs.forEach((a,i)=>a.addEventListener('click',ev=>{
    if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.shiftKey)return;

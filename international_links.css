@@ -1,0 +1,17 @@
+/* Each destination has two distinct links, even when scripts fail. */
+.il-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,3.2rem);margin-block:2.25rem}
+.w-local footer .il-groups h3{font:700 1.12rem/1.48 var(--wf);margin:0 0 .7rem;color:var(--wl);overflow-wrap:anywhere}
+.il-groups ul{list-style:none;margin:0;padding:0}
+.il-groups li{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .65rem;min-height:3.9rem;border-top:1px solid #52717a;padding:.4rem 0;font-size:.98rem}
+.il-groups svg{color:#92e5d0;flex:none}
+.il-groups span{flex:1 1 8.5rem;font-weight:600;line-height:1.5;hyphens:auto;overflow-wrap:anywhere}
+.il-groups li>div{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;max-width:100%;margin-inline-start:auto}
+.il-groups a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 .28rem;line-height:1.6;overflow-wrap:anywhere;text-underline-offset:.24em;text-decoration-thickness:1px}
+.il-groups a[lang=en]{font-size:.9rem}
+.il-groups a[lang=ar]{font:700 1rem/1.65 NA,Tahoma,Arial,sans-serif}
+.il-groups a:hover,.il-groups a:focus-visible{background:#14495b;border-radius:.4rem;text-decoration-thickness:2px}
+.il-groups a:focus-visible{outline:3px solid #c5f299;outline-offset:1px}
+@media(max-width:67em){.il-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.il-groups>div:last-child{grid-column:1/-1}.il-groups>div:last-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.2rem,3vw,3.2rem)}}
+@media(max-width:44em){.il-groups,.il-groups>div:last-child ul{grid-template-columns:1fr}.il-groups{gap:1.8rem}.il-groups li{gap:0 .5rem}.il-groups span{flex-basis:7.4rem}.il-groups h3{margin-bottom:.4rem}}
+@media(max-width:20em){.il-groups li>div{margin-inline-start:1.6rem}.il-groups span{flex-basis:70%}}
+@media(forced-colors:active){.il-groups a:focus-visible{outline-color:Highlight}}

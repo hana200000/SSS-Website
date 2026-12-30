@@ -71,7 +71,7 @@ def run(browser,origin):
             assert value('totalA')=='1000001000000'
             assert_fits()
             field('priceA').fill(marker)
-            l('header a.language').click()
+            l('header .w-lang > summary').click();l('header a.language').click()
             expect(p).to_have_url(origin+other+'desk/#packs')
             expect(field('priceA')).to_have_value(marker)
             expect(field('need')).to_have_value('1,000,000')
@@ -108,7 +108,7 @@ def run(browser,origin):
             p.evaluate("document.documentElement.style.fontSize='200%'")
             assert_fits()
             p.evaluate("document.documentElement.style.fontSize=''")
-            l('header a.language').click()
+            l('header .w-lang > summary').click();l('header a.language').click()
             expect(p).to_have_url(origin+other+'desk/#reorder')
             expect(field('daily')).to_have_value('٠٫٠١')
             expect(field('reorder-rows')).to_be_visible()

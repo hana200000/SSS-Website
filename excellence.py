@@ -141,7 +141,7 @@ def library(root,ar,prefix):
     <h1>{PAGES['excellence'][0][ar]}</h1>
     <p>{t('Explore 6 performance reviews and 24 worked examples. Select the bookmark on any guide to build your team’s action plan.','استكشف 6 أدلة لمراجعة الأداء و24 مثالًا تطبيقيًا. أضف الأدلة إلى خطتك باستخدام رمز الإشارة المرجعية.')}</p>
     <div class="ux-row"><a class="ux-btn" href="{prefix}dashboard/">{ic('chart')}{PAGES['dashboard'][0][ar]}</a>
-    <a class="ux-light" download href="/assets/playbooks/SS-Sphere-Playbooks-{t('en','ar')}.zip">{ic('down')}{t('All 24 templates · ZIP','كل النماذج الـ24 · ZIP')}</a></div></div></div>
+    <a class="ux-light" download href="/assets/playbooks/SS-Sphere-Playbooks-{t('en','ar')}.zip">{ic('down')}{t('24 industry worksheets · ZIP','24 ورقة عمل للقطاعات · ZIP')}</a></div></div></div>
     <div class="ux-bar"><label class="ux-search">{ic('lens')}<input type="search" id="ux-q" dir="auto" autocomplete="off" aria-label="{t('Find a guide','ابحث عن دليل')}" placeholder="{t('Search guides · بحث','ابحث في الأدلة · Search')}"></label>
     <label><span class="ux-sr">{t('Learning path','مسار التعلّم')}</span><select id="ux-path"><option value="">{t('All learning paths','كل مسارات التعلّم')}</option>
     <option value="leader">{t('CPO · First 90 days','رئيس المشتريات · أول 90 يومًا')}</option>

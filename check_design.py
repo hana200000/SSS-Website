@@ -15,7 +15,8 @@ args=p.parse_args()
 args.root=args.root.resolve()
 args.out.mkdir()
 routes=[urlsplit(t.text).path for t in parse(args.root/'sitemap.xml').iterfind('.//{*}loc')]
-assert len(set(routes))==150
+assert len(routes)==len(set(routes))==228
+compact={'de','es','fr','pt-br','zh-hans','hi','ja'}
 def check(browser,origin):
  name=browser.browser_type.name
  ctx=browser.new_context(service_workers='block',reduced_motion='reduce',locale='en-GB')
@@ -24,12 +25,14 @@ def check(browser,origin):
  page.set_default_timeout(10000)
  errors=[];allrows=[]
  page.on('pageerror',lambda e:errors.append([page.url.split(origin)[-1],str(e)[:120]]))
- paths=routes if args.all_pages else ['/','/ar/','/toolkit/','/ar/toolkit/','/library/','/ar/library/','/about/','/ar/about/','/dashboard/','/ar/dashboard/','/excellence/','/ar/excellence/']
+ paths=routes if args.all_pages else ['/','/ar/','/toolkit/','/ar/toolkit/','/library/','/ar/library/','/about/','/ar/about/','/dashboard/','/ar/dashboard/','/excellence/','/ar/excellence/']+['/'+x+'/'for x in sorted(compact)]
  for path in paths:
+  prefix=path.split('/')[1]
+  small=prefix in compact
   ar=path.startswith('/ar/')
-  root='/ar/' if ar else '/'
+  root='/ar/' if ar else '/'+prefix+'/' if small else '/'
   key=path[len(root):].strip('/').replace('/','-') or 'home'
-  stem=('ar-' if ar else '')+key
+  stem=(prefix+'-' if ar or small else '')+key
   for w,h in ((1440,900),(390,844)):
    page.set_viewport_size({'width':w,'height':h})
    resp=page.goto(origin+path,wait_until='domcontentloaded')
@@ -42,30 +45,45 @@ def check(browser,origin):
       shortcuts:q?bounds(q):null,visibleCTA:document.querySelector('.ds-person')?bounds(document.querySelector('.ds-person')):null,nav:document.querySelectorAll('#nav details a').length}
    }""")
    values.update(path=path,viewport=w)
-   if values['overflow']>1 or values['dir']!=('rtl' if ar else 'ltr') or values['nav']!=35 or not values['h1'] or values['h1'][2]<1:errors.append(values)
+   if values['overflow']>1 or values['dir']!=('rtl' if ar else 'ltr') or values['nav']!=(0 if small else 28) or values['lang'].lower()!=(prefix if ar or small else 'en') or not values['h1'] or values['h1'][2]<1:errors.append(values)
    allrows.append(values)
    if args.all_pages or key=='home':
     page.screenshot(path=str(args.out/f'{name}-{stem}-{w}.jpg'),quality=85)
+   if small:assert page.locator('header nav a').count()==3
    if key=='home':
     loc=page.locator
+    assert not loc('main [id*="risk-radar"], main [href*="risk-radar"]').count()
+    if small:
+     assert loc('.ds-person').get_attribute('href')==root+'about/'
+     assert loc('main .w-localcards a').count()==3
+     continue
     assert loc('.ds-person').get_attribute('href')==root+'about/'
-    assert loc('#quick-start').bounding_box()['y']+loc('#quick-start').bounding_box()['height']<=h
-    assert loc('#quick-start a').evaluate_all('links=>links.map(a=>a.getAttribute("href"))')==[root+k+'/' for k in ['brief','dashboard','excellence','toolkit']]
-    loc('.ds-decision summary').focus()
+    expect(loc('#ds-begin')).to_have_attribute('href',root+'procurement-journey/')
+    assert loc('#quick-start a').evaluate_all("els=>els.every(a=>{const r=a.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1&&r.width>=44&&r.height>=44})")
+    assert loc('#quick-start a').evaluate_all('links=>links.map(a=>a.getAttribute("href"))')==[root+k+'/' for k in ['templates','dashboard','excellence','toolkit']]
+    expect(loc('#quick-start svg.w-art')).to_have_count(4)
+    button=loc('.ds-advanced > summary')
+    button.focus()
     page.keyboard.press('Enter')
-    expect(loc('.ds-decision details[open] a')).to_have_count(6)
-    loc('.sp-directory a').first.scroll_into_view_if_needed()
-    checklinks=loc('.sp-directory a').evaluate_all("""els=>els.every(e=>{const icon=e.querySelector('svg'),title=e.querySelector('h3');if(!icon)return true;
-     const a=icon.getBoundingClientRect(),b=title.getBoundingClientRect();return a.bottom<=b.top+1||a.right<=b.left+1||b.right<=a.left+1})""")
+    expect(loc('.ds-advanced[open] #quantity')).to_be_enabled()
+    expect(loc('.ds-advanced[open] #continue-example')).to_be_visible()
+    loc('.w-cards a').first.scroll_into_view_if_needed()
+    checklinks=loc('.w-cards a').evaluate_all("""els=>els.length===3&&els.every(e=>{
+     const a=e.querySelector('h3'),b=e.querySelector('svg');
+     if(!a||!a.getBoundingClientRect().height)return false;
+     if(!b)return true;
+     const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();return y.bottom<=x.top+1||y.top>=x.bottom-1||y.right<=x.left+1||x.right<=y.left+1})""")
     assert checklinks,(path,w)
-    loc('.ds-decision summary').press('Space')
-    expect(loc('.ds-decision details[open]')).to_have_count(0)
-    img=loc('.profile8 img')
+    button.press('Space')
+    expect(loc('.ds-advanced[open]')).to_have_count(0)
+    img=loc('#leadership img')
     img.scroll_into_view_if_needed()
     img.evaluate("async im=>await im.decode()")
     assert img.bounding_box()['height']>100
     if name=='chromium':
-     for sel,tag in [('.profile8','profile'),('.ds-lessons','learn'),('#compare','example')]:
+     button.press('Enter')
+     loc('.w-extra>summary').press('Enter')
+     for sel,tag in [('#leadership','profile'),('.ds-lessons','learn'),('#compare','example')]:
       page.locator(sel).evaluate("e=>e.scrollIntoView({behavior:'instant',block:'start'})")
       page.wait_for_timeout(160)
       page.screenshot(path=str(args.out/f'{name}-{stem}-{tag}-{w}.jpg'),quality=87)

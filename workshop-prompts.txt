@@ -1,0 +1,263 @@
+@ annual-plan funding
+List sites, requesters and the first date each site needs cover. | حدّد المواقع ومقدمي الطلبات وأول يوم تحتاج فيه كل جهة إلى الخدمة.
+Extend units by periods. Show tax, options and unpriced items separately. | احسب تكلفة الكميات لكل فترة وافصل الضريبة والخيارات والبنود غير المسعّرة.
+Cite the allocation and the person who can release it. Mark estimates. | اذكر مرجع المخصّص وصاحب صلاحية الصرف وميّز التقديرات.
+Work back through transition, award, evaluation and the reply window. | احسب المواعيد عكسيًا من الانتقال إلى الترسية والتقييم ومهلة الرد.
+Which clearance or handover has no spare time? Name the fallback. | أي تصريح أو تسليم لا يحتمل التأخير؟ حدّد البديل.
+Set a latest decision date and who can recover a slipping start. | حدّد آخر موعد للقرار والمسؤول عن تدارك أي تأخر في البدء.
+Can the sponsor see the last safe day to launch? | هل يعرف الراعي آخر يوم ممكن لبدء الطرح في الموعد؟
+Access moves from June to August. Can service still start in July? | تأجلت تصاريح الدخول من يونيو إلى أغسطس. هل يمكن بدء الخدمة في يوليو؟
+The handover is now at risk. Map clearance dates by site, price compliant temporary cover and send the revised plan to the sponsor. Keep the estimate separate from confirmed funding. | أصبح التسليم معرّضًا للتأخر. راجع تاريخ تصريح كل موقع وسعّر تغطية مؤقتة وفق الإجراءات وارفع الخطة المعدلة إلى الراعي. افصل التقدير عن التمويل المؤكد.
+
+@ business-case funding
+What may the sponsor authorise now? Bound any pilot separately. | ما الذي يمكن للراعي اعتماده الآن؟ حدّد نطاق التجربة على حدة.
+Rebuild current cost from actual units, losses and service levels. | احسب التكلفة الحالية من الوحدات الفعلية والفقد ومستوى الخدمة.
+Split initial outlay, recurring cost, exit and remaining asset value. | افصل الاستثمار الأولي والتكاليف المتكررة والتخارج والقيمة المتبقية للأصول.
+Apply one volume, service standard, period and tax basis to both cases. | وحّد الكمية ومستوى الخدمة والفترة وأساس الضريبة في البديلين.
+What quantity, failure rate or extra cost erases the advantage? | ما الكمية أو معدل الإخفاق أو التكلفة الإضافية التي تزيل الوفر؟
+Set the trial size, decision owner and stop condition before testing. | حدّد حجم التجربة وصاحب القرار وشرط التوقف قبل الاختبار.
+Could the cheaper option lose after return or disposal costs? | هل تنقلب النتيجة عند إضافة تكلفة الإرجاع أو التخلص؟
+What if losses and damage cost SAR 2.70 per delivery? | ماذا لو بلغ الفقد والتلف 2.70 ريال لكل عملية تسليم؟
+Over 10,000 deliveries that adds SAR 27,000. Year one rises to SAR 122,000, which is SAR 2,000 above cartons. Test loss controls before expanding. Keep the 500-delivery pilot separate from the forecast. | تضيف 10,000 عملية تسليم 27,000 ريال فترتفع تكلفة السنة الأولى إلى 122,000 ريال، أي فوق تكلفة الكراتين بألفي ريال. اختبر ضبط الفقد قبل التوسع وافصل تجربة التسليمات الخمسمئة عن التوقع السنوي.
+
+@ category route
+List comparable products, sites, substitutions and explicit exclusions. | حدّد المنتجات المتجانسة والمواقع والبدائل والاستثناءات الصريحة.
+Tie spend to invoice lines. Remove duplicates and apply credit notes. | طابق الإنفاق مع بنود الفواتير واحذف التكرار واحتسب الإشعارات الدائنة.
+Split core volume, tail variants and peak months by location. | افصل الأصناف الأساسية وقليلة الطلب وأشهر الذروة حسب الموقع.
+Trace common inputs and capacity that several suppliers rely on. | تتبّع المدخلات والطاقة الإنتاجية التي يشترك فيها أكثر من مورّد.
+Name who tests the change, on which line and before which peak. | حدّد من يختبر التغيير وعلى أي خط وقبل أي ذروة.
+Choose a unit of usable output and a quality limit that must hold. | اختر وحدة للمخرجات الصالحة وحدًا للجودة يجب الحفاظ عليه.
+Could one upstream event stop both suppliers? | هل يمكن لعطل واحد في سلسلة الإمداد أن يوقف المورّدين معًا؟
+The second converter also buys paper from the same mill. Have we diversified? | يشتري المصنع الثاني ورقه من المطحنة نفسها. هل تنوّعت مصادرنا؟
+A second converter protects against a line failure. A mill shutdown still affects both. The two core sizes represent 420,000 cartons a year. Prioritise compatible paper and a live backup trial for them. | يقلّل تعدد مصانع التحويل أثر تعطل خط واحد، بينما يظل توقف المطحنة خطرًا مشتركًا. يمثّل المقاسان الرئيسيان 420,000 كرتون سنويًا. ابدأ بهما عند اختبار ورق بديل ومصدر احتياطي فعلي.
+
+@ change change
+Quote the signed clause, original quantity, rate and due date. | انقل البند الموقّع والكمية والسعر والأجل الأصلي.
+Attach the instruction, requester, date and reason for the extra work. | أرفق التعليمات واسم طالب التغيير والتاريخ وسبب العمل الإضافي.
+Reconcile new rates to quantities, resources and prior price evidence. | طابق الأسعار الجديدة مع الكميات والموارد وأدلة التسعير السابقة.
+Show the cumulative contract total and the critical path before and after. | بيّن القيمة التراكمية للعقد والمسار الحرج قبل التغيير وبعده.
+Compare a separate order or no change, including duplicated costs. | قارن بالشراء المنفصل أو الإبقاء على الوضع الحالي مع رصد التكاليف المكررة.
+Who can amend scope and dates? Record the signed effective version. | من يملك تعديل النطاق والمواعيد؟ وثّق النسخة الموقّعة وتاريخ سريانها.
+Would schedule relief still be justified if the extra work ran in parallel? | هل يبقى التمديد مبررًا إذا نُفّذ العمل الإضافي بالتوازي؟
+The extra roads are shorter, but the supplier retains the same rate. | الطريقان الإضافيان أقصر ومع ذلك أبقى المورّد السعر نفسه.
+The average original rate is SAR 5,000 per road. Ask for length, access and crew assumptions. Separate the SAR 10,000 price request from the three-day extension and test each before approval. | متوسط السعر الأصلي 5,000 ريال للطريق. اطلب الطول وظروف الوصول وافتراضات فريق العمل. افحص طلب الزيادة البالغ 10,000 ريال وطلب التمديد ثلاثة أيام كلًا على حدة قبل الاعتماد.
+
+@ commercial evaluate
+Fix the basket, delivery pattern, currency date and comparable tax basis. | ثبّت السلة ونمط التسليم وتاريخ الصرف وأساس المقارنة الضريبية.
+Retain each quoted unit, freight rule, exclusion and validity date. | احتفظ بوحدة كل سعر وقاعدة الشحن والاستثناءات وتاريخ السريان.
+Cite the permitted adjustment and source beside each changed amount. | ضع بجانب كل مبلغ معدّل سند السماح بالتعديل ومصدره.
+Recalculate line extensions, one-off fees, discounts and totals. | أعد حساب إجماليات البنود والرسوم لمرة واحدة والخصومات والمجاميع.
+Change one permitted assumption. Where does the ranking switch? | غيّر افتراضًا واحدًا مسموحًا به. متى ينعكس الترتيب؟
+List open queries that could reverse the recommendation and who resolves them. | حدّد الاستفسارات التي قد تعكس التوصية ومن يحسمها.
+Has anyone added freight twice or omitted a shipment? | هل احتُسب الشحن مرتين أو أُسقطت شحنة؟
+Could we change to two shipments after seeing the prices? | هل نغيّر التقييم إلى شحنتين بعد الاطلاع على الأسعار؟
+Keep one shipment for the stated comparison. Two would move B ahead by SAR 600. If the operating need has changed, record the new need and seek a permitted route before changing the basis for all bidders. | أبقِ شحنة واحدة للمقارنة المعلنة. تتقدم ب بمقدار 600 ريال عند شحنتين. إذا تغير الاحتياج فوثّقه واطلب مسارًا معتمدًا قبل تعديل أساس المقارنة لكل المتنافسين.
+
+@ contract contract
+Identify the signed version, effective period and service manager. | حدّد النسخة الموقّعة وفترة السريان ومدير الخدمة.
+Turn one clause into a measurable duty, event and deadline. | حوّل بندًا واحدًا إلى واجب قابل للقياس وحدث وموعد.
+State who captures the original proof and how conflicts are resolved. | اذكر من يحفظ الدليل الأصلي وكيف يُحسم التعارض.
+Match the billed unit to the accepted count, rate and prior payments. | طابق وحدة الفاتورة مع العدد المقبول والسعر والدفعات السابقة.
+Separate incident notices from proposed changes to rates or scope. | افصل إشعارات الحوادث عن طلبات تغيير السعر أو النطاق.
+Calculate the latest receipt date for notice and name the transition lead. | احسب آخر موعد لوصول الإشعار وعيّن مسؤول الانتقال.
+Can a new service manager recover the next deadline from the file? | هل يستطيع مدير جديد معرفة أقرب مهلة من الملف؟
+A signed handover confirms 920 pieces. The invoice claims 1,000. | يؤكد محضر موقّع تسليم 920 قطعة والفاتورة تطلب قيمة 1,000.
+Reconcile the 80 pieces against return and recount logs. Notify within the contract window and record the disputed amount at the signed rate. Refer any separate payment for accepted units to the authorised reviewer. | طابق فرق الثمانين قطعة مع سجلات الإرجاع والجرد. أبلغ خلال المهلة التعاقدية ووثّق المبلغ المختلف عليه بالسعر الموقّع. أحل أي دفعة منفصلة للوحدات المقبولة إلى صاحب الصلاحية.
+
+@ dashboard performance
+Freeze the cut-off, location, currency and treatment of cancelled work. | ثبّت تاريخ القطع والموقع والعملة وطريقة التعامل مع الطلبات الملغاة.
+Define start, stop, working calendar and the statistic for completed orders. | حدّد البداية والنهاية وتقويم العمل ومقياس أداء الأوامر المكتملة.
+Age open requests at the cut-off. Separate paused and overdue cases. | احسب عمر الطلبات المفتوحة عند القطع وافصل المعلّق عن المتأخر.
+Divide eligible spend on a valid contract by all eligible spend. | اقسم الإنفاق المؤهل المغطى بعقود سارية على إجمالي الإنفاق المؤهل.
+Reconcile totals and flag missing dates, duplicate IDs and empty bases. | طابق الإجماليات وحدّد التواريخ الناقصة والمعرّفات المكررة والمقامات الصفرية.
+Name the queue owner, next review and evidence of recovery. | عيّن مسؤول قائمة الانتظار وموعد المراجعة ودليل التحسّن.
+Would the figures still reconcile if the backlog doubled? | هل تظل الأرقام متسقة إذا تضاعف رصيد الطلبات المفتوحة؟
+How much of June’s eligible spend is missing from the coverage target? | ما المبلغ الذي ينقص إنفاق يونيو المؤهل لبلوغ مستهدف التغطية؟
+At 85%, coverage would be SAR 765,000. The gap is SAR 45,000 with the same denominator. Review uncovered lines for future action. Keep the 20 open requests out of the completed-order median. | التغطية عند 85% تساوي 765,000 ريال، بفجوة 45,000 ريال عند ثبات المقام. راجع البنود غير المغطاة للإجراءات المقبلة واستبعد الطلبات العشرين المفتوحة من وسيط مدة الأوامر المكتملة.
+
+@ diligence qualify
+Name the contracting entity, activity, sites and data or assets at risk. | سمِّ الكيان المتعاقد والنشاط والمواقع والبيانات أو الأصول المعرّضة للخطر.
+Match the legal entity and signer to an independent, dated record. | طابق الكيان القانوني والموقّع مع سجل مستقل مؤرّخ.
+List what the reviewer inspected, what passed and what was out of scope. | دوّن ما عاينه المراجع وما اجتاز الفحص وما خرج عن نطاقه.
+Trace subcontractors, custody transfers and critical single points. | تتبّع المقاولين من الباطن ونقل العهدة ونقاط التعطل الحرجة.
+For each unresolved risk, name a safeguard, owner and due date. | عيّن إجراء حماية ومسؤولًا وموعدًا لكل خطر معلّق.
+Distinguish conditions before appointment from checks after mobilisation. | ميّز الشروط السابقة للتعيين عن الفحوص بعد بدء التنفيذ.
+Which unverified dependency alone would justify a hold? | ما التبعية غير المتحقّق منها التي تكفي وحدها لتعليق القرار؟
+The provider presents a site certificate. Is recovery now proven? | قدّم المورّد شهادة للموقع. هل ثبتت القدرة على الاستعادة؟
+Check the certificate’s location and scope. Ask for a witnessed retrieval from the backup site and reconcile sealed-box transfers to the courier log. Keep approval open until the records owner verifies both. | تحقّق من موقع الشهادة ونطاقها. اطلب تجربة استرجاع مشهودة من الموقع البديل وطابق نقل الصناديق المختومة مع سجل الناقل. علّق الاعتماد حتى يتحقق مسؤول السجلات من الأمرين.
+
+@ market route
+Specify the decision, service area, available substitutes and time horizon. | حدّد القرار ومنطقة الخدمة والبدائل المتاحة والأفق الزمني.
+Record who produced each source, when and any shared origin. | سجّل مُعدّ كل مصدر وتاريخه وأي أصل مشترك للمعلومات.
+Separate directly observed capacity from supplier claims and inference. | افصل الطاقة التي تمت معاينتها عن إفادات المورّد والاستنتاجات.
+Normalize setup, usage, recurring fees, term and exit charges. | وحّد أساس رسوم التأسيس والاستخدام والرسوم الدورية والمدة والتخارج.
+What evidence is missing, stale or contradicted by a second source? | ما الأدلة الناقصة أو القديمة أو التي يناقضها مصدر ثانٍ؟
+Name the specialist who can settle the uncertainty and by when. | عيّن المختص القادر على حسم الغموض وحدّد الموعد.
+Would losing one physical link remove both choices? | هل يؤدي فقد وصلة مادية واحدة إلى فقد الخيارين؟
+Two offers show different network brands. Can both count as independent? | يحمل العرضان علامتين مختلفتين للشبكة. هل يكفي ذلك لاعتبارهما مستقلين؟
+Both routes may share the last duct into the park. Ask engineering to verify separate entry points and upstream paths through an approved channel. Compare total 36-month cost once resilience is understood. | قد يشترك المساران في القناة الأخيرة للمجمّع. اطلب من الهندسة التحقق من استقلال المداخل والمسارات السابقة عبر قناة معتمدة. قارن تكلفة 36 شهرًا بعد اتضاح مستوى الاستمرارية.
+
+@ negotiation evaluate
+Define the outcome and non-negotiable deliverables in the mandate. | حدّد النتيجة والمخرجات غير القابلة للتنازل في التفويض.
+Retain the opening terms and explain the evidence behind the target. | احفظ الشروط الافتتاحية واشرح الأدلة المؤيدة للسعر المستهدف.
+List price, rights and delivery terms that require a pause. | حدّد حدود السعر والحقوق والتسليم التي تستدعي وقف التفاوض.
+Price the best available fallback, including any delay or switching cost. | سعّر أفضل بديل متاح بما فيه تكلفة التأخر أو الانتقال.
+Phrase each exchange as a condition. Specify what must stay unchanged. | اربط كل تنازل بمقابل مشروط وحدّد ما يجب ألا يتغير.
+Record who can speak, who can sign and where revisions are logged. | سجّل من يتفاوض ومن يوقّع وأين توثّق التعديلات.
+Are negotiations permitted at this stage, and who owns the mandate? | هل التفاوض مسموح في هذه المرحلة ومن يملك التفويض؟
+A final offer reaches SAR 98,000 and removes one workshop. Accept? | بلغ العرض الأخير 98,000 ريال وحذف ورشة واحدة. هل تقبل؟
+The price hits target on reduced scope. Keep the two workshops and editable report in the counterproposal. Cost the three-week delay of the internal alternative before using SAR 96,000 as a reference. | تحقق السعر المستهدف بعد خفض النطاق. تمسّك بالورشتين والتقرير القابل للتحرير في الرد. قيّم تكلفة الأسابيع الثلاثة الإضافية للبديل الداخلي قبل اعتماد 96,000 ريال مرجعًا.
+
+@ policy need
+State the risk, covered entities, purchase types and exclusions. | حدّد الخطر والجهات وأنواع المشتريات المشمولة والاستثناءات.
+Write a rule that a reviewer could verify on one purchase file. | صغ قاعدة يستطيع المراجع التحقق منها في ملف شراء واحد.
+Separate request, approval, receipt and payment responsibilities. | افصل مهام الطلب والاعتماد والاستلام والدفع.
+Identify the live authority schedule, value basis and conflict rule. | حدّد مصفوفة الصلاحيات السارية وأساس القيمة وقاعدة تعارض المصالح.
+Name the exception approver, time limit and evidence retained. | عيّن معتمد الاستثناء ومدته والأدلة الواجب حفظها.
+Set an owner, review triggers, replacement date and communication route. | حدّد المالك ومسببات المراجعة وتاريخ الإحلال وقناة التعميم.
+Could two branches interpret the same approval threshold differently? | هل يمكن أن يفسّر فرعان حد الصلاحية نفسه بطريقتين مختلفتين؟
+Two branches place related orders separately. How should the draft respond? | أصدر فرعان أمرين منفصلين لاحتياج مترابط. كيف تعالج المسودة ذلك؟
+Define when related purchases must be assessed together. Require a rationale for separate lots, identify the applicable delegation and send uncertain cases to its owner. Carry the rule into the full policy and approval schedule. | حدّد متى تُقيّم الطلبات المترابطة معًا. اشترط تبرير فصل الحزم وبيّن التفويض المنطبق وأحِل الحالات الملتبسة إلى مالكه. أدرج القاعدة في السياسة الكاملة ومصفوفة الاعتماد.
+
+@ pqq qualify
+Specify the lot, activities included and work excluded from qualification. | حدّد الحزمة والأعمال المشمولة وما يُستثنى من التأهيل.
+Set a relevant capacity threshold and the peak period it must cover. | ضع حدًا ملائمًا للقدرة والفترة التي يجب تغطية ذروتها.
+Ask for comparable scale, completion dates and redacted acceptance proof. | اطلب أعمالًا مماثلة في الحجم وتواريخ الإنجاز وأدلة قبول منقّحة.
+Identify outsourced tasks, quality controls and responsibility for rework. | حدّد الأعمال المسندة للغير وضوابط الجودة ومسؤولية إعادة العمل.
+Define pass evidence and how missing or inconsistent proof is handled. | حدّد دليل الاجتياز وكيفية معالجة الإثبات الناقص أو المتعارض.
+Set channel, closing time and time zone, review panel and next notice. | حدّد القناة ووقت الإقفال والمنطقة الزمنية ولجنة المراجعة والإشعار التالي.
+Does each threshold reflect a real constraint in the package? | هل يعكس كل حدّ قيدًا حقيقيًا في الحزمة؟
+A shop handles 40 pumps a year but only two in any one week. | تعالج الورشة 40 مضخة سنويًا لكنها لا تستقبل أكثر من مضختين في أسبوع.
+Annual throughput cannot establish four simultaneous intake slots. Check the dated bay schedule and published rules on subcontracting. Document the panel’s finding against the weekly threshold before inviting bids. | الإنتاج السنوي لا يثبت إمكان استقبال أربع مضخات في أسبوع واحد. افحص جدول مواقع العمل المؤرّخ وشروط التعاقد من الباطن. وثّق نتيجة اللجنة وفق الحد الأسبوعي قبل الدعوة للتقديم.
+
+@ procedure route
+Define the incoming record, completeness test and clock start. | حدّد السجل الوارد واختبار الاكتمال وبداية احتساب المهلة.
+Who accepts the file, logs missing items and assigns a named buyer? | من يقبل الملف ويوثّق النواقص ويعيّن المشتري؟
+List route checks in sequence and link each exception to its owner. | رتّب فحوص اختيار المسار واربط كل استثناء بمسؤوله.
+Specify when work must pause, escalation time and how it restarts. | بيّن متى يتوقف العمل ومهلة التصعيد وكيف يُستأنف.
+Check the approved version against the exact file or order to be issued. | طابق النسخة المعتمدة مع الملف أو الأمر الفعلي المراد إصداره.
+Identify the output, receipt acknowledgement, filing path and closing time. | حدّد المخرج وإقرار الاستلام ومسار الحفظ ووقت الإقفال.
+Can the next buyer reconstruct time spent waiting for the requester? | هل يستطيع المشتري التالي تحديد زمن انتظار رد مقدم الطلب؟
+The revised scope arrives without the updated funding reference. Restart the clock? | وصل نطاق معدّل دون مرجع التمويل المحدّث. هل تبدأ المهلة من جديد؟
+Retain the original receipt, return and resubmission times. Mark funding unresolved and follow the published clock rule. A new file alone should never erase elapsed processing time. | احتفظ بأوقات الاستلام الأصلي والإعادة وإعادة التقديم. سجّل أن التمويل معلّق وطبّق قاعدة الوقت المعتمدة. وصول ملف جديد لا يمحو الوقت الذي استغرقته المعالجة.
+
+@ raci scope
+Use one verifiable output and deadline for this row of the map. | حدّد مخرجًا واحدًا قابلًا للتحقق وموعدًا لهذا الصف من المصفوفة.
+Who performs the work and arranges cover in their absence? | من ينفّذ المهمة ويرتّب البديل عند الغياب؟
+Name one role that accepts the output and resolves disagreement. | حدّد دورًا واحدًا يقبل المخرج ويحسم الخلاف.
+List required advice, response date and how dissent is recorded. | اذكر المشورة اللازمة وموعد الرد وآلية توثيق التحفظات.
+Who receives the outcome, by which channel and at what point? | من يتلقى النتيجة وبأي قناة وفي أي مرحلة؟
+Link the accepted version to the recipient and their acknowledgement. | اربط النسخة المقبولة بمتسلّمها وإقرار الاستلام.
+Does accountability for the work also grant signing authority? | هل تمنح المساءلة عن المهمة صلاحية التوقيع أيضًا؟
+Finance accepts the budget but Legal disputes reuse rights. Who decides? | وافقت المالية على الميزانية وتحفّظت القانونية على حقوق إعادة الاستخدام. من يحسم؟
+The operations director owns acceptance of the brief. Record the legal concern and resolve it with the rights owner before release. Check the separate authority for any financial or contractual commitment. | مدير العمليات مسؤول عن قبول وثيقة النطاق. وثّق التحفظ القانوني واحسمه مع صاحب الحقوق قبل الإصدار. تحقّق بشكل مستقل من صلاحية الالتزام المالي أو التعاقدي.
+
+@ rfi route
+What uncertainty will replies resolve? State the limits of the enquiry. | ما السؤال الذي ستحسمه الردود؟ وضّح حدود طلب المعلومات.
+Give volumes, users, operating constraints and one representative task. | حدّد الأحجام والمستخدمين والقيود ومهمة تمثّل الاستخدام الفعلي.
+Ask comparable questions that distinguish available features from plans. | اطرح أسئلة موحدة تميّز القدرات المتاحة عما هو مخطط.
+Request a verifiable demonstration, including one failure condition. | اطلب عرضًا قابلًا للتحقق يشمل حالة إخفاق واحدة.
+List charging units, usage tiers and dependencies without seeking a bid. | حدّد وحدات التسعير وشرائح الاستخدام والتبعيات دون طلب عرض ملزم.
+Specify one reply channel, format, deadline and treatment of responses. | حدّد قناة موحّدة وصيغة الرد والموعد وكيفية استخدام الإجابات.
+Could a supplier show capability using only synthetic data? | هل يستطيع المورّد إثبات قدرته باستخدام بيانات مصطنعة فقط؟
+Search returns a correct answer from a record the test user cannot open. | أعاد البحث إجابة صحيحة من سجل لا يُسمح لمستخدم الاختبار بفتحه.
+The answer reveals an access-control gap. Retest with two roles and the same synthetic record. Ask the provider to show permission checks at retrieval, citations and refusal behaviour before any live-data trial. | تكشف الإجابة خللًا في ضوابط الوصول. أعد الاختبار بدورين والسجل المصطنع نفسه. اطلب إظهار التحقّق من الصلاحية عند الاسترجاع والمراجع وسلوك الامتناع قبل أي تجربة ببيانات حقيقية.
+
+@ rfp pack
+State the outcome, service units, locations, term and exclusions. | صف النتيجة ووحدات الخدمة والمواقع والمدة والاستثناءات.
+What access, peak volumes and continuity conditions must proposals cover? | ما قيود الدخول وأحجام الذروة ومتطلبات الاستمرارية التي يجب تغطيتها؟
+For each mandatory item, name acceptable proof and the effect of omission. | حدّد لكل شرط إلزامي ما يثبته وأثر غيابه.
+Give observable scoring anchors, available points and the review method. | حدّد أوصافًا قابلة للملاحظة لكل درجة والنقاط وآلية المراجعة.
+Publish the formula, total cost basis and treatment of invalid prices. | انشر المعادلة وأساس التكلفة الكلّية وآلية معالجة الأسعار غير الصالحة.
+Set closing details, file separation, ranking precision and permitted tie steps. | حدّد الإقفال وفصل الملفات ودقة الترتيب وخطوات حسم التعادل المسموحة.
+Could two independent evaluators reproduce a test score? | هل يصل مقيّمان مستقلان إلى الدرجة نفسها عند التجربة؟
+The lowest eligible price is SAR 90,000. What does SAR 100,000 earn? | أدنى سعر مؤهل 90,000 ريال. كم نقطة ينال عرض 100,000 ريال؟
+The price earns 36 of 40 points. Proven routing and partial backup add 45 for a total of 81. Before release, define trial evidence and a lawful, pre-announced final tie rule. Use a draw only where expressly permitted. | ينال السعر 36 من 40. يضيف إثبات المسار وتغطية احتياطية جزئية 45 نقطة فيبلغ المجموع 81. حدّد قبل الطرح دليل التجربة وقاعدة نهائية مشروعة ومعلنة للتعادل. لا تُجرِ قرعة إلا بإذن صريح.
+
+@ rfq pack
+Give the precise unit, revision, quantity and substitution rule. | حدّد الوحدة والإصدار والكمية وقاعدة قبول البدائل بدقة.
+Separate unit rate, freight, minimum charge, discount and tax. | افصل سعر الوحدة والشحن والحد الأدنى والخصم والضريبة.
+Set location, date, inspection method and rejected-item remedy. | حدّد الموقع والموعد وطريقة الفحص ومعالجة الأصناف المرفوضة.
+Define quote validity and any minimum order or pack multiple. | حدّد سريان السعر وأي حد أدنى للطلب أو مضاعفات للعبوة.
+Explain how to normalize packs, freight and exclusions for the full order. | بيّن كيف تُوحّد العبوات والشحن والاستثناءات لكامل الطلب.
+Specify channel, query window, closing time and time zone. | حدّد القناة وفترة الأسئلة ووقت الإقفال والمنطقة الزمنية.
+Could a carton price be mistaken for a piece price? | هل قد يُفهم سعر العبوة على أنه سعر القطعة؟
+One quote is SAR 60 per 100 labels plus SAR 90 freight. | ورد سعر 60 ريالًا لكل 100 بطاقة مع 90 ريالًا للشحن.
+The full order needs 20 packs. Extend SAR 1,200 for labels and add SAR 90 once. Compare SAR 1,290 before tax only after confirming the drawing revision, available quantity and single delivery. | يحتاج الطلب إلى 20 عبوة. تبلغ قيمة البطاقات 1,200 ريال ويضاف الشحن 90 ريالًا مرة واحدة. قارن 1,290 ريالًا قبل الضريبة بعد التحقق من إصدار الرسم والكمية المتاحة والتسليم دفعة واحدة.
+
+@ risk performance
+Write the cause, the event it can trigger and the affected process. | حدّد السبب والحدث الذي قد يترتب عليه والعملية المتأثرة.
+Use dated incidents, potential downtime and a bounded impact estimate. | استخدم حوادث مؤرّخة وتعطلًا محتملًا وتقديرًا محدد النطاق للأثر.
+Specify a measurable early warning and the person watching it. | حدّد إنذارًا مبكرًا قابلًا للقياس ومن يتابعه.
+Choose a preventive action, due date and test of effectiveness. | اختر إجراءً وقائيًا وموعدًا واختبارًا لقياس الفاعلية.
+Describe an upside, its trial and the conditions for stopping. | اذكر فرصة للتحسين وتجربتها ومتى ينبغي إيقافها.
+State what remains after mitigation and who can accept or escalate it. | بيّن الخطر المتبقي بعد المعالجة ومن يقبله أو يصعّده.
+Can the fallback fail for exactly the same reason? | هل يمكن أن يفشل البديل للسبب نفسه؟
+The sites share spare seals. The transfer needs 14 hours and repair is due in eight. | يشترك الموقعان في مخزون موانع التسرّب. يستغرق النقل 14 ساعة والإصلاح مطلوب خلال ثمانٍ.
+A transfer alone is already six hours late before fitting. Test local reserve stock or a faster verified path. Compare actual replenishment time with four weeks of cover and move the trigger earlier if necessary. | يتأخر النقل وحده ست ساعات قبل بدء التركيب. اختبر مخزونًا احتياطيًا محليًا أو مسارًا أسرع مُتحققًا منه. قارن زمن التوريد الفعلي بتغطية أربعة أسابيع وقدّم توقيت الإنذار عند الحاجة.
+
+@ savings performance
+Lock a comparable unit, source period, freight and tax basis with Finance. | اتفق مع المالية على وحدة مماثلة وفترة مرجعية وأساس للشحن والضريبة.
+Match paid volume to invoice lines and deduct returns or credits once. | طابق الكمية المدفوعة مع بنود الفواتير واطرح المرتجعات أو الأرصدة مرة واحدة.
+Multiply the like-for-like unit difference by actual qualifying volume. | اضرب فرق سعر الوحدة المتجانسة في الكمية الفعلية المؤهلة.
+Deduct incremental transition, quality and delivery costs for the period. | اطرح تكاليف الانتقال والجودة والتسليم الإضافية للفترة.
+Record any avoided increase on a separate baseline with an overlap check. | سجّل الزيادة المتجنّبة وفق أساس مستقل وافحص التداخل.
+Link the claim to unique invoice lines, cost evidence and Finance review. | اربط المطالبة ببنود فواتير فريدة وأدلة التكلفة ومراجعة المالية.
+Could two initiatives claim the same price movement? | هل يمكن لمبادرتين احتساب فرق السعر نفسه؟
+A second team wants to report SAR 5,600 against the rejected quote. Add it? | يريد فريق آخر إثبات 5,600 ريال قياسًا بالعرض المرفوض. هل تضاف؟
+The SAR 7 price gap on 800 units uses the same invoices. Report SAR 2,500 net against the paid baseline, subject to Finance validation. Keep the rejected offer as a separate scenario and identify the overlap by invoice. | يستند فرق السبعة ريالات على 800 وحدة إلى الفواتير نفسها. اعرض صافي 2,500 ريال قياسًا بالسعر السابق المدفوع رهن تحقق المالية. احتفظ بالعرض المرفوض كسيناريو مستقل وحدّد التداخل على مستوى الفاتورة.
+
+@ scope scope
+Specify one deliverable, quantity, format and explicit boundary. | حدّد مخرجًا واحدًا وكميته وصيغته وحدود العمل بوضوح.
+List buyer inputs, site access and latest dates for each dependency. | عيّن مدخلات المشتري وتصاريح المواقع وآخر موعد لكل متطلب.
+Sequence the pilot, review and full delivery with dates and owners. | رتّب التجربة والمراجعة والتسليم الكامل مع المواعيد والمسؤولين.
+Define a repeatable test, sample, evidence and permitted tolerance. | حدّد اختبارًا قابلًا للتكرار وعيّنته ودليله وحدّ التفاوت المسموح.
+State the reviewer, rejection notice, correction period and retest. | سمِّ المراجع وحدّد إشعار الرفض ومهلة التصحيح وإعادة الاختبار.
+Which signed output supports each invoice line or milestone payment? | ما المخرج الموقّع الذي يسند كل بند مفوتر أو دفعة مرحلية؟
+Can the reviewer reject work using only the written test? | هل يستطيع المراجع رفض العمل استنادًا إلى الاختبار المكتوب وحده؟
+All 12 maps arrive on time. Three defects have no tagged photograph. | وصلت الخرائط الاثنتا عشرة في الموعد، لكن ثلاثة عيوب تفتقر إلى صور مرتبطة بها.
+Record receipt separately from acceptance. Identify the defects, return the omissions within the agreed window and retest the corrected register. Attach acceptance only when the full test passes. | افصل توثيق الاستلام عن القبول. حدّد العيوب وأعد النواقص خلال المهلة المتفق عليها وافحص السجل المصحّح. أرفق القبول بعد اجتياز الاختبار بالكامل.
+
+@ scorecard performance
+Set the service, supplier, sites, period and cut-off date. | حدّد الخدمة والمورّد والمواقع والفترة وتاريخ القطع.
+Write the numerator and denominator, counting each event once. | عرّف البسط والمقام مع احتساب كل حدث مرة واحدة.
+Cite the authoritative log, exclusions and the zero-volume rule. | اذكر السجل المعتمد والاستثناءات وقاعدة انعدام الحجم.
+Compare target and actual on the same basis. Show the raw counts. | قارن المستهدف والفعلي على الأساس نفسه وأظهر الأعداد الأصلية.
+Separate late, incomplete and overlapping misses before attributing cause. | افصل حالات التأخر والنقص والتداخل قبل تحديد السبب.
+Set corrective owner, evidence, due date and next measurement window. | عيّن مسؤول التصحيح والدليل والموعد وفترة القياس التالية.
+Would an order that is both late and short be counted twice? | هل يُحتسب الطلب المتأخر والناقص معًا مرتين؟
+One incomplete delivery was also late. How does that change the rate? | تبيّن أن إحدى التسليمات الناقصة تأخرت أيضًا. كيف تتغير النسبة؟
+If the failure counts stay at four and two, subtract one overlap. Five distinct deliveries miss the test, so 95 of 100 pass. Reconcile the event IDs before revising the published 94% figure. | إذا بقي عدد حالات التأخر أربعًا والنقص اثنتين، فاطرح حالة التداخل. تخفق خمس تسليمات مختلفة وتنجح 95 من 100. طابق المعرّفات قبل تعديل نسبة 94% المنشورة.
+
+@ stakeholders need
+Name the pending choice and the last date it can change. | حدّد القرار المعلّق وآخر موعد يمكن فيه تعديله.
+Which role decides, under which mandate and within what limit? | من يتخذ القرار وبموجب أي تفويض وضمن أي حدود؟
+Identify people who use the service and those affected if it fails. | حدّد مستخدمي الخدمة ومن يتأثرون عند إخفاقها.
+What does each group control and what evidence can it provide? | ماذا تتحكم فيه كل فئة وما الدليل الذي يمكنها تقديمه؟
+Plan the consultation method, accessible format, owner and date. | اختر وسيلة التشاور وصيغة ميسّرة وحدّد المسؤول والموعد.
+Record conflicting needs, options and where unresolved issues go. | وثّق الاحتياجات المتعارضة والخيارات والجهة التي تحسم الخلاف.
+Whose experience is missing from the approval meeting? | من لم يُؤخذ رأيه في اجتماع الاعتماد؟
+One layout meets the staffing ceiling by leaving an accessible gate uncovered. | يلتزم أحد التصاميم بسقف القوى العاملة عبر ترك بوابة مهيأة بلا موظف.
+Invite users and guest services to test both routes at the walkthrough. Record unmet access needs and queue effects. Return viable layouts and any resource gap to the director before ticket sales. | أشرك المستخدمين وخدمة الزوار في تجربة المسارين ميدانيًا. وثّق احتياجات الوصول غير الملبّاة وأثرها في الطوابير. اعرض البدائل الممكنة وفجوة الموارد على المدير قبل بيع التذاكر.
+
+@ strategy route
+State what must continue, the first service date and failure cost. | حدّد الخدمة المطلوب استمرارها وتاريخ بدايتها وتكلفة تعطلها.
+Map volume, sites, standards, budget and transition limits. | حدّد الحجم والمواقع والمعايير والميزانية وقيود الانتقال.
+Distinguish interest from verified capacity for each proposed lot. | ميّز إبداء الاهتمام عن القدرة المتحقّق منها لكل حزمة.
+Compare whole and split awards on cost, coverage and dependency. | قارن الترسية الكاملة والمجزأة من حيث التكلفة والتغطية والاعتماد.
+Specify the lot combination rule, capacity checks and required approvals. | بيّن قاعدة الجمع بين الحزم وفحوص القدرة والاعتمادات اللازمة.
+What market signal would reopen the plan and who decides? | ما مؤشر السوق الذي يستدعي مراجعة الخطة ومن يحسم؟
+Could the same crew be promised to multiple districts? | هل تعهّد المورد بالفريق نفسه لعدة مناطق؟
+A bidder wins two lots on paper but can only staff one. | يتصدر متنافس حزمتين حسابيًا ولا يملك طاقمًا إلا لواحدة.
+Test combination limits before issue. Evaluate only feasible allocations under the disclosed rule and retain the next best feasible combination. Verify mobilisation dates for every district before commitment. | اختبر حدود الجمع قبل الطرح. قيّم التوزيعات القابلة للتنفيذ وفق القاعدة المعلنة واحتفظ بثاني أفضل توزيع ممكن. تحقّق من مواعيد التجهيز لكل منطقة قبل الالتزام.
+
+@ technical evaluate
+Fix proposal revision, scope line, evaluator and conflict check. | ثبّت إصدار العرض وبند النطاق والمقيّم وفحص تعارض المصالح.
+Name the mandatory test, evidence and rule for incomplete proof. | سمِّ الاختبار الإلزامي ودليله وقاعدة الإثبات الناقص.
+Record each weight, scale anchor and conversion to points. | دوّن الأوزان ووصف كل درجة وكيفية تحويلها إلى نقاط.
+Quote the relevant page or repeatable test and observed result. | اذكر الصفحة المرجعية أو الاختبار القابل للتكرار والنتيجة المرصودة.
+Explain how the observation satisfies the chosen scoring anchor. | اشرح كيف تحقق النتيجة المرصودة وصف الدرجة المختارة.
+Keep original scores, variance reasons, consensus and approvals. | احتفظ بالدرجات الأصلية وأسباب الفروق والتوافق والاعتمادات.
+Can someone reproduce the score without reading the evaluator’s mind? | هل يمكن إعادة احتساب الدرجة من الدليل دون افتراض نية المقيّم؟
+A reviewer proposes 24 points because 12 of 20 answers have sources. | اقترح مراجع 24 نقطة لأن 12 إجابة من أصل 20 تحمل مراجع.
+Partial traceability earns 1 on the published 0–2 scale, so 40 × 1 ÷ 2 gives 20. Proportional scoring would change the method. Retain the disagreement and test the anchors before the next tender. | تمنح الدرجة الجزئية نقطة من نقطتين على المقياس المعلن، فتكون النتيجة 40 × 1 ÷ 2 أي 20. الحساب النسبي يغيّر المنهج. وثّق التحفظ واختبر أوصاف الدرجات قبل المنافسة التالية.

@@ -53,6 +53,24 @@ def audit(browser,origin):
      p.set_viewport_size({'width':w,'height':870})
      assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),(key,w)
     p.set_viewport_size({'width':390 if ar else 1440,'height':900})
+    if key=='plan' and not offline:
+     # Sizing to tablet then desktop can leave a sliver of the first row under
+     # the sticky header. Reproduce this offset and check the focused target
+     # at its edges, not just its centre. The plan must survive the focus move.
+     nav=loc('.sx-nav a')
+     assert nav.count()==6
+     target=loc('.sx-nav a[href$="templates/"]')
+     nav.nth(2).focus()
+     p.evaluate("scrollTo({top:48,behavior:'instant'})")
+     if browser.browser_type.name=='webkit':target.focus()
+     else:p.keyboard.press('Shift+Tab')
+     expect(target).to_be_focused()
+     p.wait_for_function("""()=>{const e=document.activeElement,r=e.getBoundingClientRect();
+        return [r.top+2,r.top+r.height/2,r.bottom-2].every(y=>
+           e.contains(document.elementFromPoint(r.left+r.width/2,y)))&&r.width>=24&&r.height>=24}""")
+     assert txt('#ux-count')=='2' and loc('#ux-short input[type=text]').first.input_value()=='PrivateRow Lead'
+     p.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+     p.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))")
     if args.axe:
      if not p.evaluate('!!window.axe'):p.evaluate(args.axe.read_text(encoding='utf8'))
      issues=p.evaluate("""async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes.length,v.nodes[0].target,v.nodes[0].failureSummary.slice(0,175)])""")

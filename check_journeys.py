@@ -73,36 +73,33 @@ def check(browser, origin, ar, mobile):
                    'learn/#lifecycle', 'roadmap/', 'roadmap/#careers', 'insights/', 'library/',
                    'dictionary/', 'books/', 'insights/#posters', 'journal/', 'desk/#saudi',
                    'about/', 'services/consulting/', 'services/training/', 'cases/', 'services/']
-    links = loc("#nav details a").evaluate_all("nodes=>nodes.map(a=>a.getAttribute('href'))")
-    assert len(legacy_menu)==27
-    assert sorted(links)==sorted(root+dest for dest in legacy_menu+['brief/','allocation/','verify/','wording/','lines/','dashboard/','excellence/','sourcing-studio/']),links
-    expect(loc("#nav details a")).to_have_count(35)
+    groups = [
+        ('17-stage journey','رحلة من 17 مرحلة','procurement-journey templates procurement-decisions procurement-agent dashboard procurement-maturity'),
+        ('Analysis toolkit','أدوات التحليل','toolkit adviser sourcing-studio compare decision sourcing-studio/rfp ai explore'),
+        ('Excellence library','مكتبة التميّز','excellence procurement-principles research compare-software field-guide fieldnotes academy library'),
+        ('Executive CV','السيرة التنفيذية','about portfolio services/consulting services/training cases services')]
+    expect(loc('#nav details')).to_have_count(4)
     open_nav()
-    for index,group in enumerate([
-            [('decision/','Compare two offers','قارن عرضين'),
-             ('lines/','Compare multiple items','قارن عروضًا متعددة البنود'),
-             ('allocation/','Split one item across suppliers','وزّع كمية صنف بين المورّدين')],
-            [('wording/','Compare bilingual clauses','قارن بندًا باللغتين'),
-             ('practice/#clauses','Practise on a sample clause','تدرّب على بند تجريبي')]]):
+    for index,(en,arabic,paths) in enumerate(groups):
         details=loc('#nav details').nth(index)
         details.locator('summary').press('Enter')
-        for dest,en,arabic in group:
-            link=details.locator(f'a[href="{root}{dest}"]')
-            expect(link).to_have_count(1)
+        links = details.locator('a')
+        assert links.evaluate_all("arr=>arr.map(a=>a.getAttribute('href'))")==[root+s+'/' for s in paths.split()]
+        expect(links.first).to_have_accessible_name(arabic if ar else en)
+        for link in links.all():
             expect(link).to_be_visible()
-            expect(link).to_have_accessible_name(arabic if ar else en)
+            assert link.inner_text().strip()
         details.locator('summary').press('Enter')
     if loc("header .menu").is_visible() and loc("#nav").is_visible():
         loc("header .menu").click()
-    expect(loc(".launch13 a").first).to_have_attribute("href", root+"decision/")
-    loc(".pilot9 a").click()
-    # Wait for the animated anchor transition to settle before selecting a quantity.
-    page.wait_for_function("""() => {
-      const top = document.querySelector('#compare').getBoundingClientRect().top;
-      const stable = Math.abs(window.lastCompareTop - top) < 0.1;
-      window.lastCompareTop = top;
-      return top < innerHeight * 0.45 && stable;
-    }""")
+    expect(loc("#ds-begin")).to_have_attribute("href", root+"procurement-journey/")
+    expect(loc("#ds-edit")).to_have_js_property("href", base+"compare/#example-200")
+    expect(loc("#quick-start a").first).to_have_attribute("href", root+"templates/")
+    expect(loc('#risk-radar, #exposure, .ds-radar')).to_have_count(0)
+    # Open the compact comparison first. The detailed example must follow the same units.
+    loc('#quick-cost [data-units="300"]').click()
+    loc('.ds-advanced > summary').click()
+    expect(loc("#quantity")).to_have_value("300")
     loc('[data-q="400"]').click()
     expect(loc("#quantity")).to_have_value("400")
     loc("#continue-example").click()
@@ -111,12 +108,13 @@ def check(browser, origin, ar, mobile):
     assert loc("#ssd-units").input_value().translate(digits) == "400"
     assert "300" in loc("#ssd-live").inner_text().translate(digits)
     expect(loc("#ssd-export")).to_be_enabled()
-    loc("header .language").click()
+    loc("header .w-lang > summary").click()
+    loc("header .language:visible").click()
     expect(loc("html")).to_have_attribute("lang", "en" if ar else "ar")
     assert loc("#ssd-units").input_value().translate(digits) == "400"
     page.goto(base)
     open_nav()
-    loc("#nav summary").first.click()
+    loc("#nav summary").nth(1).click()
     loc('#nav a[href="'+root+'decision/"]').click()
     expect(page).to_have_url(base+"decision/")
     expect(loc('#footer-nav6 a[href="'+root+'decision/"]')).to_have_count(1)
@@ -138,9 +136,28 @@ def check(browser, origin, ar, mobile):
     page.keyboard.press("Escape")
     expect(loc("#finder5")).to_be_hidden()
     open_nav()
-    loc("#nav summary").nth(2).click()
-    loc('#nav a[href="'+root+'hub/#guide"]').click()
-    expect(page).to_have_url(base+"hub/#guide")
+    loc("#nav summary").nth(1).click()
+    loc('#nav a[href="'+root+'explore/"]').click()
+    expect(page).to_have_url(base+"explore/")
+    # The expanded directory still works after a filter with no matches.
+    directory = loc('#w-filter')
+    directory.fill('xyzzyzx')
+    expect(loc('.w-groups li:visible')).to_have_count(0)
+    directory.press('Escape')
+    expect(directory).to_have_value('')
+    for details in loc('.w-groups details').all():
+        if details.get_attribute('open') is None:
+            details.locator('summary').press('Enter')
+    expect(loc('.w-groups li:visible')).to_have_count(98)
+    expect(loc('main a:visible')).to_have_count(99)
+    # Secondary routes moved from the header into the browsable directory.
+    for path in legacy_menu+['brief/','allocation/','verify/','wording/','lines/','dashboard/','excellence/','sourcing-studio/']:
+        slug=path.split('#')[0]
+        old=loc('main a[href="'+root+slug+'"]')
+        expect(old).to_have_count(1)
+        expect(old).to_be_visible()
+    loc('main a[href="'+root+'hub/"]').click()
+    expect(page).to_have_url(base+'hub/')
     loc("#guide-role").select_option(index=1)
     loc("#guide-query").fill(("هل نجدد العقد؟ " if ar else "Should we renew the contract? ")+marker)
     loc("#guide-query").press("Enter")
@@ -152,35 +169,31 @@ def check(browser, origin, ar, mobile):
     expect(loc("#guide-help")).to_be_visible()
     page.goto(base)
     # Confirm that both the immediate hero and the deferred illustrations work under CSP.
-    hero=loc('#harbor .sf-stage')
-    expect(hero).to_be_visible()
+    expect(loc("#harbor .ds-reel")).to_be_visible()
     expect(loc("header .brand")).to_be_visible()
     expect(loc("#quick-start a")).to_have_count(4)
-    image=loc('#harbor picture img')
-    assert image.evaluate("img=>img.complete && img.naturalWidth>0")
-    assert image.evaluate("img=>img.currentSrc").endswith('/assets/vessel-sm.webp' if mobile else '/assets/vessel.webp')
-    assert loc('#quick-start a').evaluate_all('a=>a.map(e=>e.getAttribute("href"))')==[root+path+'/' for path in ('brief','dashboard','excellence','toolkit')]
-    for k in ('allocation','templates'):
-        expect(loc('#tools a[href="'+root+k+'/"]')).to_have_count(1)
-    loc("[data-harbor-glass]").scroll_into_view_if_needed()
-    expect(loc("[data-harbor-glass] canvas.glass10")).to_have_count(1)
-    loc("#academy .wrap > figure").scroll_into_view_if_needed()
-    if mobile:
-        expect(loc("#academy .voyage10")).to_have_count(0)
-    else:
-        expect(loc("#academy .voyage10")).to_have_count(1)
-    for lesson_image in loc('#academy figure img').all():
-        expect(lesson_image).to_have_js_property('complete',True)
-        assert lesson_image.evaluate('e=>e.naturalWidth>0')
-    targets=loc('#academy figure img').evaluate_all('a=>a.map(e=>e.currentSrc)')
-    assert targets and set(targets)=={image.evaluate('e=>e.currentSrc')},targets
-    loc(".bookcase10").scroll_into_view_if_needed()
-    expect(loc(".turn10 button")).to_have_count(2)
-    loc(".turn10 button").last.click()
-    expect(loc(".bookcase10 .spine7").nth(1)).to_have_attribute("data-layer", "0")
+    assert loc('#quick-start a').evaluate_all('arr=>arr.map(e=>e.getAttribute("href"))')==[root+path+'/' for path in ('templates','dashboard','excellence','toolkit')]
+    frames=loc('#harbor .ds-photo')
+    expect(frames).to_have_count(3)
+    for i,name in enumerate(('voyage','assembly','sunrise')):
+        button=loc('#harbor [data-scene]').nth(i)
+        button.click()
+        expect(button).to_have_attribute("aria-pressed","true")
+        frame=frames.nth(i)
+        page.wait_for_function('(i)=>{const e=document.querySelectorAll("#harbor .ds-photo")[i];return e.complete && e.naturalWidth>0}',arg=i)
+        src=frame.evaluate('img=>img.currentSrc')
+        assert '/assets/v/'+name+'-' in src and src.endswith('.webp'), src
+    expect(loc('main a[href="'+root+'practice/#clauses"]')).to_have_count(1)
+    loc('#gx-check > summary').click()
+    expect(loc('.gx-result a')).to_have_attribute('href',root+'procurement-journey/#mobilise')
     private()
+    loc('main a[href="'+root+'contact/?topic=leadership"]').click()
+    expect(loc("#subject")).to_have_value("leadership")
     page.goto(base)
-    loc(".launch13 a").last.click()
+    open_nav()
+    loc('#nav summary').nth(3).click()
+    loc('#nav a[href="'+root+'services/consulting/"]').click()
+    loc('main a[href="'+root+'contact/?topic=consulting"]').first.click()
     expect(loc("#subject")).to_have_value("consulting")
     loc("#fullname").fill("اختبار تجريبي" if ar else "Synthetic test")
     loc("#email").fill("invalid")

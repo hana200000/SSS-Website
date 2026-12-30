@@ -1,0 +1,46 @@
+/* The same five numbers appear in the journey and in the printable casebook. */
+.ct-flow{--ct-line:#b3d4cf;--ct-ink:#0b3046;--ct-link:#00655d;color:var(--ct-ink);text-align:start;background:#fff;overflow-wrap:anywhere}
+.ct-flow ol,.ct-flow ol>li{margin:0;padding:0;list-style:none}
+.ct-flow ol{display:block}
+.ct-flow ol>li{position:relative;border-block-start:1px solid #d2e3df}
+.ct-flow .ct-amount,.ct-flow .ct-show,.ct-flow .ct-icon{color:var(--ct-link)}
+.ct-flow .ct-amount{display:grid;gap:.22em;min-width:0}
+.ct-flow .ct-amount bdi{font:inherit;font-size:1.35em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;justify-self:start}
+.ct-flow .ct-amount strong{font-size:.95em;line-height:1.35;font-weight:700}
+.ct-flow ol>li>a{position:relative;color:var(--ct-ink);display:grid;align-items:center;grid-template-columns:2.7em minmax(9em,.75fr) minmax(0,2.2fr) max-content;column-gap:1.12em;text-decoration:none;padding:.85em .5em;font-size:1em;line-height:1.45}
+.ct-flow .ct-reason{font-weight:400;line-height:1.48}
+.ct-flow .ct-reason:lang(ar){line-height:1.78}
+.ct-flow .ct-show{display:flex;gap:.33em;align-items:center;font-weight:700}
+.ct-flow .ct-show bdi{font-size:.88em;line-height:1.33}
+.ct-flow .ct-show svg{width:1.15em;height:1.15em}
+.ct-flow .ct-show:lang(ar) svg{transform:scaleX(-1)}
+.ct-flow .ct-icon{background:#e1f6ed;display:grid;place-items:center;border:1px solid #8fbdb1;border-radius:50%;width:2.7em;height:2.7em;z-index:1}
+.ct-flow .ct-icon svg{height:1.45em;width:1.45em}
+.ct-flow li:not(:last-child)>a:before{content:"";position:absolute;top:50%;inset-inline-start:1.85em;height:calc(100% + 2px);border-inline-start:2px solid #81b4aa}
+.ct-flow li:last-child :is(.ct-amount,.ct-icon){color:#85400d}
+.ct-flow li:last-child .ct-icon{background:#fff3d9;border-color:#d5ac73}
+.ct-flow a:is(:hover,:focus-visible){background:#eef9f5}
+.ct-flow a:is(:hover,:focus-visible) .ct-amount bdi{text-decoration:underline;text-underline-offset:.13em}
+.ct-flow a:focus-visible{z-index:2;outline:3px solid #235aba;outline-offset:1px}
+.ct-flow>p{font-size:.94em;line-height:1.6;color:#3f5d67;margin:.35em 0 1.05em}
+.ct-flow>p:lang(ar){line-height:1.8}
+@media screen and (max-width:45em){
+.ct-flow ol>li>a{grid-template-columns:2.25em minmax(0,1fr) auto;gap:.54em .68em;padding:.89em 0;align-items:start}
+.ct-flow .ct-reason{grid-column:2/-1}
+.ct-flow .ct-show{grid-column:3;grid-row:1}
+.ct-flow .ct-icon{width:2.25em;height:2.25em}
+.ct-flow li:not(:last-child)>a:before{top:1.9em;inset-inline-start:1.08em}
+}
+@media screen and (max-width:21em){
+.ct-flow ol>li>a{grid-template-columns:1.8em minmax(0,1fr);gap:.48em .67em}
+.ct-flow .ct-show{grid-column:2;grid-row:auto}
+.ct-flow .ct-icon{width:1.8em;height:1.8em}
+.ct-flow .ct-icon svg{width:1.15em;height:1.15em}
+.ct-flow li:not(:last-child)>a:before{inset-inline-start:.87em}
+}
+@media(prefers-reduced-motion:no-preference){
+.ct-flow a{transition:background-color .16s ease}
+.ct-flow .ct-icon{transition:transform .22s ease}
+.ct-flow a:is(:hover,:focus-visible) .ct-icon{transform:scale(1.08)}
+}
+@media(forced-colors:active){.ct-flow .ct-icon{background:Canvas}.ct-flow a{border-block-end:1px solid LinkText}}

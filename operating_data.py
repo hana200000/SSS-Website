@@ -189,7 +189,7 @@ A controlled issue copy fixes the bid form, draft terms, deadlines and scoring m
 Fix pass conditions, weights, evidence rules, tie handling and approval authority before seeing prices. Test arithmetic with dummy bids.|ثبّت شروط الاجتياز والأوزان وقواعد الإثبات والتعادل وصلاحيات الاعتماد قبل الاطلاع على الأسعار. اختبر الحساب بعروض تجريبية.
 Block release if the schedule differs across documents or the weights fail to reconcile. Return to the pack owner.|امنع الطرح إذا اختلف الجدول بين الوثائق أو لم تتطابق الأوزان. أعدها لمسؤول الوثائق.
 Pack quality = tenders released without buyer corrections ÷ tenders released.|جودة الوثائق = المنافسات المطروحة دون تصحيحات من المشتري ÷ المنافسات المطروحة.
-Request separate prices for planned visits, call-outs and parts. Apply the same usage scenario to each bid.|اطلب أسعارًا منفصلة للزيارات الدورية والطارئة والقطع. طبّق سيناريو الاستخدام نفسه على جميع العروض.
+Request separate rates for visits and emergency calls. Use the same capped parts allowance for every bidder.|اطلب أسعارًا منفصلة للزيارات الدورية والاستدعاءات الطارئة وخصّص للقطع السقف نفسه لجميع المتنافسين.
 Reconcile instructions, specifications, pricing schedule and draft contract.|طابق التعليمات والمواصفات وجدول الأسعار ومسوّدة العقد.
 Test the scoring method, mandatory failures and tie cases independently.|اختبر طريقة التقييم وحالات الإخفاق الإلزامي والتعادل باستقلالية.
 Obtain release authority and lock the approved document versions.|احصل على صلاحية الطرح وثبّت إصدارات الوثائق المعتمدة.
@@ -269,7 +269,7 @@ Signed versions, securities and an obligations register pass to the contract own
 Verify signing authority on both sides, order of precedence, data obligations, change control and termination terms. Release work only under valid authority.|تحقّق من صلاحيات التوقيع للطرفين وأولوية الوثائق والتزامات البيانات وضبط التغيير والإنهاء. لا يُسمح بالعمل إلا بموجب صلاحية سارية.
 Escalate a material departure from the award or conflicting language versions for legal and commercial review before signature.|أحِل أي انحراف جوهري عن الترسية أو اختلاف بين نسختي اللغة إلى المراجعة القانونية والتجارية قبل التوقيع.
 Obligation coverage = dated obligations assigned an owner ÷ dated obligations identified.|تغطية الالتزامات = الالتزامات المؤرخة المسندة لمسؤول ÷ الالتزامات المؤرخة المحصورة.
-The Arabic response clause starts at fault logging. The other version starts at dispatch. Reconcile both clocks before signature.|تبدأ الاستجابة في النص العربي من تسجيل البلاغ وفي النسخة الأخرى من توجيه الفريق. وحّد نقطة البداية قبل التوقيع.
+The English signing draft now starts the clock at dispatch. Compare it with the Arabic text and the issued scope. Both signed versions must use fault logging.|تبدأ المهلة في مسودة التوقيع الإنجليزية من تحرّك الفريق. قارنها بالنص العربي والنطاق المطروح. يجب أن تبدأ المهلة في النسختين الموقّعتين من تسجيل العطل.
 Reconcile price, scope, service levels and schedules against the approved offer.|طابق السعر والنطاق ومستويات الخدمة والملاحق مع العرض المعتمد.
 Review deviations, liabilities, protections, language priority and exit rights.|راجع الانحرافات والمسؤوليات والضمانات وأولوية اللغة وحقوق الخروج.
 Obtain signatures, register obligations and assign renewal reminders.|استكمل التوقيعات وسجّل الالتزامات وحدّد مسؤول تذكيرات التجديد.
@@ -289,7 +289,7 @@ The supplier record passes independent review and the mobilisation checklist has
 Use independent verification for bank details and controlled changes. Limit access by role and expiry date.|تحقّق من البيانات البنكية والتغييرات بشكل مستقل وقيّد الصلاحيات حسب الدور وتاريخ الانتهاء.
 If payment details change by email, hold the update. Use a separately verified contact channel and a second reviewer.|إذا ورد تغيير لبيانات الدفع عبر البريد فعلّق التحديث. استخدم قناة تحقق مستقلة ومراجعًا ثانيًا.
 Readiness = completed mandatory mobilisation checks ÷ required checks.|الجاهزية = فحوص التجهيز الإلزامية المكتملة ÷ الفحوص المطلوبة.
-The depot is ready but only two sites have issued access badges. Confirm an authorised alternative for the third site.|المستودع جاهز لكن موقعين فقط أصدرا تصاريح الدخول. تحقّق من بديل مخوّل للموقع الثالث.
+The original roster R3 passes both dispatch tests. Only A and B have badges. At C, test the second escort and record the result before releasing work.|اجتاز الجدول الأصلي R3 اختباري الإرسال. التصاريح متاحة في أ وب فقط. اختبر المرافق البديل في ج ووثّق النتيجة قبل بدء العمل.
 Check duplicate supplier records and independently validate setup and bank changes.|افحص تكرار سجلات المورّدين وتحقّق باستقلالية من التسجيل وتغييرات الحساب.
 Assign contacts, access limits, induction, safety and recovery actions.|حدّد جهات الاتصال وحدود الدخول والتعريف بالموقع والسلامة وإجراءات التعافي.
 Test the start-up plan and record any unresolved readiness issues.|اختبر خطة البدء ووثّق مسائل الجاهزية العالقة.
@@ -369,7 +369,7 @@ An agreed scorecard records disputes, corrective owners and a retest date.|بط�
 Use agreed definitions, denominators, reporting windows and remedies. Show missing observations separately and allow factual correction.|استخدم التعريفات والمقامات وفترات القياس والمعالجات المتفق عليها. أظهر البيانات المفقودة منفصلة وأتح تصحيح الوقائع.
 Escalate a critical failure even when averages pass. Trigger the incident plan immediately where required.|صعّد الإخفاق الحرج ولو حققت المتوسطات الهدف. فعّل خطة الحوادث فورًا عند لزومها.
 OTIF = orders on time and in full ÷ assessed orders. Report unassessed orders alongside.|التسليم الكامل في الموعد = الأوامر المكتملة في موعدها ÷ الأوامر المقيّمة. أظهر غير المقيّم بجانبها.
-A strong monthly average hides a missed emergency call. Examine the incident separately and retest the backup rota.|يُخفي متوسط شهري مرتفع بلاغ طوارئ فائتًا. راجع الحادث منفردًا واختبر جدول المناوبة البديل.
+One of six arrivals was late. Investigate that call. Keep roster R3 active until the new proposal R4 passes a night drill and receives approval.|تأخّر الحضور في بلاغ واحد من ستة. حقّق فيه واستمر بالجدول R3 حتى يجتاز البديل المقترح R4 اختبارًا ليليًا ويحصل على الموافقة.
 Reconcile service logs, agreed exclusions, complaints and invoice credits.|طابق سجلات الخدمة والاستثناءات المتفق عليها والشكاوى والإشعارات الدائنة.
 Ask the supplier for cause, containment, corrective action and a proof date.|اطلب من المورّد السبب والاحتواء والتصحيح وموعد تقديم الإثبات.
 Agree action owners, follow-up cadence and escalation for repeat misses.|اتفق على المسؤولين ودورية المتابعة وتصعيد تكرار الإخفاق.
@@ -409,7 +409,7 @@ A decision and transition plan are recorded. Track residual warranties, final ba
 Verify options and notice dates. Reconcile final payment, asset ownership, data return or destruction, access withdrawal and retention duties.|تحقّق من الخيارات ومواعيد الإشعار. طابق الدفعة النهائية وملكية الأصول وإرجاع البيانات أو إتلافها وسحب الصلاحيات والتزامات الحفظ.
 Escalate an approaching notice deadline, a handover gap or unresolved liability now. A renewal is a new decision.|صعّد اقتراب مهلة الإشعار أو فجوة الانتقال أو المسؤولية غير المحسومة فورًا. يتطلب التجديد قرارًا جديدًا.
 Realisation = Finance-validated benefits ÷ approved comparable target. Keep avoidance separate.|نسبة التحقّق = المنافع المعتمدة من المالية ÷ المستهدف المقارن المعتمد. افصل تجنّب التكاليف.
-The third site still lacks emergency cover. Price the handover period and compare the option against a new competition before notice is due.|لا يزال الموقع الثالث بلا تغطية طارئة. سعّر فترة الانتقال وقارن خيار التمديد بمنافسة جديدة قبل استحقاق الإشعار.
+The proposed night roster R4 is still untested at C. Retain proven cover. Price the transition and compare renewal with a new competition before notice is due.|لم يُختبر جدول المناوبة المقترح R4 ليلًا في ج. أبقِ التغطية المجرّبة وسعّر الانتقال وقارن التمديد بمنافسة جديدة قبل مهلة الإشعار.
 Work back from the notice deadline and compare exit, extension and re-tender.|خطّط عكسيًا من مهلة الإشعار وقارن الخروج والتمديد وإعادة الطرح.
 Reconcile benefits, remaining liabilities, credits and unresolved claims.|طابق المنافع والالتزامات المتبقية والأرصدة الدائنة والمطالبات المفتوحة.
 Approve the path and record handover, access removal, archive and lessons for the next plan.|اعتمد المسار ووثّق التسليم وسحب الصلاحيات والأرشفة والدروس للخطة المقبلة.

@@ -113,7 +113,7 @@ def run(browser,origin):
             fill(prior='10',stated=marker)
             e('check').press('Enter');expect(e('review-title')).to_be_focused()
             assert not p.evaluate('v=>JSON.stringify([localStorage,sessionStorage,location.href,history.state]).includes(v)',marker)
-            l('header a.language').click()
+            l('header .w-lang > summary').click();l('header a.language').click()
             expect(p).to_have_url(origin+peer+'invoice/')
             expect(e('stated')).to_have_value(marker)
             expect(e('duplicate')).to_have_value('unknown')

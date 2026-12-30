@@ -1,7 +1,6 @@
 /* Shared, self-hosted type and navigation. The original article and tool CSS stays scoped. */
-@font-face{font-family:WorldTitle;font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/Fraunces_400Regular.woff2) format('woff2')}
-:root{--wi:#092d40;--wg:#006754;--ws:#eaf5f1;--wl:#c4f691;--wb:#d3e4df;--wf:WorldText,WorldAr,system-ui,sans-serif;--wt:WorldTitle,Georgia,WorldAr,serif;--ww:min(88vw,80rem)}
-:root[dir=rtl]{--wf:WorldAr,WorldText,Arial,sans-serif;--wt:WorldAr,Arial,sans-serif}
+:root{--wi:#092d40;--wg:#006754;--ws:#eaf5f1;--wl:#c4f691;--wb:#d3e4df;--wf:DM,NA,system-ui,sans-serif;--wt:Fraunces,Georgia,NA,serif;--ww:min(88vw,80rem)}
+:root[dir=rtl]{--wf:NA,DM,Arial,sans-serif;--wt:NA,Arial,sans-serif}
 :root:is([lang=ja],[lang=zh-Hans],[lang=hi]){--wt:var(--wf)}
 .wi{display:inline-block;flex:none;vertical-align:middle;max-width:none}
 [dir=rtl] .wi-arrow{transform:scaleX(-1)}
@@ -125,11 +124,11 @@ body.w-local .w-sea .w-deck h1{font-size:clamp(2.7rem,4.65vw,4.7rem);line-height
 .w-local footer{background:#082e40;padding:3.2rem 0 1rem}
 .w-local footer :is(.w-max,a){color:white}
 .w-local footer h2{font:700 1.55rem/1.5 var(--wf);margin-bottom:.5rem}
-.w-more{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0}
-.w-more>div{border-top:1px solid #6c8e94;padding-top:1rem}
-.w-more svg{color:var(--wl);margin-inline-end:.6rem}
-.w-more a{display:inline-flex;align-items:center;margin-inline-end:1.4rem;min-height:44px}
-.w-more b{display:block;margin:.5rem 0}
+
+
+
+
+
 .w-sign{font-size:.93rem;padding:1.25rem 0;border-top:1px solid #6c8e94}
 .w-sign a{display:inline-block}
 .w-about{max-width:62rem;padding-block-end:4.5rem}
@@ -194,10 +193,10 @@ body.w-local .w-sea .w-deck h1{font-size:clamp(2.7rem,4.65vw,4.7rem);line-height
 .w-dock a>.wi{display:none}
 .w-me .w-max,.w-person{grid-template-columns:1fr 2fr;gap:1.45rem;padding-block:2.55rem;align-items:start}
 .w-me figure img,.w-person figure img{height:auto}
-.w-more{grid-template-columns:1fr}
-.w-more>div{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.w-more b{flex:1 1 10rem}
-.w-more a,.w-more svg{margin:0}
+
+
+
+
 }
 @media(max-width:43em){
 .w-deck{align-items:flex-end;min-height:auto;padding:clamp(8.2rem,38vw,14rem) 0 2.15rem}
@@ -234,7 +233,7 @@ body .w-max :is(a.w-cta,a.w-outline){padding:.76rem .78rem;gap:.38rem;min-height
 .w-learn{padding-block:2.4rem}
 .w-local header nav a{font-size:.88rem}
 }
-@media(max-width:24em){.w-sea .w-actions a,body[data-page=""] .w-sea .w-actions a{flex:1 1 100%}.w-deck{padding-top:7.5rem}.w-dock small{display:none}.w-sea:before{background:linear-gradient(0deg,#052231 54%,#052231dd 72%,transparent 95%)}.w-more>div{gap:.5rem}.w-local header nav{gap:.55rem}}
+@media(max-width:24em){.w-sea .w-actions a,body[data-page=""] .w-sea .w-actions a{flex:1 1 100%}.w-deck{padding-top:7.5rem}.w-dock small{display:none}.w-sea:before{background:linear-gradient(0deg,#052231 54%,#052231dd 72%,transparent 95%)}.w-local header nav{gap:.55rem}}
 @media(prefers-reduced-motion:no-preference){
 .w-cta,.w-outline,.w-lift,.w-turn,.w-lang summary .wi-down,.w-cards .w-scene,.w-dock .w-art{transition:transform .26s ease,background-color .2s ease}
 .w-sea .w-ping{transform-box:fill-box;transform-origin:center;animation:w-pulse 1.5s ease-out 2}
@@ -305,11 +304,11 @@ body .w-max :is(a.w-cta,a.w-outline){padding:.76rem .78rem;gap:.38rem;min-height
 
 
 /* Headers keep a visible language control as the user's preferred type increases. */
-.w-local .w-brand,.w-local header nav,.w-local .w-more>div,.w-local .w-more b,.w-local .w-localcards>*{min-width:0;overflow-wrap:anywhere}
+.w-local .w-brand,.w-local header nav,.w-local .w-localcards>*{min-width:0;overflow-wrap:anywhere}
 .w-local .w-brand img{max-width:100%;width:clamp(7rem,13vw,11rem)}
 .w-local header nav{flex-wrap:wrap}
-.w-local .w-more{grid-template-columns:repeat(3,minmax(0,1fr))}
-.w-local .w-more>div{flex-wrap:wrap}
+
+
 .w-local .w-lang>div a{overflow-wrap:anywhere}
 .ds-evidence{display:flex;gap:.75rem 1.3rem;flex-wrap:wrap;padding:1rem 0;font-weight:700}
 .ds-evidence a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;color:var(--wg);text-underline-offset:.25em}
@@ -327,13 +326,9 @@ body .w-max :is(a.w-cta,a.w-outline){padding:.76rem .78rem;gap:.38rem;min-height
 .ss-key li:nth-child(3):before{background:transparent;border:1.5px solid #126253}
 .w-case:nth-of-type(2) .ss-key li:nth-child(3):before{background:#0b4360}
 .w-case:not(:first-of-type) .ss-key li:before{border-radius:2px}
-.w-case:nth-of-type(2) .ss-key{counter-reset:key}
-.w-case:nth-of-type(2) .ss-key li:after{margin-inline-start:auto;direction:ltr}
-.w-case:nth-of-type(2) .ss-key li:first-child:after{content:"9,000"}
-.w-case:nth-of-type(2) .ss-key li:nth-child(2):after{content:"−3,000"}
-.w-case:nth-of-type(2) .ss-key li:last-child:after{content:"6,000"}
-@media(max-width:62em){.w-local header>.w-max{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem}.w-local header nav{grid-column:1/-1;grid-row:2;gap:.4rem .8rem;justify-content:space-between}.w-local header nav a{overflow-wrap:anywhere}.w-local .w-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:42em){.w-local .w-more{grid-template-columns:minmax(0,1fr)}.w-local .w-lang summary .wi-down{display:none}.w-local header>.w-max{gap:.25rem}.w-local .w-brand img{width:min(42vw,9.5rem)}.w-local .w-lang summary{gap:.25rem;padding:.15rem;min-width:44px}.w-local header nav{gap:.125rem .55rem}.w-local header nav a{min-width:0;max-width:100%}.w-local .w-more>div{grid-template-columns:auto minmax(0,1fr);overflow-wrap:anywhere}.w-local .w-more>div a{max-width:100%}.ss-key{font-size:.9rem}}
+.ss-key li>.ss-amount{margin-inline-start:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:62em){.w-local header>.w-max{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem}.w-local header nav{grid-column:1/-1;grid-row:2;gap:.4rem .8rem;justify-content:space-between}.w-local header nav a{overflow-wrap:anywhere}}
+@media(max-width:42em){.w-local .w-lang summary .wi-down{display:none}.w-local header>.w-max{gap:.25rem}.w-local .w-brand img{width:min(42vw,9.5rem)}.w-local .w-lang summary{gap:.25rem;padding:.15rem;min-width:44px}.w-local header nav{gap:.125rem .55rem}.w-local header nav a{min-width:0;max-width:100%}.ss-key{font-size:.9rem}}
 
 
 .w-local .w-person>*,.w-local .w-person figure>*,.w-local .w-about dl>div,.w-tip>span{min-width:0;overflow-wrap:anywhere}
@@ -400,4 +395,27 @@ body .w-max :is(a.w-cta,a.w-outline){padding:.76rem .78rem;gap:.38rem;min-height
 @media(prefers-reduced-motion:no-preference){
  #main .op-ways a i{transition:transform .25s ease}
  #main .op-ways a:is(:hover,:focus-visible) i{transform:rotate(-9deg) scale(1.06)}
+}
+/* No implied selection in the purchase menu. */
+html body #nav details.drop6:first-of-type>div>a:last-child:not([aria-current]):not(:is(:hover,:focus)){background:transparent;color:inherit}
+html body #nav details.drop6:first-of-type>div>a:last-child{border-block-start:0}
+html body #nav details.drop6:nth-of-type(2)>div>a[href$="/explore/"]{background:#e8f5ef;color:#005e54;border-block-start:1px solid #d0e5e0}
+html body #nav details.drop6:nth-of-type(2)>div>a[href$="/explore/"]:hover{background:#d3f0e6}
+html body #nav details.drop6>div>a[aria-current="page"]{color:#005e53;background:#e4f5ee;box-shadow:inset 3px 0 #007461}
+html[dir=rtl] body #nav details.drop6>div>a[aria-current="page"]{box-shadow:inset -3px 0 #007461}
+
+/* Longer bilingual labels must fit the native disclosure before enhancement.
+   A single column gives each word enough space at twice the usual text size. */
+@media screen and (max-width:66em){
+ html:not(.nav-ready) body > header > .navrow{width:calc(100% - 24px);padding-inline:0}
+}
+@container sphere-native (width < 24rem) {
+ html:not(.nav-ready) body > header > .navrow #nav{grid-template-columns:minmax(0,1fr)}
+ html:not(.nav-ready) body > header #nav .drop6>summary{min-height:max(44px,2.1rem);padding-inline:.35rem}
+ html:not(.nav-ready) body > header #nav .drop6 a{padding-inline:.42rem;gap:.43rem}
+}
+@container sphere-native (width < 11rem) {
+ html:not(.nav-ready) body > header #nav .drop6>a .wi,html:not(.nav-ready) body > header #nav .drop6>div>a .wi{display:none}
+ html:not(.nav-ready) body > header #nav .drop6>summary{padding-inline:0;gap:4px}
+ html:not(.nav-ready) body > header #nav .drop6 a{padding-inline:.1rem}
 }

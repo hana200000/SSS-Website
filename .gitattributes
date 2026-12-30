@@ -8,3 +8,29 @@
 /cards/index.json text eol=lf
 /cards/*.jpg binary
 /vendor-marks/*.svg -text
+/worksheet-checks.txt text eol=lf
+/workshop-prompts.txt text eol=lf
+/sheet-challenges.txt text eol=lf
+/practice-cases.txt text eol=lf
+/agent-decisions.txt text eol=lf
+/records-purchase.txt text eol=lf
+/records-supply.txt text eol=lf
+/downloads/manifest.json text eol=lf
+/downloads/sheets/layout.json text eol=lf
+/agent-scenes.txt text eol=lf
+/agent-visuals.txt text eol=lf
+/story-media/*.vtt text eol=lf
+/desk-files/index.json text eol=lf
+/downloads/issue/index.json text eol=lf
+/issue-files/*.json text eol=lf
+/record-files/*.docx binary
+/record-files/*.png binary
+/desk-files/*/*.docx binary
+/downloads/issue/*.docx binary
+/downloads/sheets/*.xlsx binary
+/document-previews/*.webp binary
+/issue-files/*.docx binary
+/issue-files/*.xlsx binary
+/story-media/*.mp4 binary
+/story-media/*.webm binary
+/story-media/*.webp binary

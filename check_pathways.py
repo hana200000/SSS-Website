@@ -26,12 +26,35 @@ def pathways(browser,origin):
                     p.set_viewport_size({'width':390,'height':844})
                     p.goto(url)
                     links=l('.sf-alternatives a').evaluate_all("e=>e.map(a=>a.getAttribute('href'))")
-                    assert links==[prefix+x[0]+'/' for x in group if x[0]!=slug]
+                    if slug!='templates':assert links==[prefix+x[0]+'/' for x in group if x[0]!=slug]
                     data=json.loads(l('script[type="application/ld+json"]').text_content())['@graph']
                     crumbs=[x for x in data if x.get('@type')=='BreadcrumbList']
                     assert len(crumbs)==1
                     assert [v['item'] for v in crumbs[0]['itemListElement']]==['https://ss-sphere.com'+prefix+path for path in ('','toolkit/',slug+'/')]
                     assert crumbs[0]['itemListElement'][-1]['name']==l('main h1').inner_text().strip()
+                    if slug=='templates':
+                        # All three siblings are now direct links, available without JavaScript.
+                        expected={prefix+x[0]+'/' for x in group if x[0]!=slug}
+                        direct=l('main .rs-links a, main .sx-direct a')
+                        assert expected=={prefix+s+'/' for s in ('brief','workbooks','playbooks')}
+                        assert expected<=set(direct.evaluate_all("els=>els.map(a=>a.getAttribute('href'))"))
+                        for w,z in ([(390,100),(320,200),(768,200),(1280,100)] if js else [(390,None)]):
+                            p.set_viewport_size({'width':w,'height':844})
+                            if z:p.evaluate("z=>document.documentElement.style.fontSize=z+'%'",z)
+                            p.evaluate('document.fonts.ready')
+                            for to in sorted(expected):
+                                el=l('main .rs-links a[href="'+to+'"],main .sx-direct a[href="'+to+'"]').first
+                                expect(el).to_be_visible()
+                                assert el.evaluate("a=>{const r=a.getBoundingClientRect();return r.width>=24&&r.height>=24&&r.x>=-1&&r.right<=innerWidth+1}"),(to,w,z)
+                        if js:
+                            el=l('main .rs-links a[href="'+prefix+'contact/?topic=advisory"]')
+                            disclosure=el.locator('xpath=ancestor::details[1]')
+                            if disclosure.count() and not el.is_visible():disclosure.locator(':scope > summary').press('Enter')
+                            el.press('Enter')
+                            expect(l('#subject')).to_have_value('consulting')
+                            for k in ['message','fullname','email']:expect(l('#'+k)).to_have_value('')
+                        print('checked',prefix+slug,'direct templates and guidance',flush=True)
+                        continue
                     button=l('nav.sf-methods summary')
                     button.press('Enter')
                     expect(l('.sf-alternatives a').first).to_be_visible()

@@ -25,9 +25,21 @@ GRAPH = {
 'hi':'86 बंद रहे|12 फिर खुले|2 में देरी|मूल्य बचत|स्थापना शुल्क|शुद्ध बचत|12 दिन का स्टॉक|8 दिन की कमी',
 'ja':'86 件は完了を維持|12 件は再対応|2 件は遅延|価格差による削減額|初期費用|純削減額|12 日分の在庫|8 日分の不足'
 }
+def integer(lang, n):
+    """Format the four-digit totals in the worked examples before any scripts run."""
+    separator = {'de': '.', 'pt-BR': '.', 'es': '', 'fr': '\u202f', 'ar': '٬'}.get(lang, ',')
+    value = ('−' if n < 0 else '') + f'{abs(n):,}'.replace(',', separator)
+    if lang == 'ar':
+        value = value.translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+    return value
+
 def guide(lang,i):
     parts=GRAPH[lang].split('|')
     values=[parts[:3],parts[3:6],parts[6:]][i]
+    if i == 1:
+        labels = [f'<li>{esc(v)} <span class="ss-amount" dir="ltr">{integer(lang, n)}</span></li>'
+                  for v, n in zip(values, (9000, -3000, 6000))]
+        return '<ul class="ss-key">'+''.join(labels)+'</ul>'
     return '<ul class="ss-key">'+''.join(f'<li>{esc(v)}</li>' for v in values)+'</ul>'
 
 
@@ -62,6 +74,13 @@ def install(stage):
 def harbor(lang,route,svg,person):
     s=COPY[lang].split('|')
     first,second,summary,*labels=EDITION[lang].split('|')
+    if lang in ('en','ar'):
+        ar=lang=='ar'
+        left='رحلة المشتريات' if ar else 'Procurement journey'
+        actions=f'''<a id="ds-begin" href="{route(lang,'procurement-journey')}">{left}{svg("arrow",20)}</a><a id="ds-edit" href="{route(lang,'compare')}">{svg("compare",20)}{esc(s[4])}</a>'''
+    else:
+        actions=f'''<a id="ds-edit" href="{route(lang,'compare')}">{esc(s[4])}{svg("arrow",20)}</a>
+    <a href="{route(lang,'field-guide')}">{svg("book",20)}{esc(s[5])}</a>'''
     frames,buttons=[],[]
     for i,key in enumerate(SCENES):
         src=FILES[key+'-1100.webp']
@@ -75,8 +94,7 @@ def harbor(lang,route,svg,person):
     <div class="w-max ds-layout"><div class="ds-lead">
     <a class="ds-person" rel="author" href="{route(lang,'about')}"><span>{person}</span>{svg("arrow",17)}</a>
     <h1 id="v3-question">{esc(first)} <em>{esc(second)}</em></h1><p>{esc(summary)}</p>
-    <div class="ds-links"><a id="ds-edit" href="{route(lang,'compare')}">{esc(s[4])}{svg("arrow",20)}</a>
-    <a href="{route(lang,'field-guide')}">{svg("book",20)}{esc(s[5])}</a></div></div>
+    <div class="ds-links">{actions}</div></div>
     <div class="ds-reel" role="group" aria-label="{esc(labels[3])}" hidden>
     <button id="ds-play" type="button" aria-label="{esc(s[15])}" data-pause="{esc(s[14])}" data-play="{esc(s[15])}"><svg viewBox="0 0 20 20" aria-hidden="true" width="19" height="19" fill="currentColor"><path id="ds-symbol" d="M5 2L18 10L5 18Z"/></svg></button>
     {''.join(buttons)}</div></div></section>'''
@@ -92,7 +110,7 @@ def sample(lang,route,svg):
     s=COPY[lang].split('|')
     assert len(s)==23
     ar=lang=='ar'
-    local=lambda n:str(n).translate(str.maketrans('0123456789,','٠١٢٣٤٥٦٧٨٩٬')) if ar else str(n)
+    local=lambda n:integer(lang,n)
     a,b=('أ','ب') if ar else ('甲','乙') if lang=='zh-Hans' else ('A','B')
     digits='ريال' if ar else 'SAR'
     picks=''.join(f'<button type="button" data-units="{v}" aria-pressed="{str(v==200).lower()}">{local(v)}</button>' for v in (200,300,400))
@@ -105,7 +123,7 @@ def sample(lang,route,svg):
     <div class="ds-picks" role="group" aria-labelledby="ds-units" hidden><strong id="ds-units">{s[3]}</strong>{picks}</div>
     </div><div class="ds-card">
     <div class="ds-chart"><div class="ds-tag"><span id="ds-stage">{s[8]}</span><span class="ds-charge-label">{s[9]} +{local(900)}</span></div>
-    {row(a,'a',40,'8,900')}{row(b,'b',43,'8,600')}</div>
+    {row(a,'a',40,8900)}{row(b,'b',43,8600)}</div>
     <div class="ds-outcome"><div class="ds-result" role="status" aria-atomic="true" data-labels="{esc('|'.join(s[7:17]))}">{svg('compare',25)}<span>{s[12].format(n=local(300)+' '+digits)}</span></div>
     <a href="{route(lang,'compare')}" id="ds-open">{esc(EDIT_COST[lang])}{svg('arrow',17)}</a></div></div>
     </section>'''

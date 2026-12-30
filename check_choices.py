@@ -70,7 +70,7 @@ def run(browser,origin):
                 expect(loc('#dk-picker')).to_have_value('2')
                 verify(loc('#dk-picker'))
                 loc('#dk-a').fill('29')
-                loc('header a.language').click()
+                loc('header .w-lang > summary').click();loc('header a.language').click()
                 expect(loc('html')).to_have_attribute('lang','en' if prefix=='/ar/' else 'ar')
                 expect(p).to_have_url(origin+('/' if prefix=='/ar/' else '/ar/')+'desk/#otif')
                 expect(loc('#dk-a')).to_have_value('29')

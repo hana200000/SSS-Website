@@ -5,7 +5,7 @@ from hashlib import sha256
 from features import choice, excel
 import executive
 import re
-from delivery import styles, typography_hints
+from delivery import styles, typography_hints, family_names
 
 SCRIPT = re.compile(r'<script (?:defer )?src="/assets/([\w./-]+\.js)"(?: defer)?></script>')
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="/assets/([\w.-]+\.css)"(?: media="print")?>')
@@ -48,6 +48,8 @@ def apply(root):
             # Use the exact local faces and fallback coverage already tested on
             # the homepage. The studio and comparison pages already have them.
             data = styles(data)
+        else:
+            data = family_names(data)
         if b'sphere-header' in data:
             data += b'\n' + menu
         data = RELATIVE_URL.sub(r'url(\1/assets/',data.decode()).encode()

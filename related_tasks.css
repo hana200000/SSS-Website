@@ -1,0 +1,33 @@
+/* Related tasks sit after the working area and keep a single keyboard path. */
+#main nav.rs-links{display:block;clear:both;text-align:start;max-width:80rem;margin-block:2.6rem 2rem;color:#082f42;line-height:1.5;font-size:1rem;border-block:1px solid #c3d9d4}
+#main nav.rs-links>div,#main nav.rs-links details>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:none}
+#main nav.rs-links>div{padding-block:1rem}
+#main nav.rs-links a{display:flex;align-items:center;gap:clamp(.62rem,1.12vw,1rem);padding:.68rem 1.2rem;min-height:48px;background:transparent;border:0;color:#0c3347;text-decoration:none;box-shadow:none;border-radius:0;line-height:inherit;overflow-wrap:anywhere}
+#main nav.rs-links>div a+a{border-inline-start:1px solid #c3d9d4}
+#main nav.rs-links a>span{display:grid;place-items:center;flex:0 0 2.6rem;min-height:2.6rem;background:#deefe9;color:#006356;border-radius:100%;transition:background-color .22s ease}
+#main nav.rs-links a b{font-size:1rem;font-weight:700;color:inherit}
+#main nav.rs-links a>svg{flex-shrink:0;color:#006356;margin-inline-start:auto;transition:translate .2s ease}
+#main nav.rs-links a:hover b,#main nav.rs-links summary:hover{text-decoration:underline;text-underline-offset:.2em}
+#main nav.rs-links summary:focus-visible,#main nav.rs-links a:focus-visible{position:relative;outline:3px solid #146fa0;outline-offset:1px}
+#main nav.rs-links details{border:0;border-top:1px solid #d8e7e3;background:none;box-shadow:none;border-radius:0;padding:0;margin:0}
+#main nav.rs-links summary{min-height:49px;background:transparent;display:flex;justify-content:center;align-items:center;gap:.45rem;color:#075e51;cursor:pointer;font-weight:700;font-size:.95rem;list-style:none}
+#main nav.rs-links summary::-webkit-details-marker{display:none}
+#main nav.rs-links summary::after{content:none}
+#main nav.rs-links summary span{font-weight:400}
+#main nav.rs-links details[open] summary svg{transform:rotate(180deg)}
+#main nav.rs-links details>div a{border-top:1px solid #d8e7e3}
+#main nav.rs-links details a b{font-size:.98rem;font-weight:500}
+#main nav.rs-links a:hover>span{background:#cef4aa}
+[dir=rtl] #main nav.rs-links a>svg{transform:scaleX(-1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #main nav.rs-links a:hover>svg{translate:3px 0}
+ [dir=rtl] #main nav.rs-links a:hover>svg{translate:-3px 0}
+}
+@media(max-width:52rem){
+ #main nav.rs-links{margin-block:1.5rem}
+ #main nav.rs-links>div,#main nav.rs-links details>div{grid-template-columns:1fr;padding-block:0}
+ #main nav.rs-links>div a+a{border-inline-start:0;border-top:1px solid #d8e7e3}
+ #main nav.rs-links a{padding:.75rem .36rem}
+ #main nav.rs-links a>span{min-height:2.25rem;flex-basis:2.25rem}
+}
+@media print{#main nav.rs-links{display:none}}

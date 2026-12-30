@@ -1,0 +1,14 @@
+{
+ "e3-en.xlsx": {
+  "sha256": "fabe49bf10af05a66bc2be16382949ce29503002f728f4829cb80e301c070882",
+  "cells": 310,
+  "formulas": 61,
+  "rules": 22
+ },
+ "e3-ar.xlsx": {
+  "sha256": "062fc2a8c4b094e9b464b388c64fcc53216c4dd8ff26d9c9c0af91d990344d2d",
+  "cells": 310,
+  "formulas": 61,
+  "rules": 22
+ }
+}

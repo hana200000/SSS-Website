@@ -87,7 +87,7 @@ def startup(browser, origin):
             p.route('**/assets/v/sp-*.js', pause)
             url = origin+prefix+slug+'/'
             if slug == 'roadmap':
-                loc('header a.language').click(no_wait_after=True)
+                loc('header .w-lang > summary').click();loc('header a.language').click(no_wait_after=True)
                 p.wait_for_url(url, wait_until='commit')
             else:
                 p.goto(url, wait_until='commit')

@@ -1,0 +1,62 @@
+{
+  "award-ar.docx": {
+    "fields": 40,
+    "input": "733bd90ebaa11b83ea7587022ef800991909dc8e8e23faca295e7d4f1ba10e67",
+    "output": "e557e42c7400710e8b46c093d5ba8f72813d0b1e2fb8de9e96ec79fcfc339486"
+  },
+  "award-en.docx": {
+    "fields": 40,
+    "input": "df3ef85bb8c48ea0066bb00d65f64ec6d9fb561ed6152c9e10104768b0a8037b",
+    "output": "447a1eabfba69d8dd789ce5d5db38c359789854ba2f4c689059f86ffdcf756b0"
+  },
+  "jobs-ar.docx": {
+    "fields": 108,
+    "input": "2d1336254d0e099b02c4657e457fcebe94d3a5abac61007de444a6c2ff0de400",
+    "output": "e35d69979b22ee92751a8f0aaae50e0632aad56f1047f4edd6062a6ed5ce1d45"
+  },
+  "jobs-en.docx": {
+    "fields": 108,
+    "input": "7eb44486b18104bd4df38d890421a56c7cf1f54870da3aa92842a85850fa4cf2",
+    "output": "c15546210d444571ec61cfee13b106ef3ac800ecead50f1b1aa447f633e88347"
+  },
+  "pr-ar.docx": {
+    "fields": 37,
+    "input": "90c21a23bfcdba83660e2dc63eed8b97a95de5ac8e63aea03027b84b814f349d",
+    "output": "79063172b6d71da9419934f5220d6edb759acd7e5485a14eae04f77759e9a235"
+  },
+  "pr-en.docx": {
+    "fields": 37,
+    "input": "de270c36ccfbce594f4e3894541d453edc9f05495bc932c237620049be29d311",
+    "output": "c9b1b1232f3239fda0c44a073c74edd29f98fbbd0149138a45ee586e8f59dbdf"
+  },
+  "rfp-ar.docx": {
+    "fields": 68,
+    "input": "aadd5ebb6e26b72d9e75d6a08bcbbc9ef38ee908990c14655dcfc0e36942af2b",
+    "output": "b0a115c1a749c5c3157df4b225c694d24157906df8d57f7b71cd1bdffe0f6e8e"
+  },
+  "rfp-en.docx": {
+    "fields": 68,
+    "input": "1bd215d82f7fc22d4c4597b28d9ace0f4632f616c2bf29d220e298bc6bd8b009",
+    "output": "1b3b3cfc0704f8b34155002e6f3416c5fffef4a15cefd77ddb035799dc939ca2"
+  },
+  "rfq-ar.docx": {
+    "fields": 35,
+    "input": "382baa78ce0b36542cdbaf5774a9873478b1e0d88e0de421d9f1342833bf183d",
+    "output": "690cd003773c8ae2880823a7e23b76dc07ff20dd6f65484b642cd60ef12d10d7"
+  },
+  "rfq-en.docx": {
+    "fields": 35,
+    "input": "13027adf770f67ce37188f7a0b8abc24b85b1c3f585fa046c4845c025b24d3f0",
+    "output": "c632743bd38cd9b3c0acefd54d282cad42fa213ce6aa2414e1767b71ee4213d4"
+  },
+  "scope-ar.docx": {
+    "fields": 39,
+    "input": "dddc332c7e06f0dd8ef1ee4d13d5311b72b34fa14bb5db80a0a8a01360830a6d",
+    "output": "746bffcad3a9cb057ff1b6c103752e9f98fb615b5559971d3a1aa5ab45eb0ed6"
+  },
+  "scope-en.docx": {
+    "fields": 39,
+    "input": "4c63941a69cf9e631671d14fde051d490e39724e16b9c8257a4a71d6cb575783",
+    "output": "8293910101f3e298c9111afdbcf7b4e2e0c91f6b68a0993d6e5565442d731fee"
+  }
+}

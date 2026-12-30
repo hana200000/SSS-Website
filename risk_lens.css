@@ -1,0 +1,19 @@
+#main #risk-radar{margin:1.8rem 0 2.1rem;padding:clamp(.85rem,2vw,1.55rem);border:1px solid #b3cfcb;border-radius:1rem;scroll-margin-top:130px;background:#f3f9f8;color:#103c47}
+#main #risk-radar h2{margin-top:0}
+#risk-radar .rl-active:not([hidden]){display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:.85rem 1.25rem;margin:1rem 0 .3rem}
+#risk-radar .rl-graph{display:grid;grid-template-columns:1fr minmax(0,1.95fr) 1fr;align-items:center;text-align:center;font-size:.92rem;font-weight:bold;min-width:0}
+#risk-radar .rl-graph svg{width:100%;height:auto;grid-area:2/2}
+[dir=rtl] #risk-radar svg{transform:scaleX(-1)}
+#risk-radar .rl-graph span:nth-child(1){grid-area:1/1/2/-1}
+#risk-radar .rl-graph span:nth-child(2){grid-area:2/3}
+#risk-radar .rl-graph span:nth-child(3){grid-area:3/1/4/-1}
+#risk-radar .rl-graph span:nth-child(4){grid-area:2/1}
+#risk-radar .rl-sliders label,#risk-radar a,#risk-radar button{display:flex;align-items:center;gap:.5rem;font-weight:700}
+#risk-radar a{min-height:44px;text-decoration:underline;text-underline-offset:.22rem}
+#risk-radar .rl-sliders label{justify-content:space-between}
+#risk-radar button{cursor:pointer;color:#005a51;background:white;padding:.5rem .8rem;border-radius:.55rem;min-height:44px;font-size:.95rem;font-family:inherit;border:1px solid #557d80}
+#risk-radar .rl-sliders input{margin:0;padding:0;display:block;height:44px;appearance:auto;width:100%;accent-color:#006854}
+#risk-radar :is(input,button):focus-visible{outline:3px solid #087073;outline-offset:2px}
+#main #risk-radar [role=status]{background:#dcefeb;color:#043f43;font-weight:700;grid-column:1/-1;padding:.8rem 1rem;margin:0;border-radius:.7rem}
+@media(max-width:56em){#risk-radar .rl-active:not([hidden]){grid-template-columns:minmax(0,1fr)}#risk-radar .rl-graph{width:min(100%,360px);justify-self:center}}
+@media(max-width:23em){#risk-radar .rl-graph{font-size:.79rem}}

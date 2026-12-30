@@ -54,12 +54,41 @@ def test(b,o):
             for q,target in cases:
                 loc('#ls-query').fill(q);loc('#ls-query').press('Enter')
                 actual=loc('#ls-list a').first.get_attribute('href')
-                ok=actual==pre+target and loc('#ls-list section').count()<17
+                ok=actual==pre+target and loc('#ls-list section').count()<42
                 queries.append([lang,q,actual,ok])
                 if not ok:errors.append([lang,q,actual,target])
             loc('#ls-query').fill('PrivateCheck <svg onload=x()>')
             loc('#ls-query').press('Enter')
-            assert loc('#ls-list section').count()==17 and loc('#ls-list svg').count()==0
+            assert loc('#ls-list section').count()==42 and loc('#ls-list svg').count()==0
+            # A question in either language must lead to the page in the reader's edition.
+            fixture=Path(__file__).with_name('adviser-questions.json')
+            prompts=json.loads(fixture.read_text(encoding='utf8'))
+            assert len(prompts)==len({k for k,_,_ in prompts})==42
+            expected={pre+k.replace('#','/#')+('' if '#' in k else '/') for k,_,_ in prompts}
+            returned=pg.evaluate("""examples=>{
+              const field=document.querySelector('#ls-query');
+              return examples.map(row=>row.slice(1).map(text=>{
+                field.value=text;
+                field.form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+                return document.querySelector('#ls-list a').getAttribute('href');
+              }));
+            }""",prompts)
+            for (k,_,__),paths in zip(prompts,returned):
+                target=pre+k.replace('#','/#')+('' if '#' in k else '/')
+                assert paths==[target,target],(lang,k,paths)
+            loc('#ls-revise').press('Enter')
+            assert loc('#ls-query').evaluate("a=>a===document.activeElement")
+            buttons=loc('#ls-browse button')
+            assert buttons.count()==6
+            found=set()
+            for btn in buttons.all():
+                btn.press('Enter')
+                assert btn.get_attribute('aria-pressed')=='true'
+                assert loc('#ls-browse [aria-pressed=true]').count()==1
+                sequence=set(loc('#ls-list a').evaluate_all("aa=>aa.map(a=>a.getAttribute('href'))"))
+                assert sequence and not found&sequence
+                found.update(sequence)
+            assert found==expected
             loc('#ls-match button[type=reset]').click()
             assert not loc('#ls-query').input_value()
         elif key:
@@ -71,6 +100,33 @@ def test(b,o):
             with pg.expect_download()as response:loc('#iq-save').click()
             data=Path(response.value.path()).read_text(encoding='utf-8-sig')
             assert all(x in data for x in values),(lang,key,values,data[:220])
+            if key in ('spend-review','supplier-check'):
+                # Saving a file should leave a visible path back to the source action.
+                for control in ('#iq-run','#iq-save'):
+                    assert loc(control).evaluate("""a=>{const r=a.getBoundingClientRect();
+                        return r.width>=44&&r.height>=44&&[r.top+2,r.bottom-2].every(y=>
+                                a.contains(document.elementFromPoint(r.x+r.width/2,y)))}"""),(lang,key,control)
+                current=loc('#iq-read-grid-0')
+                assert current.count()==1 and current.is_visible()
+                buttons=loc('#iq-tool .iq-read-rows:visible')
+                assert buttons.count()>=1,(lang,key)
+                for sw in buttons.all():
+                    grid,rows=sw.get_attribute('aria-controls').split()
+                    box=loc('#'+grid)
+                    assert box.is_visible() and not loc('#'+rows).is_visible()
+                    values=box.locator('tbody tr').evaluate_all('rows=>rows.map(r=>Array.from(r.cells,c=>c.textContent))')
+                    labels=box.locator('thead th').all_text_contents()
+                    sw.press('Enter')
+                    assert sw.get_attribute('aria-pressed')=='true' and not box.is_visible()
+                    assert loc('#'+rows).is_visible()
+                    assert loc('#'+rows+' li').evaluate_all("rows=>rows.map(r=>Array.from(r.querySelectorAll('dd bdi'),n=>n.textContent))")==values
+                    assert loc('#'+rows+' li').first.locator('dt').all_text_contents()==labels
+                    assert pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+                    sw.press('Space')
+                    assert sw.get_attribute('aria-pressed')=='false' and box.is_visible() and not loc('#'+rows).is_visible()
+                # Test the whole report in its intended position after each interaction.
+                loc('#iq-run').click()
+                assert loc('#iq-result').is_visible()
             if key=='renewals':
                 with pg.expect_download()as event:loc('#iq-calendar').click()
                 ics=Path(event.value.path()).read_text(encoding='utf-8-sig')

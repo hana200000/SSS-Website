@@ -1,4 +1,4 @@
-"""Check the built profiles, resource scope and the silent film's text alternatives.
+"""Check the profiles, agent films, resource scope and text alternatives.
 Run with Python 3 after build_site.py. Uses the standard library and no network.
 """
 from hashlib import sha256
@@ -54,6 +54,8 @@ def check():
     for path in PUBLIC.rglob("*.html"):
         source = path.read_text("utf8")
         key = path.relative_to(PUBLIC).as_posix()
+        if key not in ("procurement-agent/index.html", "ar/procurement-agent/index.html"):
+            assert "/assets/v/one-instruction-" not in source, key
         if key not in links:
             assert not re.search(r"/assets/v/(?:continuity-[a-z]{2}(?:-[a-z]+)?-|profile_film-)", source), key
             continue
@@ -119,11 +121,72 @@ def check():
         assert film["thumbnailUrl"] == SITE + video["poster"]
         assert film["transcript"] == " ".join(CASES[cut].cues)
     assert pages == links.keys() and len(assets) == 15
+    # Keep the two films separate. Each production video, track and poster
+    # must be accounted for by an actual reference on the appropriate page.
+    for lang, prefix in (("en", ""), ("ar", "ar/")):
+        stem = "one-instruction-" + lang
+        path = prefix + "procurement-agent/"
+        source = (PUBLIC / path / "index.html").read_text("utf8")
+        page = Elements(source)
+        assert page.one("html")["lang"] == lang
+        assert "one-instruction-" + ("ar" if lang == "en" else "en") + "-" not in source
+        video = page.one("video")
+        assert video["preload"] == "none" and "playsinline" in video and "autoplay" not in video
+        formats = [el for el in page.all("source") if el.get("type", "").startswith("video/")]
+        assert [el["type"] for el in formats] == ["video/mp4", "video/webm"]
+        track = page.one("track")
+        assert track["kind"] == "captions" and track["srclang"] == lang
+        meta = json.loads(re.search(r'<script type="application/ld[+]json">(.*?)</script>', source, re.S)[1])
+        [film] = [node for node in meta["@graph"] if node["@type"] == "VideoObject"]
+        [entry] = [node for node in meta["@graph"] if node["@type"] == "WebPage"]
+        assert film["@id"] == SITE + "/" + path + "#film" and film["inLanguage"] == lang
+        assert entry["video"]["@id"] == film["@id"] and film["duration"] == "PT2M24S"
+        assert film["contentUrl"] == SITE + formats[0]["src"] and film["transcript"].strip()
+        assert film["uploadDate"] == "2026-12-30"
+        assert film["name"].strip() and film["name"] == video["aria-label"]
+        assert film["description"].strip() and film["encodingFormat"] == "video/mp4"
+        assert len(set(film["thumbnailUrl"])) == 2
+        poster, still = film["thumbnailUrl"]
+        assert poster == SITE + video["poster"] and still.startswith(SITE + "/assets/v/")
+        targets = {"webp": video["poster"], "jpg": still[len(SITE):], "mp4": formats[0]["src"],
+                   "webm": formats[1]["src"], "vtt": track["src"]}
+        for ext, url in targets.items():
+            value = asset(url, stem, ext)
+            assert value == (PUBLIC.parent / "story-media" / (stem + "." + ext)).read_bytes()
+            if ext == "mp4":
+                assert b"ftyp" in value[:20] and 0 < value.find(b"moov") < value.find(b"mdat")
+                assert any(a.get("href") == url and "download" in a for a in page.all("a"))
+            elif ext == "webm":
+                assert value.startswith(b"\x1a\x45\xdf\xa3")
+            elif ext == "webp":
+                assert value[8:12] == b"WEBP" and len(value) < 65000
+            elif ext == "vtt":
+                title, *cues = value.decode("utf8").strip().split("\n\n")
+                assert title == "WEBVTT" and len(cues) == 43
+                last = 0
+                for cue in cues:
+                    timing, text = cue.split("\n", 1)
+                    stamps = re.fullmatch(r"00:(\d\d):(\d\d\.\d{3}) --> 00:(\d\d):(\d\d\.\d{3})", timing)
+                    assert stamps and text.strip()
+                    start = 60 * int(stamps[1]) + float(stamps[2])
+                    end = 60 * int(stamps[3]) + float(stamps[4])
+                    assert last <= start < end <= 144
+                    last = end
+                assert last == 144
+        assert len(film["hasPart"]) == 19
+        last = 0
+        for clip in film["hasPart"]:
+            assert clip["@type"] == "Clip" and clip["name"].strip()
+            assert last == clip["startOffset"] < clip["endOffset"] <= 144
+            assert clip["url"] == entry["url"] + f"?t={last:g}"
+            last = clip["endOffset"]
+        assert last == 144
+    assert len(assets) == 25
     delivered = {p.relative_to(PUBLIC).as_posix() for p in PUBLIC.rglob("*") if p.is_file()
-                 and (p.name.startswith(("continuity-en-", "continuity-ar-", "profile_film-"))
+                 and (p.name.startswith(("continuity-en-", "continuity-ar-", "profile_film-", "one-instruction-"))
                       or p.suffix.lower() in {".mp4", ".vtt", ".webm", ".mov"})}
     assert delivered == assets, sorted(delivered ^ assets)
-    print(f"Verified {len(pages)} profiles, {len(CUTS)} cuts, {len(SUBTITLES)} subtitle tracks and {len(assets)} scoped files.")
+    print(f"Verified {len(pages)} profiles, {len(CUTS)} profile cuts, {len(SUBTITLES)} subtitles, two agent films, 86 cues, 38 chapters and {len(assets)} scoped files.")
 
 
 if __name__ == "__main__":

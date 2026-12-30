@@ -29,7 +29,7 @@ def run(browser,origin):
                 # Simulate an edit made before the other language's markup arrives.
                 pending=[]
                 p.route(path,lambda r:pending.append(r),times=1)
-                with p.expect_request(path):l('header a.language').click()
+                with p.expect_request(path):l('header .w-lang > summary').click();l('header a.language').click()
                 for _ in range(40):
                     if pending:break
                     p.wait_for_timeout(25)

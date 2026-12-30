@@ -119,7 +119,7 @@
  },
  "workbooks/commercial-ar-blank.xlsx": {
   "input": "fe1f932b048bd1365691c1ca7f129efcc59fc37675e486004b28f7d0be29bb1d",
-  "output": "c84a3dcc5083fc7820d209dd4db081a39b285592ce19933612daa86709278dbd",
+  "output": "3e1e792261f91f751a78e7052185106d4435023eb20d3026f51bca7902562773",
   "cells": [
    "H10",
    "H11",
@@ -140,7 +140,7 @@
  },
  "workbooks/commercial-ar-example.xlsx": {
   "input": "2ca2ccbe95a9a6e06d6dfb610fcaa3d65a062d70245e0af10a38347c95c9bdaa",
-  "output": "b912810fdae7ec77130f269d879ceb00fd16d2d09f5a65c225666110afe9d26c",
+  "output": "447dd93f44d7f2cdf555b3bf966a50f4ea6b4e61f6a7e568165cb8fa93821966",
   "cells": [
    "H10",
    "H11",
@@ -161,7 +161,7 @@
  },
  "workbooks/commercial-en-blank.xlsx": {
   "input": "39b88f54af8f5ed8e7734c13b8078ec82cce12ca3802974b5cb94cf911834b87",
-  "output": "16291a7ea6aec133eb84296cd4d011e3d8d3d2d8bcb65e983e0824c882d10e72",
+  "output": "c2929e622bbfdae6d7c285354b04440692001053b02fcadf59a2b5f26e08a76d",
   "cells": [
    "H10",
    "H11",
@@ -182,7 +182,7 @@
  },
  "workbooks/commercial-en-example.xlsx": {
   "input": "1a66ade9437eeb505dee851c492cb172d7cf137625351382d37f3f5ccaa90f20",
-  "output": "26995ae0d62b7eca9e1a0ec9ef5377fe7ca1c12fb17b0aed79185f5dd633645d",
+  "output": "58d2fffc30eb61e17cc19cb889a92063bd79aa2db52ad924882245327001d5e6",
   "cells": [
    "H10",
    "H11",
@@ -203,7 +203,7 @@
  },
  "workbooks/kpi-ar-blank.xlsx": {
   "input": "be7a8027af6011cbfc38bda0ce0f107c3a50ab56219cdb39fe72cbcd3fd38655",
-  "output": "18fd1dbf8586efcf8bf19fc027a50bf78a1f329e16b257050cad3b3d7828c726",
+  "output": "4c7fed030b32a402c7ad483b2099004d45ad3e89593716e68d060be6329e737a",
   "cells": [
    "F10",
    "G10",
@@ -232,7 +232,7 @@
  },
  "workbooks/kpi-ar-example.xlsx": {
   "input": "0d1ba790e83eea79255852e159aee0e63c6b1b590fd60632db825590a024f9bb",
-  "output": "e8dda54a545ea327c37ba85b25529d90a696a853bbe7d531bd4bf9b1e4ee2147",
+  "output": "4e7d71e0fa46a019842af5597385db092c983db97c477e8ade22f57bf3542d4f",
   "cells": [
    "F10",
    "G10",
@@ -261,7 +261,7 @@
  },
  "workbooks/kpi-en-blank.xlsx": {
   "input": "91d8297db448d2e83b76c9b85cbdc53cd8b94445daa0c132f7bdc2c1268b828b",
-  "output": "3775d5601566ea21c97cbee2088688ac7a79e206d4ef2f78e78dde88a0e84ba8",
+  "output": "04f0ad9ec240856ed03003f464d61a4cbd812a665108ff00123507c4d2b02522",
   "cells": [
    "F10",
    "G10",
@@ -290,7 +290,7 @@
  },
  "workbooks/kpi-en-example.xlsx": {
   "input": "7ba218799817bbd93a3b5bb8e322afaea4a7d59ed349e9ff7393645c4916e215",
-  "output": "4f204f3a44201f532f2f12395b5912a0c7fda7c68508590aaa2d38c2ce14ceaa",
+  "output": "33cc71697a7c39a948c0c052a8ba17c17830f910e7a1e316f7392434a156004f",
   "cells": [
    "F10",
    "G10",
@@ -319,7 +319,7 @@
  },
  "workbooks/risk-register-ar-blank.xlsx": {
   "input": "fe4fccdd73d7f35e9c0adfd7259e80527efb81c7d2569019bf0e829821372c1b",
-  "output": "d03a8b4533acb286fbb4983c18e6c3a84f72b895434456fc1bc4044e8a510ad7",
+  "output": "060f200b1bc22a1ac7a0fbef7e0a8ab7e9d054773dbd87dc7f3fdfa443587bd7",
   "cells": [
    "E10",
    "E11",
@@ -340,7 +340,7 @@
  },
  "workbooks/risk-register-ar-example.xlsx": {
   "input": "3e8aa7a1a7f90398322b954562c2cce9f6b275dc1f64a5e35d464bb69d7bd765",
-  "output": "104ec386708f586f91d3b971110e56d0bac9fc5886a09b5ea282f89a762bf5c1",
+  "output": "50604afbdde2c07ff8a2f41750132f0404099926faa78028a325964b3c064f01",
   "cells": [
    "E10",
    "E11",
@@ -361,7 +361,7 @@
  },
  "workbooks/risk-register-en-blank.xlsx": {
   "input": "f6420b6d3f903c4e231d1ef80a0eecea29ef68cc6bf5082fde464a81a2329697",
-  "output": "f29538b50421596cff3b884b8db2b0c06499b46c1387a8641b9b75f2eb1c366a",
+  "output": "c4133a2bb8d4fce00191c3f94eefa415fa4095d2adcdf1188483fec83e2479b7",
   "cells": [
    "E10",
    "E11",
@@ -382,7 +382,7 @@
  },
  "workbooks/risk-register-en-example.xlsx": {
   "input": "4df52f5cc13740591cf1d943e3b74d3609d4dbf237e4fb2bffb5e82ffead1370",
-  "output": "aeb54766b49cff07345bc068b82e4ed246c1271fe8adb20ec9fa973ac053406a",
+  "output": "48302ffa963913352e6df77a754e20a8cd1d9f97c39cb61d5cf72302733a8b6f",
   "cells": [
    "E10",
    "E11",
@@ -403,7 +403,7 @@
  },
  "workbooks/savings-ar-blank.xlsx": {
   "input": "02730148dc9167f4632c7b02452393983926f67c4144ac28339b4fa4b8148592",
-  "output": "bae4a9213669feb8de845e0b1c8d368d3a6b3c617bf424cf8cf08eb1ba43dac8",
+  "output": "1a930f5b9a43866815a98b9052b96af101a606a5fd3fa45005a0bc196f08911f",
   "cells": [
    "H10",
    "H11",
@@ -424,7 +424,7 @@
  },
  "workbooks/savings-ar-example.xlsx": {
   "input": "2c15584f2d2014eb201dde91f93e1905bb74c0751d0174f5edcab6401024f3db",
-  "output": "84e4dac7079a60359826f3386fb6b480e0f6414ad1d4fc8a5bdcac12922263c8",
+  "output": "6ed18bc021ab533b496ca15f6bd89c9334b3d5c2b79cadfe847d88bfd85d237a",
   "cells": [
    "H10",
    "H11",
@@ -445,7 +445,7 @@
  },
  "workbooks/savings-en-blank.xlsx": {
   "input": "0cedd2b1aefa017b89ed8f0279b4457edf66775efc6064946bc070cc73f56752",
-  "output": "c4a7de76aa659b5068f64e4da2b1a84d3b12167b54c26089ef31200c6ee672c5",
+  "output": "56d41fd4d942527fe4af145a8a77a440e160e9ee42dfff16a7802cd0c38acc30",
   "cells": [
    "H10",
    "H11",
@@ -466,7 +466,7 @@
  },
  "workbooks/savings-en-example.xlsx": {
   "input": "3262e14778c0875c5dcd93c6a028140a5bc54a3dc766f0bf0e06e9896fbfb28f",
-  "output": "3577e656ed1000bb9d011ddf2625a3fe78560064c2232b33278170d5823efac1",
+  "output": "ab93f969d1baa5e3e0db30a8ef9f6ae99e6cf9e9944f31abb269f60b08453d89",
   "cells": [
    "H10",
    "H11",
@@ -487,7 +487,7 @@
  },
  "workbooks/scorecard-ar-blank.xlsx": {
   "input": "b89fdc40a91c4bae9c166dd68d58107f5ce593872a42e508a7c58cb56a3564b3",
-  "output": "f374139702fc365b0d13414634afc5948f214b6abc5f7dfcfd3bf5dabcb109d8",
+  "output": "867805b655fd23b042565ef7bbd71e9892a6c4a8acc7a1de836b565af2590605",
   "cells": [
    "F10",
    "G10",
@@ -516,7 +516,7 @@
  },
  "workbooks/scorecard-ar-example.xlsx": {
   "input": "89e93ee7206758880de3af01748aece85ac39a8bb57ca3c125635f6baeca3bf0",
-  "output": "2fbe39ea1c685a234b0115c9d8f91e4e1b14f55abbc4ab151fc55a520ed6e097",
+  "output": "e3c84cd01022f85bb55dcd295b89e5bc8cefacdc42c6f5674b3a29882328705a",
   "cells": [
    "F10",
    "G10",
@@ -545,7 +545,7 @@
  },
  "workbooks/scorecard-en-blank.xlsx": {
   "input": "d77aa8b8a62f38ec4cf2426fbef963772a5773ad4f52ffaed42def25b9f9c253",
-  "output": "92b92c80cdb871e92c4310a2cb9b13afbca7231778dc6bfc0942a3bae7d823ef",
+  "output": "1e4dd094790bf49410efe06fdb617e3dce7ab032c90acbf3534a7fc4a3864bda",
   "cells": [
    "F10",
    "G10",
@@ -574,7 +574,7 @@
  },
  "workbooks/scorecard-en-example.xlsx": {
   "input": "fa9572199073938d1109cf9c93f8d4c5f71716ead77e938993d1cabf38d9e4c4",
-  "output": "598c99c09da34de6ab37db555d2345db24bc015b73d470526a7d4a17c9a47fd5",
+  "output": "fa26e7d51b81b454f5674c9710b84e3e8a8803f917cfbceefff008d398be2cbc",
   "cells": [
    "F10",
    "G10",
@@ -603,7 +603,7 @@
  },
  "workbooks/technical-ar-blank.xlsx": {
   "input": "e23b760defbeb6c6ab7251acbe8c0905385248ae9247ce7f1fb5b3a1cdbbb535",
-  "output": "79e04e1a3ad7f84edf0e7a22044b85794b0b9fad8d505d7d094d3cacf6abfe73",
+  "output": "e3e7c61cce4fa9e2750d37c4eed1bc5023b56cb95960ab3167016f9f747a7206",
   "cells": [
    "E10",
    "E11",
@@ -620,7 +620,7 @@
  },
  "workbooks/technical-ar-example.xlsx": {
   "input": "c7b584eeb25f2ded1857225293fa70ef817b555ea75cd18f0a09ff240735b035",
-  "output": "dab17a327128b1f36bd4dc829814575ccd38ad7920c0346464068704db62fb24",
+  "output": "3710284dd9d3eb08b40ab5de77f5b5386f5b43f6822379ba12442e60cda0bacc",
   "cells": [
    "E10",
    "E11",
@@ -637,7 +637,7 @@
  },
  "workbooks/technical-en-blank.xlsx": {
   "input": "28e2acb83232367a3fb67cc7e73a6b20774ad6b4b5e7610b89155223a2e0c86e",
-  "output": "7fbbb215325fe1f35a9a79af398e31dbdfc9e3d804d9f226729f72c5789ef311",
+  "output": "04dc61fcae7c19eaf41ac9dd21912e45b63408b76cb769291bbfe179c7875dfb",
   "cells": [
    "E10",
    "E11",
@@ -654,7 +654,7 @@
  },
  "workbooks/technical-en-example.xlsx": {
   "input": "971d4251c0c3181593ffb939ec7dda54057e3a6b0ad216c71e4dc637c95ce3ff",
-  "output": "8f496e9e5ee6b974d252d7f0ec8c7797509a4cf56d258f8ac831b0144e019ff9",
+  "output": "255772f5fc5e972f5fd096c759dbc9b495b725edf4decf73cfcb2a6e4f7b9988",
   "cells": [
    "E10",
    "E11",

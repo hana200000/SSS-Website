@@ -10,6 +10,12 @@ import software_guides as software
 import research
 import methods
 import operating
+import continuum
+import templates_desk
+import practice
+import desk_notes,related_tasks
+import edition
+import risk_lens
 import world_art as art
 from field_copy import FIELD
 
@@ -30,12 +36,19 @@ def alt(key, languages):
 
 def svg(name,sz=21):
     paths={
+     'clock':'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 7v5l4 2',
+     'zoom':'M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M15 15l6 6M7 10h6m-3-3v6',
+     'close':'M5 5l14 14M5 19 19 5',
+     'shield':'M12 2 3 6v5c0 6 4 9 9 11 5-2 9-5 9-11V6zM8 12l3 3 5-6',
+     'play':'M5 3v18l15-9Z',
      'bid':'M5 3h10l4 4v14H5zM14 3v5h5M8 11h8m-8 4 2 2 5-4',
      'book':'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14',
      'chart':'M3 3v18h18M8 17v-5m5 5V6m5 11V9',
      'person':'M8 8a4 4 0 1 1 8 0 4 4 0 1 1-8 0M4 21v-2a8 6 0 0 1 16 0v2',
      'globe':'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20',
      'arrow':'M3 12h17m-6-6 6 6-6 6',
+     'reset':'M3.5 11A8.6 8.6 0 1 1 6 18M3.5 5v6H10',
+     'eye':'M2 12s3.8-7.2 10-7.2S22 12 22 12s-3.8 7.2-10 7.2S2 12 2 12Z M15.25 12A3.25 3.25 0 1 1 8.75 12a3.25 3.25 0 0 1 6.5 0Z',
      'download':'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
      'down':'M6 9l6 6 6-6','up':'M6 15l6-6 6 6',
      'grid':'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
@@ -75,10 +88,14 @@ def language(lang,key,paired=''):
     return f'<details class="w-lang"><summary aria-label="{e(name)} · {code}">{svg("globe",18)}<b>{code}</b>{svg("down",14)}</summary><div>{"".join(items)}</div></details>'
 
 GROUPS=[
+ (('Procurement','المشتريات'),[
+ ('compass',operating.JOURNEY,'17-stage journey','رحلة من 17 مرحلة'),('bid','templates','Policy & templates','السياسة والنماذج'),
+ ('fork',practice.TESTS,'Decision tests','اختبارات القرار'),('chat',practice.AGENT,'AI walkthrough & film','محاكاة الوكيل والفيلم'),
+ ('chart','dashboard','Dashboards','لوحات الأداء'),('check',operating.MATURITY,'Maturity review','تقييم النضج')]),
  (('Tools','الأدوات'),[
- ('compass',operating.JOURNEY,*operating.TITLES[operating.JOURNEY]),('grid','toolkit','Analysis & templates','التحليل والنماذج'),('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','compare','Quick cost check','مقارنة سريعة للتكلفة'),('note','decision','Decision memo','مذكرة القرار'),('chart','dashboard','Dashboards','لوحات الأداء'),('check',operating.MATURITY,'Maturity review','تقييم النضج'),('spark','ai','AI studio','أدوات الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
+ ('grid','toolkit','Analysis toolkit','أدوات التحليل'),('compass','adviser','Find the right tool','اختر الأداة المناسبة'),('bid','sourcing-studio','Sourcing studio','استوديو التوريد'),('compare','compare','Quick cost check','مقارنة سريعة للتكلفة'),('note','decision','Decision memo','مذكرة القرار'),('case','sourcing-studio/rfp','Build an RFP','إعداد طلب عروض'),('spark','ai','AI prompt studio','استوديو أوامر الذكاء الاصطناعي'),('grid','explore','All tools and pages','جميع الأدوات والصفحات')]),
  (('Library','المكتبة'),[
- ('book','excellence','Excellence library','مكتبة التميّز'),('check',methods.PRINCIPLES,*methods.PR['short']),('chart',research.HUB,*research.TITLE),('compare',software.HUB,*software.TITLE),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('bid','templates','Templates','النماذج'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
+ ('book','excellence','Excellence library','مكتبة التميّز'),('check',methods.PRINCIPLES,*methods.PR['short']),('chart',research.HUB,*research.TITLE),('compare',software.HUB,*software.TITLE),('compass','field-guide','Illustrated guide','دليل مصوّر'),('note','fieldnotes','Field notes','ملاحظات من الميدان'),('class','academy','Academy','الأكاديمية'),('grid','library','Article archive','أرشيف المقالات')]),
  (('About & services','عني وخدماتي'),[
  ('person','about','Executive CV','السيرة التنفيذية'),('case','portfolio','Leadership portfolio','ملف القيادة'),('chat','services/consulting','Advisory','الاستشارات'),('class','services/training','Training','التدريب'),('note','cases','Case studies','دراسات الحالة'),('grid','services','All services','جميع الخدمات')])
 ]
@@ -96,9 +113,9 @@ def header(source,lang,key,paired):
     source=source[:start]+groups+source[end:]
     return re.sub(r'<a [^>]*class="language"[^>]*>.*?</a>',lambda _:language(lang,key,paired),source, count=1, flags=re.S)
 def footer(source,lang):
-    groups=[(('Decide','اتخذ قرارك'),['compare','sourcing-studio','decision','dashboard']),
-            (('Learn','تعلّم'),['excellence','fieldnotes','academy','explore']),
-            (('Work with me','تعاون معي'),['about','portfolio','services','contact'])]
+    groups=[(('Decide','اتخذ قرارك'),[operating.JOURNEY,'compare','templates','dashboard','decision']),
+            (('Learn','تعلّم'),['excellence',practice.AGENT,practice.TESTS,'academy','explore']),
+            (('Work with me','تعاون معي'),['about','portfolio','services','fieldnotes','contact'])]
     labels={sub:(en,ar) for _,links in GROUPS for _,sub,en,ar in links}
     labels['contact']=('Contact','تواصل معي')
     lists=''
@@ -113,9 +130,9 @@ def hero(lang):
 
 def shortcuts(lang):
     t=lambda a,b:choose(lang,a,b)
-    data=[('brief','sourcing-studio/rfp','Build an RFP','أعدّ طلب عروض','Scope & scoring','النطاق والتقييم'),
-          ('chart','dashboard','Dashboards','لوحات الأداء','Spend, team & more','الإنفاق والفريق والمزيد'),
-          ('book','excellence','Excellence library','مكتبة التميّز','Guides & templates','الأدلة والنماذج'),
+    data=[('brief','templates','Templates','النماذج','Policy & tenders','السياسة والمنافسات'),
+          ('chart','dashboard','Dashboards','لوحات الأداء','Spend & teams','الإنفاق والفرق'),
+          ('book','excellence','Excellence library','مكتبة التميّز','30 playbooks','30 دليلًا عمليًا'),
           ('compass','toolkit','Analysis tools','أدوات التحليل','ABC & Kraljic','ABC وكرالجيك')]
     result=f'<nav id="quick-start" class="w-dock w-max" aria-label="{t("Quick links","روابط سريعة")}">'
     for ico,path,en,ar,sub,sub_ar in data:
@@ -138,7 +155,7 @@ def homepage(lang,original):
     for i,(sub,en,ar,tag,tagar) in enumerate(topics):
         notes+=f'<a href="{route(lang,"fieldnotes/"+sub)}"><div>{art.feature(i)}</div><small>{t(tag,tagar)}</small><h3>{t(en,ar)} {svg("arrow")}</h3></a>'
     name=t(PERSON,AR_PERSON)
-    return hero(lang)+shortcuts(lang)+story.sample(lang,route,svg)+example+operating.feature(lang,route,svg)+software.feature(lang,route,svg)+field_lab.render(lang,route,svg)+f'''
+    return hero(lang)+shortcuts(lang)+story.sample(lang,route,svg)+example+practice.gate_home(lang,route,svg)+operating.feature(lang,route,svg)+software.feature(lang,route,svg)+field_lab.render(lang,route,svg)+f'''
     <section id="tools" class="w-learn w-max"><div class="w-heading"><div><small>{t("Field notes","من واقع التجربة")}</small>
     <h2>{t("Three decisions worth a closer look","ثلاثة قرارات تستحق التمعّن")}</h2></div>
     <a href="{route(lang,"field-guide")}">{t("Illustrated guide","دليل مصوّر")} {svg("arrow",18)}</a></div>
@@ -159,7 +176,7 @@ def widget(lang):
     <p class="w-tip">{svg('compass',24)}<span>{e(c["guide"])}</span></p></div>'''
 
 CATEGORIES=[
- ('grid','Analyse and learn','حلّل وتعلّم',' '.join([*operating.KEYS,methods.HUB,*methods.KEYS])),
+ ('grid','Analyse and learn','حلّل وتعلّم',' '.join([*operating.KEYS,*practice.KEYS,methods.HUB,*methods.KEYS])),
  ('chart','Read research','اقرأ الأبحاث',' '.join(research.KEYS)),
  ('grid','Compare software','قارن الأنظمة',' '.join(software.KEYS)),
  ('bid','Plan and source','خطّط واطرح المنافسة','adviser brief sourcing-studio sourcing-studio/rfp sourcing-studio/negotiation sourcing-studio/renewals sourcing-studio/supplier-check sourcing-studio/onboarding templates playbooks renewal-memo'),
@@ -217,23 +234,19 @@ def localized(lang,key):
     <a hreflang="ar" href="/assets/cv/Abdulmajeed-Al-Sheraim-Executive-CV-AR.pdf" lang="ar" dir="rtl">العربية · PDF</a></div></article>'''
 
 def intl_shell(lang,key,body):
+    from international_links import destinations
     c=TEXT[lang]
     logo=f'<a class="w-brand" href="{route(lang)}"><img alt="{BRAND}" width="180" height="56" src="/assets/identity/SS-Sphere-Header.svg"></a>'
     nav=''.join(f'<a href="{route(lang,target)}"'+(' aria-current="page"' if key==target else '')+'>'+e(c[label])+'</a>' for target,label in [('','home'),('compare','tools'),('about','profile')])
-    more=''
-    text=story.COPY[lang].split('|')
-    for target,label,icon in [('sourcing-studio','studio','bid'),('excellence','library','book'),('dashboard','dashboard','chart')]:
-        more+=f'<div>{svg(icon,24)}<b>{e(c[label])}</b><a lang="en" hreflang="en" href="{route("en",target)}">English</a><a lang="ar" hreflang="ar" dir="rtl" href="{route("ar",target)}">العربية</a></div>'
-    for target,label,icon in [('toolkit',c['toolkit'],'grid'),('procurement-principles',c['principles'],'check'),('research',c['research'],'note'),('portfolio',text[20],'case'),('privacy',text[18],'check'),('accessibility',text[19],'person')]:
-        more+=f'<div>{svg(icon,24)}<b>{e(label)}</b><a lang="en" hreflang="en" href="{route("en",target)}">English</a><a lang="ar" hreflang="ar" dir="rtl" href="{route("ar",target)}">العربية</a></div>'
+    more=destinations(lang,route,svg)
     return f'''<body class="w-local"><a class="w-skip" href="#main">{e(c['skip'])}</a><header><div class="w-max">{logo}<nav>{nav}</nav>{language(lang,key)}</div></header>
-    <main id="main" tabindex="-1">{body}</main><footer><div class="w-max"><h2>{e(c['more'])}</h2><p>{e(c['langs'])}</p><div class="w-more">{more}</div>
+    <main id="main" tabindex="-1">{body}</main><footer><div class="w-max"><h2>{e(c['more'])}</h2><p>{e(c['langs'])}</p>{more}
     <div class="w-sign">© 2026 {BRAND} · <a href="{route(lang,'about')}">{PERSON}</a></div></div></footer>'''
 
 def new_doc(lang,key,assets,template='',labels=None):
     c=TEXT[lang]
     ar=lang=='ar'
-    editor=operating if key in operating.KEYS else methods if key in methods.KEYS else research if key in research.KEYS else software
+    editor=practice if key in practice.KEYS else operating if key in operating.KEYS else methods if key in methods.KEYS else research if key in research.KEYS else software
     editorial=key in editor.KEYS
     if editorial:
         entry=editor.info(lang,key)
@@ -243,8 +256,10 @@ def new_doc(lang,key,assets,template='',labels=None):
     title=title+' | '+(AR_PERSON if ar else PERSON)
     url=SITE+route(lang,key)
     graph={'@type':'ProfilePage' if key=='about' else 'WebPage','@id':url+'#page','url':url,'name':title,'description':description,'inLanguage':lang,'isPartOf':{'@id':SITE+'/#website'},'author':{'@id':SITE+'/#person'}}
-    image=SITE+'/assets/portrait-sm.webp' if key=='about' else SITE+(story.FILES['voyage.jpg'] if not key else '/assets/vessel.webp')
-    if editor is operating:
+    if not editorial:
+        image=SITE+edition.ART[lang,key]
+        graph['image']=image
+    if editor in (operating,practice):
         image=SITE+editor.SHARES[lang,key]
         graph.update(image=image,publisher={'@id':SITE+'/#website'})
     elif editorial:
@@ -261,21 +276,22 @@ def new_doc(lang,key,assets,template='',labels=None):
     data={'@context':'https://schema.org','@graph':[
         {'@type':'WebSite','@id':SITE+'/#website','name':BRAND,'url':SITE+'/','inLanguage':list(LANGS)},
         {'@type':'Person','@id':SITE+'/#person','name':PERSON,'alternateName':AR_PERSON,'url':SITE+'/about/','sameAs':[LINKED,X],'image':SITE+'/assets/portrait-sm.webp','knowsLanguage':['ar','en']},graph]}
-    if editor is operating:operating.enrich(data,lang,key,SITE,route)
+    if editor in (operating,practice):editor.enrich(data,lang,key,SITE,route)
     if editor is methods:methods.enrich(data,lang,key,SITE,route)
+    organization=edition.organization(SITE,BRAND)
+    graph['publisher']={'@id':organization['@id']}
+    data['@graph'][0]['publisher']={'@id':organization['@id']}
+    data['@graph'].append(organization)
     altlinks=alt(key,LANGS if key in SHARED else BASIC)
     head=f'''<!doctype html><html lang="{lang}" dir="{"rtl" if ar else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{e(title)}</title><meta name="description" content="{e(description)}"><link rel="canonical" href="{url}">{altlinks}
     <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{image}">
     <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/identity/favicon.svg">
     <script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script>'''
-    if editorial:
-        if editor is not operating and key!=editor.HUB:head=head.replace('property="og:type" content="website"','property="og:type" content="article"')
-        head+=f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{image}"><meta name="author" content="{AR_PERSON if ar else PERSON}">'
-    if editor is operating:
-        locale='ar_SA' if ar else 'en_US'
-        other='en_US' if ar else 'ar_SA'
-        head+=f'<meta property="og:locale" content="{locale}"><meta property="og:locale:alternate" content="{other}"><meta property="og:site_name" content="{BRAND}"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:image:alt" content="{e(title)}">'
+    if (editorial and editor not in (operating,practice) and key!=editor.HUB) or key=='field-guide':
+        head=head.replace('property="og:type" content="website"','property="og:type" content="article"')
+    head+=f'<meta name="author" content="{AR_PERSON if ar else PERSON}">'
+    head+=edition.meta(lang,key,LANGS if key in SHARED else BASIC,BRAND,title,description,image)
     if lang in BASIC:
         head+=''.join(re.findall(r'<link rel="preload"[^>]*as="font"[^>]*>',template))
         head+=''.join(re.findall(r'<link rel="stylesheet"[^>]*>',template))
@@ -285,7 +301,7 @@ def new_doc(lang,key,assets,template='',labels=None):
         body+=template[template.index('<footer>'):template.index('</footer>')+9]
         body=body.replace(f' href="{route("en" if ar else "ar","portfolio")}" class="language"',f' href="{route("en" if ar else "ar",key)}" class="language"')
         body+=re.search(r'<script src="/assets/v/tools-[^>]+></script>',template)[0]
-        if editor is not operating:body=body.replace(' aria-current="page"','')
+        if editor not in (operating,practice):body=body.replace(' aria-current="page"','')
     else:body=intl_shell(lang,key,localized(lang,key))
     if key=='compare':
         head+=assets['cost_widget.css']
@@ -298,21 +314,43 @@ def apply(stage):
     research.install(stage)
     methods.install(stage)
     operating.install(stage)
+    continuum.install(stage)
+    templates_desk.install(stage)
+    practice.install(stage)
+    desk_notes.install(stage)
+    edition.install(stage,methods.asset,LANGS,SHARED)
     assets={}
-    for name in ['world.css','world.js','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js','research.css','research.js','methods.css','methods_hub.css','analysis_math.js','methods.js','continuity_case.js','operating.css','journey.js','maturity.js']:
+    for name in ['world.css','world.js','related_tasks.css','decision_story.css','decision_story.js','cost_widget.css','cost_widget.js','research.css','research.js','methods.css','methods_hub.css','analysis_math.js','methods.js','continuity_case.js','operating.css','journey.js','maturity.js','continuum.css','templates_desk.css','templates_desk.js','practice.css','practice_tests.css','practice_tests.js','practice_agent.css','practice_agent.js','desk_notes.css','risk_lens.js','risk_lens.css']:
         data=(ROOT/name).read_bytes().replace(b'\r\n',b'\n')
+        if name=='operating.css':
+            common=(ROOT/'money_path.css').read_text(encoding='utf8')
+            data+=b'\n'+common.replace('.ct-flow','#main #op-journey .ct-flow').encode('utf8')
+        if name=='templates_desk.js':
+            data=(ROOT/'local_word.js').read_bytes().replace(b'\r\n',b'\n')+b'\n'+data
+        if name=='practice_tests.js':
+            data=(ROOT/'practice_math.js').read_bytes().replace(b'\r\n',b'\n')+b'\n'+data
         if name in ('journey.js','maturity.js'):
             data=(ROOT/'operating_shared.js').read_bytes().replace(b'\r\n',b'\n')+b'\n'+data
-        if name in ('methods.js','continuity_case.js','journey.js','maturity.js'):
+        if name in ('methods.js','continuity_case.js','journey.js','maturity.js','practice_tests.js','practice_agent.js','templates_desk.js'):
             locale=(ROOT/'method_locale.js').read_bytes().replace(b'\r\n',b'\n')
             data=b"(()=>{'use strict';\n"+locale+b'\n'+data+b'\n})();\n'
+        if name=='world.js':
+            data+=b'\n'+(ROOT/'keyboard_view.js').read_bytes().replace(b'\r\n',b'\n')
         if name=='world.css':
-            # Use the same font resources as the shell. The secondary files cover rare characters.
-            for file,alias,face in [('latin-faces.css','DM','WorldText'),('arabic-faces.css','NA','WorldAr')]:
+            # The seven short editions do not load the core brand sheets.
+            # Regular pages declare these faces once in their main stylesheet.
+            rules=[]
+            for file,alias in [('latin-faces.css','DM'),('arabic-faces.css','NA')]:
                 original=(ROOT/file).read_text(encoding='utf8')
-                rules=re.findall(r'@font-face\{font-family:'+alias+r';[^}]+\}',original)
-                assert len(rules)==4
-                data=('\n'.join(rules).replace('font-family:'+alias+';','font-family:'+face+';')+'\n').encode('utf8')+data
+                faces=re.findall(r'@font-face\{font-family:'+alias+r';[^}]+\}',original)
+                assert len(faces)==4
+                rules.extend(faces)
+            rules.append("@font-face{font-family:Fraunces;font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/Fraunces_400Regular.woff2) format('woff2')}")
+            rules.append((ROOT/'international_links.css').read_text(encoding='utf8'))
+            intl=('\n'.join(rules)+'\n').encode()
+            url='/assets/v/intl-faces-'+hashlib.sha256(intl).hexdigest()[:18]+'.css'
+            (stage/url[1:]).write_bytes(intl)
+            assets['intl-faces']=f'<link rel="stylesheet" href="{url}">'
         if name in ('world.css','world.js'):
             data+=b'\n'+(ROOT/('sphere_ui'+Path(name).suffix)).read_bytes().replace(b'\r\n',b'\n')+b'\n'
         path=Path(name)
@@ -333,11 +371,11 @@ def apply(stage):
         name=' '.join(unescape(re.sub(r'<[^>]+>',' ',match[1])).split())
         pages[lang][key]=name
     for lang in BASIC:
-        for editor in (software,research,methods,operating):
+        for editor in (software,research,methods,operating,practice):
             pages[lang].update({key:editor.info(lang,key)['title'] for key in editor.KEYS})
     new=[]
     for lang in LANGS:
-        for key in (('compare','explore','field-guide',*software.KEYS,*research.KEYS,*methods.KEYS,*operating.KEYS) if lang in BASIC else SHARED):
+        for key in (('compare','explore','field-guide',*software.KEYS,*research.KEYS,*methods.KEYS,*operating.KEYS,*practice.KEYS) if lang in BASIC else SHARED):
             add=route(lang,key)
             path=stage/add[1:]/'index.html'
             assert not path.exists(),add
@@ -368,9 +406,18 @@ def apply(stage):
             if not key:
                 text=re.sub(r'(<main [^>]+>).*?</main>',lambda m:m[1]+homepage(lang,text)+'</main>',text,flags=re.S,count=1)
             text=text.replace('"inLanguage": ["en", "ar"]','"inLanguage": '+json.dumps(list(LANGS)))
-        text=text.replace('</head>',assets['world.css']+'</head>',1).replace('</body>',assets['world.js']+'</body>',1)
+        typography='' if lang in BASIC else assets['intl-faces']
+        text=text.replace('</head>',typography+assets['world.css']+'</head>',1).replace('</body>',assets['world.js']+'</body>',1)
         if lang in BASIC:text=methods.integrate(text,lang,key,route,svg,assets)
         if lang in BASIC:text=operating.integrate(text,lang,key,route,svg,assets)
+        if lang in BASIC and key in operating.KEYS:text=text.replace('</head>',assets['continuum.css']+'</head>',1)
+        if key=='templates' and lang in BASIC:text=templates_desk.integrate(text,lang,route,svg,assets)
+        if lang in BASIC:text=practice.integrate(text,lang,key,route,svg,assets)
+        if lang in BASIC and key=="fieldnotes/supplier-risk":text=risk_lens.integrate(text,lang,route,svg,assets)
+        if lang in BASIC and key in ("workbooks","playbooks","excellence"):text=desk_notes.revise(stage,text,lang,key,route,svg,assets)
+        if lang in BASIC:
+            text=desk_notes.distinct_downloads(text)
+            text=related_tasks.arrange(text,key,lang,svg,assets['related_tasks.css'])
         if key in research.KEYS:
             text=text.replace('</head>',assets['research.css']+'</head>',1)
             if key.split('/')[-1] in (research.VOL,research.RENT,research.TEST):
@@ -395,9 +442,9 @@ def field_guide(lang):
         if lang in BASIC:
             links=f'<a class="w-inline" href="{route(lang,dst)}">{choose(lang,"Read the full example","اقرأ المثال الكامل")} {svg("arrow",17)}</a>'
         else:
-            links=f'<div class="w-source"><span>{e(g["sources"])}</span><a lang="en" hreflang="en" href="{route("en",dst)}">English</a><a lang="ar" dir="rtl" hreflang="ar" href="{route("ar",dst)}">العربية</a></div>'
-        rows+=f'''<section class="w-case" id="{slug}"><div class="w-graphic"><bdi>{("٨٦ من ١٠٠" if lang=="ar" else "86 / 100") if i==0 else e(number)}</bdi>{art.diagram(i)}{story.guide(lang,i)}</div>
-        <div><h2>{e(topic)}</h2><p>{e(scenario)}</p>
+            links=f'<div class="w-source"><span>{e(g["sources"])}</span><a lang="en" dir="ltr" hreflang="en" href="{route("en",dst)}" id="field-{slug}-en" aria-labelledby="field-{slug} field-{slug}-en">English</a><a lang="ar" dir="rtl" hreflang="ar" href="{route("ar",dst)}" id="field-{slug}-ar" aria-labelledby="field-{slug} field-{slug}-ar">العربية</a></div>'
+        rows+=f'''<section class="w-case" id="{slug}"><div class="w-graphic"><bdi>{("٨٦ من ١٠٠" if lang=="ar" else "86 / 100") if i==0 else e(number)}</bdi>{art.diagram(i,lang)}{story.guide(lang,i)}</div>
+        <div><h2 id="field-{slug}">{e(topic)}</h2><p>{e(scenario)}</p>
         <p><b>{e(g['test'])}</b> {e(test)}</p>{links}</div></section>'''
     return f'''<article class="w-max w-guide">
     <div class="w-pagehead"><a href="{route(lang)}">{svg("globe",17)}{TEXT[lang]["home"]}</a><h1>{e(g['title'])}</h1>

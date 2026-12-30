@@ -60,6 +60,7 @@ def check(browser, origin, ar, width):
         expect(loc('#dk-e0')).to_have_attribute('aria-invalid','true')
     loc('#dk-e0').fill(marker)
     for target,selector in [(other,'header'),(lang,'footer')]:
+        if selector=='header':loc('header .w-lang > summary').click()
         loc(selector+' a.language').click()
         expect(page).to_have_url(url(target))
         expect(loc('html')).to_have_attribute('lang',target)

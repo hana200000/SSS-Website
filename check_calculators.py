@@ -134,7 +134,8 @@ def check(browser, origin, ar, offline, folder):
         assert result(loc('#bids'))==difference
     if not offline:
         loc('#c13-bids-a').fill('٣٧٫٥٠')
-        loc('header .language').click()
+        loc('header .w-lang > summary').click()
+        loc('header .language:visible').click()
         expect(loc('html')).to_have_attribute('lang','en' if ar else 'ar')
         expect(loc('#c13-bids-a')).to_have_value('٣٧٫٥٠')
         expect(select).to_have_value('bids')

@@ -275,7 +275,7 @@
     }
     message.textContent=marker+' '+t('Review ready.','اكتملت المراجعة.');
     result.hidden=false;save.disabled=false;
-    result.focus();
+    ssStudioShowReport(result);
   }
   function replaceOK() {
     return !input.value.trim() || (demo && input.value===sample) ||

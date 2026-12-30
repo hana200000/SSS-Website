@@ -38,13 +38,27 @@ def landing(browser,origin):
             p.evaluate('document.fonts.ready')
             expect(l('#harbor h1')).to_be_visible()
             expect(l('header .brand')).to_be_visible()
-            assert l('#quick-start a').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().bottom<=innerHeight)')
-            assert '/assets/pavilion-mobile.webp' not in resources
-            if browser.browser_type.name=='chromium':
-                assert '/assets/pavilion.webp' not in resources
-                assert '/assets/harbor-mobile.avif' not in resources
-                assert '/assets/crystal-sea.webp' not in resources
-            l('.pilot9 a').click()
+            expect(l('#quick-start a')).to_have_count(4)
+            expect(l('#ds-begin')).to_have_attribute('href',root+'procurement-journey/')
+            assert l('#quick-start a').evaluate_all('els=>els.every(e=>e.getBoundingClientRect().bottom<=innerHeight+1)')
+            expect(l('main [id*="risk-radar"],main [href*="#risk-radar"]')).to_have_count(0)
+            lead=l('#harbor .ds-voyage')
+            lead.evaluate('a=>a.decode()')
+            assert lead.evaluate("""async a=>{const src=new Image();src.src=a.currentSrc;await src.decode();
+                return src.naturalWidth>=Math.min(720,innerWidth)&&a.getBoundingClientRect().height>150}""")
+            assert not any(x.endswith(('pavilion-mobile.webp','pavilion.webp','harbor-mobile.avif','crystal-sea.webp'))for x in resources)
+            player=l('#ds-play')
+            for i in (1,2,0):
+                l(f'#harbor [data-scene="{i}"]').click()
+                expect(l(f'#harbor [data-scene="{i}"]')).to_have_attribute('aria-pressed','true')
+                expect(l('#harbor [data-scene][aria-pressed=true]')).to_have_count(1)
+                expect(player).to_have_attribute('aria-label',player.get_attribute('data-play'))
+            player.click()
+            expect(player).to_have_attribute('aria-label',player.get_attribute('data-pause'))
+            player.click()
+            expect(player).to_have_attribute('aria-label',player.get_attribute('data-play'))
+            l('.ds-advanced > summary').press('Enter')
+            expect(l('.ds-advanced[open]')).to_have_count(1)
             expect(l('#quantity')).to_be_enabled()
             assert p.evaluate(RANGE)==[]
             l('#quantity').focus()
@@ -65,35 +79,29 @@ def landing(browser,origin):
                 }""")
                 p.mouse.click(*point)
                 expect(l('#quantity')).to_have_value('400')
+            l('.w-extra > summary').press('Enter')
+            expect(l('#academy')).to_be_visible()
             l('#academy').scroll_into_view_if_needed()
             for key in ('A','tie','B'):
                 button=l('[data-ans="'+key+'"]')
                 button.click()
                 expect(button).to_have_attribute('aria-pressed','true')
                 assert '600' in l('#answer').inner_text().translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789'))
-            if w>500:
-                l('#academy button.motion10').click()
-                assert l('html').get_attribute('data-still10') is not None
-                assert p.evaluate("sessionStorage.getItem('sphere-pause')")== '1'
-                l('#academy button.motion10').click()
-                assert l('html').get_attribute('data-still10') is None
-            else:
-                expect(l('#academy button.motion10')).to_be_hidden()
-            l('[data-harbor-glass]').scroll_into_view_if_needed()
-            expect(l('[data-harbor-glass]')).not_to_have_attribute('data-sf-later','')
-            expect(l('[data-harbor-glass] canvas')).to_have_count(1)
-            assert 'crystal-sea.webp' in l('[data-harbor-glass]').evaluate("n=>getComputedStyle(n).backgroundImage")
-            l('.shelf7').scroll_into_view_if_needed()
-            expect(l('.shelf7')).not_to_have_attribute('data-sf-later','')
-            l('.close9').scroll_into_view_if_needed()
-            expect(l('.close9')).not_to_have_attribute('data-sf-later','')
-            assert any(x in l('.close9').evaluate('n=>getComputedStyle(n).backgroundImage') for x in ('harbor-mobile.avif','pavilion.webp','pavilion-mobile.webp'))
-            l('header a.language').click()
+            l('#gate img').scroll_into_view_if_needed()
+            pgate=l('#gate img')
+            p.wait_for_function("()=>{const i=document.querySelector('#gate img');return i.complete&&i.naturalWidth>0}")
+            assert pgate.evaluate('async el=>{await el.decode();return el.naturalWidth>0}')
+            expect(l('main .op-ways a')).to_have_count(3)
+            l('#leadership img').scroll_into_view_if_needed()
+            p.wait_for_function("()=>{const i=document.querySelector('#leadership img');return i.complete&&i.naturalWidth>0}")
+            assert l('#leadership img').evaluate('async el=>{await el.decode();return el.naturalWidth>0}')
+            p.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+            l('header .w-lang > summary').click();l('header a.language').click()
             expect(l('html')).to_have_attribute('lang','ar' if root=='/' else 'en')
             expect(l('[data-ans="B"]')).to_have_attribute('aria-pressed','true')
             expect(l('#quantity')).to_have_value('400' if w>500 else '300')
             p.goto(home+'#tools')
-            expect(l('[data-harbor-glass]')).not_to_have_attribute('data-sf-later','')
+            expect(l('#tools')).to_be_visible()
             p.goto(home+'toolkit/#compare')
             expect(l('#quantity')).to_be_enabled()
             assert p.evaluate(RANGE)==[]
@@ -126,7 +134,8 @@ def landing(browser,origin):
         c.route('**/*',lambda r:r.continue_() if r.request.url.startswith(origin+'/') else r.abort())
         p=c.new_page();p.goto(origin+root)
         expect(p.locator('#quick-start a')).to_have_count(4)
-        expect(p.locator('.launch13 a').first).to_be_visible()
+        expect(p.locator('#ds-begin')).to_be_visible()
+        p.locator('.ds-advanced > summary').press('Enter')
         expect(p.locator('#quantity')).to_be_disabled()
         expect(p.locator('#continue-example')).to_be_visible()
         c.close()

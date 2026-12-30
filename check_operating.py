@@ -104,6 +104,18 @@ def journey(p,base,ar,quick=False):
     el('#need [data-open=clock]').click()
     el('#op-asof').fill('2027-01-07')
     el('#op-start').fill('2026-12-31')
+    # The workday count also appears in the stage preview, register and handover.
+    for value,en_label,ar_label in (
+        ('1','1 workday','يوم عمل واحد'), ('002','2 workdays','يوما عمل'),
+        ('3','3 workdays','3 أيام عمل'), ('10','10 workdays','10 أيام عمل'),
+        ('11','11 workdays','11 يوم عمل'), ('103','103 workdays','103 أيام عمل'),
+        ('365','365 workdays','365 يوم عمل')):
+        converted=value.translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')) if ar else value
+        el('#op-days').fill(converted)
+        summary=el('#op-due').inner_text()
+        assert summary.split(' · ')[0]==(ar_label if ar else en_label),summary
+        assert el('#need [data-preview]').text_content()==summary
+        if value=='1':assert summary.endswith('2027-01-03')
     el('#op-days').fill('٢' if ar else '2')
     assert '2027-01-04' in el('#op-due').inner_text(),el('#op-due').inner_text()
     el('#op-holidays').fill('2027-01-03، 2027-01-04')

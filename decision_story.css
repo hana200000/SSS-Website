@@ -31,8 +31,8 @@
 .ds-harbor .ds-links{display:flex;align-items:center;gap:.65rem 1.65rem;flex-wrap:wrap;margin-top:1.66rem}
 .ds-harbor .ds-links a{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:700 1rem/1.42 var(--wf);min-height:3.06rem;color:#fff;text-decoration:none;padding:.5rem 0}
 .ds-harbor .ds-links a:hover{text-decoration:underline;text-underline-offset:.3rem}
-.ds-harbor .ds-links #ds-edit{background:#cafa99;color:#062a32;gap:.9rem;padding:.8rem 1.32rem;border-radius:.56rem}
-.ds-harbor .ds-links #ds-edit:hover{background:#e0ffbb;text-decoration:none}
+.ds-harbor .ds-links a:first-child{background:#cafa99;color:#062a32;gap:.9rem;padding:.8rem 1.32rem;border-radius:.56rem}
+.ds-harbor .ds-links a:first-child:hover{background:#e0ffbb;text-decoration:none}
 #harbor :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:5px;box-shadow:0 0 0 4px #073547}
 .ds-harbor .ds-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:start;gap:clamp(1rem,2.6vw,3rem)}
 #harbor .ds-reel button{position:relative;display:flex;gap:.85rem;align-items:center;background:transparent;color:white;border:0;min-height:3.16rem;font:700 1rem/1.4 var(--wf);text-align:start;cursor:pointer;box-shadow:none;padding:.8rem 0 .23rem;border-radius:0;letter-spacing:0;min-width:0}
@@ -107,7 +107,7 @@
 #harbor.ds-harbor .ds-lead p{font-size:1rem;max-width:100%;line-height:1.48}
 .ds-harbor .ds-links{margin-top:1.25rem;gap:.6rem .94rem}
 .ds-harbor .ds-links a{font-size:.9rem;gap:.37rem;min-height:2.9rem}
-.ds-harbor .ds-links #ds-edit{padding:.7rem .75rem;gap:.4rem}
+.ds-harbor .ds-links a:first-child{padding:.7rem .75rem;gap:.4rem}
 .ds-harbor .ds-reel{gap:.65rem}
 #harbor .ds-reel button[data-scene]{font-size:.82rem;gap:.25rem;flex-direction:column;align-items:flex-start;line-height:1.3;padding-top:.76rem;text-wrap:balance}
 #harbor .ds-reel [data-scene] span{max-width:100%}
@@ -152,10 +152,9 @@
 .ds-lab .ds-scale{display:grid;grid-template-columns:1fr auto;gap:0 .35rem;font-weight:700}
 .ds-lab .ds-scale input{grid-column:1/-1;accent-color:#007560;width:100%;height:44px;margin:0;appearance:auto;cursor:pointer}
 .ds-lab .ds-scale input:focus-visible{outline:2px solid #006453;outline-offset:2px}
-.ds-radar{display:grid;grid-template-columns:1fr minmax(0,55%) 1fr;align-items:center;text-align:center;font-weight:700;color:#184f5a;overflow-wrap:anywhere;direction:ltr}
-.ds-radar svg{width:100%;grid-area:2/2}
-.ds-radar span:nth-child(1){grid-area:1/1/2/-1}.ds-radar span:nth-child(2){grid-area:2/3}.ds-radar span:nth-child(3){grid-area:3/1/4/-1}.ds-radar span:nth-child(4){grid-area:2/1}
 .ds-lab-line{font-weight:700}
+.ds-lab .ds-scale input:disabled,.ds-lab .ds-case:not(.ds-working) .ds-lab-bar{display:none}
+.ds-lab .ds-case:not(.ds-working) .ds-lab-line{justify-content:space-between;margin:.7rem 0}
 .ds-lab-bar{margin:.35rem 0 1rem;background:#e4f1ef;height:1.2rem;border-radius:.25rem;overflow:hidden}
 .ds-lab-bar span{display:block;background:#007765;height:100%}
 .ds-lab-bar .ds-negative{background:repeating-linear-gradient(120deg,#bb521d 0,#bb521d 6px,#ec9950 6px,#ec9950 8px)}
@@ -163,4 +162,75 @@
 #bridge .ds-lab-bar:after{position:absolute;top:0;bottom:0;content:"";inset-inline-start:25%;border-inline-start:2px solid #102f42}
 @media(prefers-reduced-motion:no-preference){.ds-lab-bar span{transition:width .15s,margin-inline-start .15s}}
 @media(max-width:61em){.ds-lab .ds-stages{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.ds-stages li::before{display:none}}
-@media(max-width:47em){.ds-practice{grid-template-columns:1fr;gap:1rem}.ds-lab .ds-case summary{padding:1rem}.ds-lab .ds-stages{font-size:.92rem;gap:.6rem}.ds-lab .ds-stages a{gap:.46rem}.ds-radar{font-size:.91rem}.ds-lab .ds-stages{margin-bottom:1.5rem}.ds-lab{padding-block:1.5rem}}
+@media(max-width:47em){.ds-practice{grid-template-columns:1fr;gap:1rem}.ds-lab .ds-case summary{padding:1rem}.ds-lab .ds-stages{font-size:.92rem;gap:.6rem}.ds-lab .ds-stages a{gap:.46rem}.ds-lab .ds-stages{margin-bottom:1.5rem}.ds-lab{padding-block:1.5rem}}
+
+/* One decision from the maintenance case. The depot is an on-demand sequence of 3D renders. */
+#main #gate.gx{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);isolation:isolate;align-items:center;color:#fff;font-family:var(--wf);background:radial-gradient(ellipse at 76% 40%,#185764 0%,transparent 51%),linear-gradient(118deg,#07283b,#023748);margin-block:2.4rem 0;border-radius:1.3rem;overflow:hidden;scroll-margin-block-start:7rem}
+[dir=rtl] #main #gate.gx{background:radial-gradient(ellipse at 24% 40%,#185764 0%,transparent 51%),linear-gradient(242deg,#07283b,#023748)}
+#gate .gx-lead{padding:clamp(1.8rem,3.2vw,3rem) 0 clamp(1.8rem,3.2vw,3rem);padding-inline-start:clamp(1.4rem,3.35vw,3.45rem);z-index:1}
+#main #gate .gx-kicker{font:700 .84rem/1.5 var(--wf);text-transform:uppercase;letter-spacing:.07em;margin:0 0 .95rem;color:#97eee1;display:flex;gap:.58rem;align-items:center}
+#main #gate h2{color:white;font:400 clamp(2rem,3.12vw,3.05rem)/1.13 var(--wt,Georgia,serif);text-wrap:balance;margin:0 0 .78rem;letter-spacing:-.028em}
+#main #gate .gx-story{font:400 1.08rem/1.61 var(--wf);color:#eaf7ff;margin:0 0 1.2rem;max-width:33rem}
+#main #gate :is(details,summary){border:0;margin:0;box-shadow:none;background:none;padding:0}
+#main #gate summary{list-style:none;color:#062e39;border-radius:.56rem;padding:.81rem 1.18rem;background:#cafa99;display:flex;align-items:center;gap:.54rem;cursor:pointer;font:700 1rem/1.47 var(--wf);min-height:2.98rem;width:fit-content}
+#main #gate summary::after,#main #gate summary::before,#main #gate summary::-webkit-details-marker{display:none}
+#main #gate summary:hover{background:#dcffbd}
+#main #gate :is(a,summary):focus-visible{outline:3px solid #fff;outline-offset:.26rem}
+#main #gate :is(a,summary) svg{flex-shrink:0}
+#main #gate details:not([open]) summary>span:last-child,#main #gate details[open] summary>span:first-of-type,#gate .gx-state span:last-child{display:none}
+#main #gate details[open] summary{color:white;background:#184a54;box-shadow:inset 0 0 0 1px #75b2b5}
+#main #gate .gx-result{border-inline-start:.18rem solid #a4ea7d;margin-top:1.3rem;padding-inline-start:1.05rem}
+#main #gate .gx-result p{margin:0;color:white;font:400 1rem/1.55 var(--wf)}
+#main #gate .gx-result strong{color:#cbfa9a}
+#main #gate .gx-links{display:flex;align-items:center;gap:.1rem 1.55rem;flex-wrap:wrap;margin-top:.76rem}
+#main #gate a{display:inline-flex;align-items:center;gap:.45rem;color:white;font:700 .97rem/1.45 var(--wf);text-decoration:underline;text-decoration-color:#73a7a8;text-underline-offset:.25em;min-height:2.77rem}
+#main #gate a:hover{color:#cafa99;text-decoration-color:currentColor}
+#main #gate .gx-links bdi{color:#a2e9e4;font-size:.94em}
+#gate .gx-scene{position:relative;align-self:center;padding:0 2% 2.4rem;display:grid;justify-items:center;isolation:isolate}
+#gate .gx-scene :is(img,canvas){position:relative;grid-column:1;grid-row:1;display:block;width:100%;height:auto;aspect-ratio:920/634;max-width:42rem;object-fit:contain;margin:0;filter:drop-shadow(0 .93rem .87rem #01182659)}
+#gate .gx-scene [hidden]{display:none!important}
+#gate .gx-orbit{position:absolute;inset:45% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:87%;aspect-ratio:1;z-index:-1;opacity:.46}
+#gate .gx-orbit i{position:absolute;width:100%;height:100%;border:1px solid #79c5cc4b;border-radius:50%}
+#gate .gx-orbit i:nth-child(2){height:38%;transform:rotate(19deg)}
+#gate .gx-orbit i:nth-child(3){width:42%;transform:rotate(19deg)}
+#gate .gx-state{display:flex;align-items:center;gap:.66rem;position:absolute;bottom:1.85rem;padding:.3rem .91rem;font:700 .925rem/1.48 var(--wf);color:#ffd18d}
+#gate .gx-state b{display:block;background:currentColor;box-shadow:0 0 0 .29rem #ffba6131;width:.55rem;aspect-ratio:1;border-radius:50%}
+#gate:has(details[open]) .gx-state{color:#cafa99}
+#gate:has(details[open]) .gx-state b{box-shadow:0 0 0 .29rem #cbf58e2b}
+#gate:has(details[open]) .gx-state span:first-of-type{display:none}
+#gate:has(details[open]) .gx-state span:last-child{display:block}
+html[lang=ar] #main #gate :is(h2,.gx-kicker){letter-spacing:normal}
+html[lang=ar] #main #gate h2{font-family:var(--wf);font-weight:700;line-height:1.42}
+html[lang=ar] #main #gate :is(.gx-story,.gx-result p){line-height:1.82}
+#main #gate.gx+.op-ways{border-top:0;margin-top:0}
+@media(min-width:48.01rem) and (max-width:61rem){#main #gate .gx-story{font-size:1rem}#main #gate .gx-links{column-gap:.95rem}#main #gate a{font-size:.88rem}}
+@media(max-width:48rem){
+ #main #gate.gx{grid-template-columns:minmax(0,1fr);margin-top:1.6rem;border-radius:1.07rem}
+ #main #gate .gx-lead{display:contents}
+ #main #gate :is(.gx-kicker,h2,.gx-story,details,.gx-links){margin-inline:clamp(1.06rem,4vw,1.65rem)}
+ #main #gate .gx-kicker{margin-block:1.3rem .65rem;font-size:.78rem}
+ #main #gate h2{font-size:clamp(1.7rem,6vw,2.05rem)}
+ #main #gate .gx-story{font-size:1rem;margin-bottom:.3rem}
+ #main #gate .gx-scene{grid-row:4;width:min(100%,24rem);margin:0 auto .66rem;padding-bottom:1.9rem}
+ #main #gate .gx-scene img,#main #gate .gx-scene canvas{max-height:15rem}
+ #main #gate .gx-state{bottom:.3rem}
+ #main #gate .gx-orbit{width:77%}
+ #main #gate details summary{width:100%;justify-content:center}
+ #main #gate .gx-links{margin-block:.63rem 1.18rem;column-gap:.94rem;justify-content:space-between}
+ #main #gate .gx-links a{font-size:.9rem}
+}
+@media print{#main #gate.gx{display:none}}
+/* Compact first actions. Keep the illustrations beside the labels on phones. */
+@media(max-width:640px){
+ .w-dock#quick-start{padding-block:.56rem;gap:0}
+ #quick-start.w-dock a{flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:.39rem;padding-block:.51rem;min-height:4.65rem;text-align:start;line-height:1.35}
+ #quick-start.w-dock a:nth-child(n+3){border-top:1px solid #d9eae7}
+ #quick-start.w-dock a:nth-child(odd){padding-inline:0 .35rem}
+ #quick-start.w-dock a:nth-child(even){padding-inline:.5rem 0}
+ #quick-start.w-dock a span{min-width:min(100%,5.5rem);flex:1 1 5.5rem;overflow-wrap:anywhere}
+ #quick-start.w-dock .w-art{width:min(100%,clamp(2rem,9vw,3.38rem));flex:0 0 auto}
+ #quick-start.w-dock b{font-size:.92rem;line-height:1.34}
+ #quick-start.w-dock small{font-size:.8rem;line-height:1.4;margin-block-start:.13rem}
+ #quick-start.w-dock:lang(ar) :is(b,small){line-height:1.6}
+ #harbor.ds-harbor:lang(ar) h1{margin:.66rem 0}
+}

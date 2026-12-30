@@ -98,7 +98,7 @@ def run(browser,base):
                 expect(e('setup')).to_be_hidden()
                 expect(e('copytext')).to_be_hidden()
                 p.emulate_media(media='screen')
-            l('header a.language').click()
+            l('header .w-lang > summary').click();l('header a.language').click()
             expect(p).to_have_url(base+('/' if ar else '/ar/')+'verify/')
             expect(e('source')).to_have_value(re.compile(marker))
             assert numbers()==[1,0,1,0]

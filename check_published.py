@@ -12,11 +12,32 @@ OUTPUT = Path(__file__).resolve().parent / 'ss-public'
 
 def release_files(root):
     yield '/sitemap.xml', (root / 'sitemap.xml').read_bytes()
+    for locale in ('de','es','fr','hi','ja','pt-br','zh-hans'):
+        yield '/'+locale+'/', (root/locale/'index.html').read_bytes()
     for lang, prefix in (('en', '/'), ('ar', '/ar/')):
-        for slug in ('', 'procurement-journey/', 'dashboard/', 'procurement-maturity/'):
+        for slug in ('', 'procurement-journey/', 'dashboard/', 'procurement-maturity/',
+                     'procurement-decisions/', 'procurement-agent/', 'templates/',
+                     'workbooks/', 'playbooks/', 'excellence/', 'fieldnotes/supplier-risk/'):
             path = prefix + slug
             data = (root / path.lstrip('/') / 'index.html').read_bytes()
+            if slug=='' and re.search(rb'risk_lens|id="(?:risk-radar|exposure)"|ds-radar',data):
+                raise ValueError(f'Unexpected homepage module at {path}')
             yield path, data
+            if slug=='templates/':
+                for kind,key,ext in [('records','policy','docx'),('tenders','e3','xlsx'),('templates','rfq','docx')]:
+                    uri=f'/assets/{kind}/{key}-{lang}.{ext}'
+                    if uri.encode() not in data:
+                        raise ValueError(f'Expected {key} on {path}')
+                    yield uri,(root/uri.lstrip('/')).read_bytes()
+            if slug=='procurement-agent/':
+                # Keep the initial smoke test light. Playback and seeking have separate media checks.
+                for ext in ('webp','jpg','vtt'):
+                    pattern=rf'/assets/v/one-instruction-{lang}-[0-9a-f]+\.{ext}'
+                    media=set(re.findall(pattern,data.decode('utf-8')))
+                    if len(media)!=1:
+                        raise ValueError(f'Unexpected {ext} references at {path}')
+                    uri=media.pop()
+                    yield uri,(root/uri.lstrip('/')).read_bytes()
             if slug == 'procurement-journey/':
                 pattern = r'href="(/assets/v/procurement-handover-' + lang + r'-[0-9a-f]+\.xlsx)"'
                 books = set(re.findall(pattern, data.decode('utf-8')))

@@ -1,0 +1,218 @@
+{
+ "commercial-ar-blank.xlsx": {
+  "input": "3e1e792261f91f751a78e7052185106d4435023eb20d3026f51bca7902562773",
+  "output": "f8e62ab131417bf9c268426446067fc41673bf5d1b72173b311fd57667e46c3a",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 3,
+  "rtl": true,
+  "cf": 2
+ },
+ "commercial-ar-example.xlsx": {
+  "input": "447dd93f44d7f2cdf555b3bf966a50f4ea6b4e61f6a7e568165cb8fa93821966",
+  "output": "5a5fca09ca94339678f441fd59ad9b74cf7a66bce01a2aab0309986debf9bdf9",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 3,
+  "rtl": true,
+  "cf": 2
+ },
+ "commercial-en-blank.xlsx": {
+  "input": "c2929e622bbfdae6d7c285354b04440692001053b02fcadf59a2b5f26e08a76d",
+  "output": "83bad69b395437431956f2ae45ffc8e664fbea80d68d5629746958562fce705d",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 3,
+  "rtl": false,
+  "cf": 2
+ },
+ "commercial-en-example.xlsx": {
+  "input": "58d2fffc30eb61e17cc19cb889a92063bd79aa2db52ad924882245327001d5e6",
+  "output": "a4d6c9704e69edcda2f31720c7e8af3f1e40fd109cc97aa631d0e8d2cebb06a3",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 3,
+  "rtl": false,
+  "cf": 2
+ },
+ "kpi-ar-blank.xlsx": {
+  "input": "4c7fed030b32a402c7ad483b2099004d45ad3e89593716e68d060be6329e737a",
+  "output": "5231f29e9eab5fc039323a268dd9ec5457c826d905cd5143ce4589187e4eb495",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": true,
+  "cf": 2
+ },
+ "kpi-ar-example.xlsx": {
+  "input": "4e7d71e0fa46a019842af5597385db092c983db97c477e8ade22f57bf3542d4f",
+  "output": "a01602d97c0d6092c44c246c20902f1a9d535540bb19c5cd1239eaa342418a57",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": true,
+  "cf": 2
+ },
+ "kpi-en-blank.xlsx": {
+  "input": "04f0ad9ec240856ed03003f464d61a4cbd812a665108ff00123507c4d2b02522",
+  "output": "5745030fa2746d2b37745dbe7a3a6483d4ef604cc898f4d90b12a560c77133d8",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": false,
+  "cf": 2
+ },
+ "kpi-en-example.xlsx": {
+  "input": "33cc71697a7c39a948c0c052a8ba17c17830f910e7a1e316f7392434a156004f",
+  "output": "473ed7128fb4f620d6e392c7ee0d372c005d633993fba155367c3a63fc8e50a7",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": false,
+  "cf": 2
+ },
+ "risk-register-ar-blank.xlsx": {
+  "input": "060f200b1bc22a1ac7a0fbef7e0a8ab7e9d054773dbd87dc7f3fdfa443587bd7",
+  "output": "5eb41a8fe29f91547b311df2c4b2146976dbde313fd8c617193d7cecbbcb162f",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 1,
+  "rtl": true,
+  "cf": 2
+ },
+ "risk-register-ar-example.xlsx": {
+  "input": "50604afbdde2c07ff8a2f41750132f0404099926faa78028a325964b3c064f01",
+  "output": "c73e3d83637819d1ce26bc38aa70c4b0547f5690ad779a2a2d50047fb564b82e",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 1,
+  "rtl": true,
+  "cf": 2
+ },
+ "risk-register-en-blank.xlsx": {
+  "input": "c4133a2bb8d4fce00191c3f94eefa415fa4095d2adcdf1188483fec83e2479b7",
+  "output": "f0a5a36e55e5784055ffb2c3dd290cc246b916425b809f192de3946ae3a0a2f9",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 1,
+  "rtl": false,
+  "cf": 2
+ },
+ "risk-register-en-example.xlsx": {
+  "input": "48302ffa963913352e6df77a754e20a8cd1d9f97c39cb61d5cf72302733a8b6f",
+  "output": "c4e0461c0c28e9ca1afff295a85eba49103108dc1ea487af1a6046597bc820c7",
+  "rows": 30,
+  "formulas": 10,
+  "rules": 1,
+  "rtl": false,
+  "cf": 2
+ },
+ "savings-ar-blank.xlsx": {
+  "input": "1a930f5b9a43866815a98b9052b96af101a606a5fd3fa45005a0bc196f08911f",
+  "output": "e8cfb4c6c185392592e703b0e0b373b0eb18ad7ee981f3d6a1d5de738f650091",
+  "rows": 30,
+  "formulas": 9,
+  "rules": 2,
+  "rtl": true,
+  "cf": 2
+ },
+ "savings-ar-example.xlsx": {
+  "input": "6ed18bc021ab533b496ca15f6bd89c9334b3d5c2b79cadfe847d88bfd85d237a",
+  "output": "baa7c7904f4613245a6e75e2a42206075f575be907c97b5f4b054bf15abbd02c",
+  "rows": 30,
+  "formulas": 9,
+  "rules": 2,
+  "rtl": true,
+  "cf": 2
+ },
+ "savings-en-blank.xlsx": {
+  "input": "56d41fd4d942527fe4af145a8a77a440e160e9ee42dfff16a7802cd0c38acc30",
+  "output": "97a1453b8851429047971e5c6e35df125c01bf5cba28c9f6d8496c9b51b58463",
+  "rows": 30,
+  "formulas": 9,
+  "rules": 2,
+  "rtl": false,
+  "cf": 2
+ },
+ "savings-en-example.xlsx": {
+  "input": "ab93f969d1baa5e3e0db30a8ef9f6ae99e6cf9e9944f31abb269f60b08453d89",
+  "output": "46d9404c8be6021272e72981334d754dd57f88361d251794fee32d136ab9e24b",
+  "rows": 30,
+  "formulas": 9,
+  "rules": 2,
+  "rtl": false,
+  "cf": 2
+ },
+ "scorecard-ar-blank.xlsx": {
+  "input": "867805b655fd23b042565ef7bbd71e9892a6c4a8acc7a1de836b565af2590605",
+  "output": "9478e2009d403f4ca57084630fa4837f1a80782863fa224895cecd280ad746f6",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": true,
+  "cf": 2
+ },
+ "scorecard-ar-example.xlsx": {
+  "input": "e3c84cd01022f85bb55dcd295b89e5bc8cefacdc42c6f5674b3a29882328705a",
+  "output": "c1badfdb92210ee06e889a3135619d757354af5f45decc48355be99401942f88",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": true,
+  "cf": 2
+ },
+ "scorecard-en-blank.xlsx": {
+  "input": "1e4dd094790bf49410efe06fdb617e3dce7ab032c90acbf3534a7fc4a3864bda",
+  "output": "019ae8d9278fc9fa9910ec18fabcf02dd725af735a3fee1cdf3f9cce719cbe8c",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": false,
+  "cf": 2
+ },
+ "scorecard-en-example.xlsx": {
+  "input": "fa26e7d51b81b454f5674c9710b84e3e8a8803f917cfbceefff008d398be2cbc",
+  "output": "1618def7a117380e4d9a8fbfde93cb66c9c0e77a5389cb05a7252d0387e2a744",
+  "rows": 30,
+  "formulas": 18,
+  "rules": 2,
+  "rtl": false,
+  "cf": 2
+ },
+ "technical-ar-blank.xlsx": {
+  "input": "e3e7c61cce4fa9e2750d37c4eed1bc5023b56cb95960ab3167016f9f747a7206",
+  "output": "280718abc6ff166d12e83848966c7cd3ba1763f18910c23b12f0b2871dc1f9a8",
+  "rows": 30,
+  "formulas": 6,
+  "rules": 3,
+  "rtl": true,
+  "cf": 2
+ },
+ "technical-ar-example.xlsx": {
+  "input": "3710284dd9d3eb08b40ab5de77f5b5386f5b43f6822379ba12442e60cda0bacc",
+  "output": "1feb7e7a2dcff27792dbac31fcf30593faec5ac3add5deec4314f7cc9aeb0d29",
+  "rows": 30,
+  "formulas": 6,
+  "rules": 3,
+  "rtl": true,
+  "cf": 2
+ },
+ "technical-en-blank.xlsx": {
+  "input": "04dc61fcae7c19eaf41ac9dd21912e45b63408b76cb769291bbfe179c7875dfb",
+  "output": "40824e806361ce617e684ec5e8fb6f8039e40f95e1f6a76f86219d55c2009ccd",
+  "rows": 30,
+  "formulas": 6,
+  "rules": 3,
+  "rtl": false,
+  "cf": 2
+ },
+ "technical-en-example.xlsx": {
+  "input": "255772f5fc5e972f5fd096c759dbc9b495b725edf4decf73cfcb2a6e4f7b9988",
+  "output": "fbb283f758982bab4ed1a34ad545a6b4aa4d25128fdb6c28ba1715b15a7af1d9",
+  "rows": 30,
+  "formulas": 6,
+  "rules": 3,
+  "rtl": false,
+  "cf": 2
+ }
+}
